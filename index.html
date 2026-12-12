@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Dvylika šukių</title>
+<meta name="claude:search" content="Kalėdinis naršyklės žaidimas: elfas Kūčių naktį renka dvylika sudužusios Kelrodės žvaigždės šukių ir saugosi Grinčo išdaigų – klampių pusnių, krentančių varveklių, plono ledo, netikrų šukių ir žalio rūko. Vaizdas iš viršaus, naktinė žiemos šviesa, valdymas klaviatūra arba pirštu. Top-down Christmas collecting game.">
+<meta name="theme-color" content="#0b1630">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="game" aria-label="Žaidimo laukas"></canvas>
+
+<div id="hud" hidden>
+  <div class="bar">
+    <div class="pill" id="clock" title="Laikas iki vidurnakčio">18:00</div>
+    <div class="pill gold" id="count" title="Surinktos šukės">0/12</div>
+    <div class="pill zone" id="zone">Kaimelis</div>
+    <span class="grow"></span>
+    <button class="icon" id="btnSound" aria-label="Garsas">♪</button>
+    <button class="icon" id="btnPause" aria-label="Pauzė">❚❚</button>
+  </div>
+  <div id="toasts" aria-live="polite"></div>
+</div>
+<canvas id="minimap" width="150" height="113" hidden></canvas>
+<div id="note" hidden><b id="noteTitle"></b><p id="noteText"></p></div>
+<div id="joy" hidden><div id="knob"></div></div>
+
+<section class="screen" id="menu">
+  <div class="card">
+    <h1>Dvylika šukių</h1>
+    <p class="lead">Kūčių vakaras, 18:00. Grinčas numetė Kelrodę žvaigždę nuo didžiosios eglės, ir ji sudužo į dvylika šukių, kurios išsibarstė po visą šiaurę.</p>
+    <p>Tu – elfas Žiburėlis. Surink visas šukes ir sugrąžink jas ant eglės iki vidurnakčio. Bet saugokis: Grinčas kas rytą sugalvoja naują išdaigą.</p>
+    <div class="btns">
+      <button class="primary" id="btnPlay">Žaisti</button>
+      <button id="btnCal">Grinčo kalendorius</button>
+    </div>
+    <p class="help">Valdymas: rodyklės arba W A S D. Telefone vilk pirštu bet kurioje ekrano vietoje. P – pauzė, M – garsas.</p>
+    <p class="best" id="best"></p>
+  </div>
+</section>
+
+<section class="screen" id="pause" hidden>
+  <div class="card small">
+    <h2>Pauzė</h2>
+    <p id="pauseInfo"></p>
+    <div class="btns col">
+      <button class="primary" id="btnResume">Tęsti</button>
+      <button id="btnPauseCal">Grinčo kalendorius</button>
+      <button id="btnQuit">Į meniu</button>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="end" hidden>
+  <div class="card small">
+    <h2 id="endTitle"></h2>
+    <p id="endText"></p>
+    <ul class="stats" id="endStats"></ul>
+    <div class="btns">
+      <button class="primary" id="btnAgain">Žaisti dar kartą</button>
+      <button id="btnEndMenu">Į meniu</button>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="cal" hidden>
+  <div class="card wide">
+    <h2>Grinčo kalendorius</h2>
+    <p>Nuo gruodžio 2 iki 22 dienos Grinčas kas rytą sugalvoja naują išdaigą. Įgyvendintas išdaigas gali išbandyti atskirai.</p>
+    <ol class="calendar" id="calList"></ol>
+    <div class="btns"><button class="primary" id="btnCalBack">Atgal</button></div>
+  </div>
+</section>
+
+<script src="js/core.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/world.js"></script>
+<script src="js/player.js"></script>
+<script src="js/shards.js"></script>
+<script src="js/disruptions.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
