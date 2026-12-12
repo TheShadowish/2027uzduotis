@@ -90,6 +90,13 @@
     return o;
   };
 
+  // Pašalina medžius ir akmenis aplink tašką (kad trukdžio objektai neužliptų ant medžių).
+  world.clearAround = function (x, y, r) {
+    const far = (o) => !((o.kind === 'tree' || o.kind === 'rock') && G.dist(o.x, o.y, x, y) < r);
+    world.circles = world.circles.filter(far);
+    world.statics = world.statics.filter((s) => !(s.ref && (s.kind === 'tree' || s.kind === 'rock') && G.dist(s.ref.x, s.ref.y, x, y) < r));
+  };
+
   // Atsiduria šalia lentelės – parodomas jos tekstas.
   world.signNear = function (x, y) {
     let best = null, bd = 70;
