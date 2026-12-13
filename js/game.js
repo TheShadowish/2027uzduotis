@@ -3,7 +3,7 @@
 (function (G) {
   const TAU = G.TAU;
   const TOTAL = 360; // minutės nuo 18:00 iki 24:00
-  const MIN_PER_SEC = 1; // 1 realia sekunde praeina 1 žaidimo minutė
+  const MIN_PER_SEC = 1.5; // per 1 realią sekundę praeina 1,5 žaidimo minutės (visa naktis – 4 min.)
 
   const $ = (id) => document.getElementById(id);
   const cvs = $('game');
@@ -120,8 +120,9 @@
   function updateCamera(dt, tx, ty, snap) {
     const hw = vw / 2 / zoom, hh = vh / 2 / zoom;
     const W = G.world.W, H = G.world.H;
-    const cx = hw * 2 >= W ? W / 2 : G.clamp(tx, hw, W - hw);
-    const cy = hh * 2 >= H ? H / 2 : G.clamp(ty, hh, H - hh);
+    const M = 140; // kamera gali truputį išeiti už pasaulio krašto, kad elfas liktų arčiau centro
+    const cx = hw * 2 >= W + 2 * M ? W / 2 : G.clamp(tx, hw - M, W - hw + M);
+    const cy = hh * 2 >= H + 2 * M ? H / 2 : G.clamp(ty, hh - M, H - hh + M);
     const k = snap ? 1 : 1 - Math.exp(-dt * 6);
     cam.x += (cx - cam.x) * k;
     cam.y += (cy - cam.y) * k;
