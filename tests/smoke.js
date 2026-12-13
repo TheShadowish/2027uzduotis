@@ -1,0 +1,162 @@
+// Automatinė žaidimo patikra naršyklėje (Playwright + Chromium).
+// Paleidimas:  node tests/smoke.js            (reikia įdiegto paketo „playwright“)
+// Neprivaloma: node tests/smoke.js kelias/iki/ekrano_nuotraukų
+//
+// Patikrina, kad žaidimas pasileidžia be klaidų, kad galima laimėti ir pralaimėti,
+// ir kad kiekviena įgyvendinta Grinčo išdaiga veikia taip, kaip aprašyta.
+const path = require('path');
+const { chromium } = require('playwright');
+
+const root = path.resolve(__dirname, '..');
+const shots = process.argv[2] || null;
+let failed = 0;
+const G_TREE = { x: 1200, y: 1395 };
+
+function check(name, ok, info = '') {
+  console.log(`${ok ? 'OK  ' : 'FAIL'} ${name}${info ? ' – ' + info : ''}`);
+  if (!ok) failed++;
+}
+
+(async () => {
+  const browser = await chromium.launch();
+  const page = await browser.newPage({ viewport: { width: 1000, height: 680 }, deviceScaleFactor: 1 });
+  const errors = [];
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('file://' + path.join(root, 'index.html'));
+  await page.waitForTimeout(500);
+
+  const wait = (ms) => page.waitForTimeout(ms);
+  const ev = (fn, arg) => page.evaluate(fn, arg);
+  const shot = async (name) => { if (shots) await page.screenshot({ path: path.join(shots, name + '.png') }); };
+  const start = (nr) => ev((n) => G.debug.startGame(n), nr || 0);
+  const place = (x, y) => ev(([a, b]) => { G.player.reset(a, b); }, [x, y]);
+  const has = (nr) => ev((n) => !!G.D.get(n), nr);
+
+  // --- Pradžia ---
+  check('meniu rodomas', await ev(() => !document.getElementById('menu').hidden));
+  await page.click('#btnPlay');
+  await wait(300);
+  check('žaidimas prasidėjo', await ev(() => G.game.state === 'playing'));
+  const x0 = await ev(() => G.player.x);
+  await page.keyboard.down('ArrowLeft');
+  await wait(600);
+  await page.keyboard.up('ArrowLeft');
+  check('elfas juda klaviatūra', (await ev(() => G.player.x)) < x0 - 40);
+  check('laikrodis eina', (await ev(() => G.game.minutes)) > 0.5);
+  await shot('01-pradzia');
+
+  // --- Nr. 1 Klampios pusnys ---
+  if (await has(1)) {
+    await start(1);
+    const d = await ev(() => G.D.get(1).drifts[0]);
+    check('Nr.1 pusnyje greitis perpus mažesnis', (await ev(([x, y]) => G.D.speed(x, y), [d.x, d.y])) <= 0.5);
+    check('Nr.1 už pusnies greitis normalus', (await ev(([x, y]) => G.D.speed(x, y), [d.x, d.y - d.ry - 30])) === 1);
+    await place(d.x - d.rx + 10, d.y);
+    await page.keyboard.down('ArrowRight');
+    await wait(500);
+    const inX = await ev(() => G.player.x);
+    await page.keyboard.up('ArrowRight');
+    await place(d.x - d.rx + 10, d.y - d.ry - 60);
+    await page.keyboard.down('ArrowRight');
+    await wait(500);
+    const outX = await ev(() => G.player.x);
+    await page.keyboard.up('ArrowRight');
+    const slow = inX - (d.x - d.rx + 10), fast = outX - (d.x - d.rx + 10);
+    check('Nr.1 elfas pusnyje nueina mažiau', slow < fast * 0.7, `${slow.toFixed(0)} px pusnyje, ${fast.toFixed(0)} px už jos`);
+    await place(d.x, d.y);
+    await wait(100);
+    check('Nr.1 elfas pažymėtas kaip įklimpęs', await ev(() => G.player.inDrift));
+    await shot('02-pusnys');
+  }
+
+  // --- Nr. 2 Varvekliai ---
+  if (await has(2)) {
+    await start(2);
+    const ic = await ev(() => { const i = G.D.get(2).icicles[3]; return { x: i.x, gy: i.gy }; });
+    const before = await ev(() => G.game.penalty);
+    await place(ic.x, ic.gy);
+    await wait(1600);
+    const st = await ev(() => ({ pen: G.game.penalty, s: G.D.get(2).icicles[3].state }));
+    check('Nr.2 varveklis nukrito ant elfo ir pridėjo baudą', st.pen > before, `bauda ${st.pen} min., būsena ${st.s}`);
+    await shot('03-varvekliai');
+  }
+
+  // --- Nr. 6 Pėdsakai ant ledo ---
+  if (await has(6)) {
+    await start(6);
+    const safe = await ev(() => G.D.get(6).cellCenter(2, 6));
+    await place(safe.x, safe.y);
+    await wait(900);
+    check('Nr.6 ant pėdsakų ledas laiko', await ev(() => G.player.hidden <= 0 && G.game.falls === 0));
+    const bad = await ev(() => G.D.get(6).cellCenter(5, 9));
+    check('Nr.6 testinis langelis yra ant ledo', await ev(([x, y]) => G.D.get(6).onIce(x, y) && !G.D.get(6).isSafe(x, y), [bad.x, bad.y]));
+    await place(bad.x, bad.y);
+    await wait(1500);
+    check('Nr.6 ant plono ledo elfas įlūžta', await ev(() => G.game.falls === 1));
+    await wait(1200);
+    const back = await ev(() => ({ x: G.player.x, y: G.player.y, ice: G.D.get(6).onIce(G.player.x, G.player.y) }));
+    check('Nr.6 elfas grąžinamas į krantą', !back.ice, JSON.stringify(back));
+    await shot('04-ledas');
+  }
+
+  // --- Nr. 7 Sumaišytos šukės ---
+  if (await has(7)) {
+    await start(7);
+    const info = await ev(() => ({ fakes: G.shards.list.filter((s) => !s.real).length, real: G.shards.list.filter((s) => s.real).length }));
+    check('Nr.7 tarp šukių yra netikrų', info.fakes > 0 && info.real === 12, JSON.stringify(info));
+    const fake = await ev(() => { const f = G.shards.list.find((s) => !s.real); return { x: f.x, y: f.y }; });
+    await place(fake.x, fake.y + 8);
+    await wait(300);
+    const r = await ev(() => ({ c: G.game.collected, pen: G.game.penalty, fakes: G.game.fakes }));
+    check('Nr.7 netikra šukė neskaičiuojama ir baudžiama', r.c === 0 && r.pen > 0 && r.fakes === 1, JSON.stringify(r));
+    await shot('05-sukes');
+  }
+
+  // --- Nr. 9 Žalias rūkas ---
+  if (await has(9)) {
+    await start(9);
+    await ev(() => G.D.get(9).spawnTest(1600, 300));
+    await place(1600, 300);
+    await wait(1400);
+    const p = await ev(() => ({ x: G.player.x, y: G.player.y, s: G.world.start }));
+    check('Nr.9 palietus rūką elfas grįžta į pradžią', Math.hypot(p.x - p.s.x, p.y - p.s.y) < 5, JSON.stringify(p));
+    await shot('06-rukas');
+  }
+
+  // --- Pergalė ---
+  await start(0);
+  await ev(() => { for (const s of G.shards.list) if (s.real) G.shards.take(s, G.game); });
+  check('surinktos 12 šukių', (await ev(() => G.game.collected)) === 12);
+  await place(G_TREE.x, G_TREE.y + 80);
+  await wait(400);
+  check('prie eglės žaidimas laimimas', await ev(() => G.game.state === 'won'));
+  await wait(2600);
+  check('rodomas pabaigos langas', await ev(() => !document.getElementById('end').hidden));
+  await shot('07-pergale');
+
+  // --- Pralaimėjimas ---
+  await start(0);
+  await ev(() => { G.game.minutes = 359.8; });
+  await wait(500);
+  check('vidurnaktį žaidimas pralaimimas', await ev(() => G.game.state === 'lost'));
+
+  // --- Telefonas ---
+  const phone = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, hasTouch: true, isMobile: true });
+  phone.on('pageerror', (e) => errors.push('telefonas: ' + e.message));
+  await phone.goto('file://' + path.join(root, 'index.html'));
+  await phone.waitForTimeout(400);
+  await phone.tap('#btnPlay');
+  await phone.waitForTimeout(400);
+  check('telefone žaidimas prasideda', await phone.evaluate(() => G.game.state === 'playing'));
+  if (shots) await phone.screenshot({ path: path.join(shots, '08-telefonas.png') });
+
+  check('konsolėje nėra klaidų', errors.length === 0, errors.join(' | '));
+  await browser.close();
+  console.log(failed ? `\n${failed} patikr. nepavyko` : '\nVisos patikros pavyko');
+  process.exit(failed ? 1 : 0);
+})().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});
+
