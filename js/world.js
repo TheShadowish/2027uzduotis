@@ -40,6 +40,7 @@
   };
 
   world.zoneAt = function (x, y) {
+    if (world.cave && x >= world.cave.x0) return G.dist(x, y, world.cave.lair.x, world.cave.lair.y) < world.cave.lair.r ? 'Grinčo guolis' : 'Grinčo ola';
     if (G.inEllipse(x, y, world.lake, 30)) return 'Užšalęs ežeras';
     for (const z of world.zones) {
       if (x >= z.x && x <= z.x + z.w && y >= z.y && y <= z.y + z.h) return z.name;
@@ -233,18 +234,24 @@
         }
       }
     }
-    o.x = G.clamp(o.x, 20, W - 20);
-    o.y = G.clamp(o.y, 20, H - 20);
+    // ribos priklauso nuo žemėlapio dalies (lauke ar Grinčo oloje)
+    const R = world.regionAt ? world.regionAt(o.x) : { x0: 0, y0: 0, x1: W, y1: H };
+    o.x = G.clamp(o.x, R.x0 + 20, R.x1 - 20);
+    o.y = G.clamp(o.y, R.y0 + 20, R.y1 - 20);
   };
 
   world.move = function (o, dx, dy) {
     // smulkiais žingsniais, kad greitai judant nepraslystų pro kliūtis
     const steps = Math.max(1, Math.ceil(Math.hypot(dx, dy) / 8));
     for (let i = 0; i < steps; i++) {
+      let px = o.x, py = o.y;
       o.x += dx / steps;
       world.resolve(o);
+      if (world.blocked && world.blocked(o)) { o.x = px; o.y = py; } // olos siena
+      px = o.x; py = o.y;
       o.y += dy / steps;
       world.resolve(o);
+      if (world.blocked && world.blocked(o)) { o.x = px; o.y = py; }
     }
   };
 
@@ -642,6 +649,9 @@
       case 'lamp': return D.lamp(g, s.ref, time);
       case 'sign': return D.sign(g, s.ref);
       case 'bigtree': return D.bigTree(g, s.ref, time);
+      case 'stalagmite': return D.stalagmite(g, s.ref);
+      case 'crystal': return D.crystal(g, s.ref, time);
+      case 'caveMouth': return D.caveMouth(g, s.ref, time);
     }
   };
 })(window.G);

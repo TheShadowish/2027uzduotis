@@ -141,6 +141,11 @@
       noise(t, dur, 0.16, 'bandpass', 380, 260, 0.7);
       noise(t + 0.4, dur * 0.8, 0.07, 'bandpass', 1400, 700, 3);
     },
+    cave() {
+      const t = ctx.currentTime;
+      noise(t, 0.6, 0.18, 'lowpass', 600, 200, 1);
+      tone(midi(50), t, 0.8, 'sine', 0.12, sfxBus, 0.05, midi(43));
+    },
     whoosh() { noise(ctx.currentTime, 0.9, 0.08, 'bandpass', 400, 2200, 2.5); },
     thud() {
       const t = ctx.currentTime;

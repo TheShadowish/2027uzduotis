@@ -181,10 +181,11 @@
 
   function updateCamera(dt, tx, ty, snap) {
     const hw = vw / 2 / zoom, hh = vh / 2 / zoom;
-    const W = G.world.W, H = G.world.H;
-    const M = 140; // kamera gali truputį išeiti už pasaulio krašto, kad elfas liktų arčiau centro
-    const cx = hw * 2 >= W + 2 * M ? W / 2 : G.clamp(tx, hw - M, W - hw + M);
-    const cy = hh * 2 >= H + 2 * M ? H / 2 : G.clamp(ty, hh - M, H - hh + M);
+    const R = G.world.regionAt(tx); // lauke ar Grinčo oloje
+    const W = R.x1 - R.x0, H = R.y1 - R.y0;
+    const M = R.cave ? 0 : 140; // lauke kamera gali truputį išeiti už krašto, kad elfas liktų arčiau centro
+    const cx = hw * 2 >= W + 2 * M ? R.x0 + W / 2 : G.clamp(tx, R.x0 + hw - M, R.x1 - hw + M);
+    const cy = hh * 2 >= H + 2 * M ? R.y0 + H / 2 : G.clamp(ty, R.y0 + hh - M, R.y1 - hh + M);
     const k = snap ? 1 : 1 - Math.exp(-dt * 6);
     cam.x += (cx - cam.x) * k;
     cam.y += (cy - cam.y) * k;
@@ -308,7 +309,7 @@
   }
 
   // ---------- Atnaujinimas ----------
-  let tickAcc = 0, winBlocked = false;
+  let tickAcc = 0, winBlocked = false, lastCave = false;
   function update(dt) {
     game.t += dt;
     game.minutes += dt * MIN_PER_SEC * G.D.reduce('timeScale', 1);
@@ -321,7 +322,10 @@
     if (act.shown && G.input.took('KeyE')) act.shown.fn();
     if (game.state !== 'playing') return;
     updateParts(dt);
-    updateCamera(dt, G.player.x, G.player.y - 10);
+    // perėjus į olą ar iš jos kamera iškart peršoka
+    const cave = G.world.inCave(G.player.x);
+    updateCamera(dt, G.player.x, G.player.y - 10, cave !== lastCave);
+    lastCave = cave;
 
     const left = TOTAL - game.minutes;
     G.audio.setTempo(left < 60 ? 1.25 : 1);
@@ -361,17 +365,23 @@
   function render(dt) {
     const t = game.t;
     const s = dpr * zoom;
+    const R = G.world.regionAt(cam.x);
+    const inCave = R.cave;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.fillStyle = '#0b1630';
+    ctx.fillStyle = inCave ? '#05070c' : '#0b1630';
     ctx.fillRect(0, 0, cvs.width, cvs.height);
     ctx.setTransform(s, 0, 0, s, (vw / 2 - cam.x * zoom) * dpr, (vh / 2 - cam.y * zoom) * dpr);
     const v = view();
-    const W = G.world.W, H = G.world.H;
 
-    // žemė
-    const x0 = Math.max(0, Math.floor(v.x0)), y0 = Math.max(0, Math.floor(v.y0));
-    const x1 = Math.min(W, Math.ceil(v.x1)), y1 = Math.min(H, Math.ceil(v.y1));
-    if (x1 > x0 && y1 > y0) ctx.drawImage(G.world.ground, x0, y0, x1 - x0, y1 - y0, x0, y0, x1 - x0, y1 - y0);
+    // žemė (lauko arba olos); kitos dalies objektai nukerpami
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(R.x0, R.y0, R.x1 - R.x0, R.y1 - R.y0);
+    ctx.clip();
+    const img = inCave ? G.world.cave.ground : G.world.ground;
+    const x0 = Math.max(R.x0, Math.floor(v.x0)), y0 = Math.max(R.y0, Math.floor(v.y0));
+    const x1 = Math.min(R.x1, Math.ceil(v.x1)), y1 = Math.min(R.y1, Math.ceil(v.y1));
+    if (x1 > x0 && y1 > y0) ctx.drawImage(img, x0 - R.x0, y0 - R.y0, x1 - x0, y1 - y0, x0, y0, x1 - x0, y1 - y0);
 
     G.D.call('drawGround', ctx, v, t);
     G.player.drawPrints(ctx, t);
@@ -379,6 +389,7 @@
     // objektai, surikiuoti pagal y
     const list = [];
     for (const st of G.world.statics) {
+      if (G.world.inCave(st.x) !== inCave) continue; // kitos žemėlapio dalies objektai
       if (inView(v, st.x, st.y, st.w, st.h)) list.push(st);
     }
     for (const sh of G.shards.list) {
@@ -396,25 +407,31 @@
 
     G.D.call('drawOver', ctx, v, t);
     drawParts(ctx);
+    ctx.restore();
 
     // naktis ir šviesos
     drawDarkness(v, t, s);
 
     ctx.setTransform(s, 0, 0, s, (vw / 2 - cam.x * zoom) * dpr, (vh / 2 - cam.y * zoom) * dpr);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(R.x0, R.y0, R.x1 - R.x0, R.y1 - R.y0);
+    ctx.clip();
     G.D.call('drawAfterDark', ctx, v, t);
     drawGlows(v, t);
+    ctx.restore();
 
-    // snaigės
+    // snaigės (oloje nesninga)
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.fillStyle = 'rgba(255,255,255,0.85)';
-    for (const f of flakes) {
+    if (!inCave) for (const f of flakes) {
       ctx.beginPath();
       ctx.arc(f.x, f.y, f.r, 0, TAU);
       ctx.fill();
     }
 
     if (game.state !== 'menu') G.D.call('drawScreen', ctx, vw, vh, t);
-    if (game.state === 'playing' && game.collected >= 12) drawArrowToTree();
+    if (game.state === 'playing' && game.collected >= 12 && !inCave) drawArrowToTree();
     drawMinimap(t);
   }
 
@@ -516,9 +533,11 @@
 
   function drawMinimap(t) {
     if (mm.hidden) return;
-    const k = 150 / G.world.W;
+    const R = G.world.regionAt(G.player.x);
+    const k = 150 / (R.x1 - R.x0);
     mctx.setTransform(1, 0, 0, 1, 0, 0);
-    mctx.drawImage(G.world.minimap, 0, 0);
+    mctx.drawImage(R.cave ? G.world.cave.map : G.world.minimap, 0, 0);
+    mctx.setTransform(1, 0, 0, 1, -R.x0 * k, -R.y0 * k);
     for (const sh of G.shards.list) {
       if (sh.taken) continue;
       mctx.fillStyle = Math.sin(t * 4 + sh.phase) > 0 ? '#ffb820' : '#fff3b0';

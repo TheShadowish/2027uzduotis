@@ -11,7 +11,8 @@
       [1080, 640], // sniego laukai
       [1840, 1060], [2152, 934], // ežero salelės
       [160, 215], [640, 205], // Ledo uolos
-      [1560, 215], [2230, 300] // Grinčo kaminai
+      [1560, 215], // Grinčo kaminai
+      [3235, 205] // Grinčo guolis oloje (dvyliktoji)
     ],
     list: [],
 

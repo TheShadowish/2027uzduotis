@@ -102,6 +102,32 @@ function check(name, ok, info = '') {
     await shot('03-varvekliai');
   }
 
+  // --- Grinčo ola ---
+  {
+    await start(5); // treniruotė: vartai uždaryti, bet į slėnį perkeliame tiesiai
+    await place(1825, 175);
+    await page.keyboard.down('ArrowUp');
+    await wait(900);
+    await page.keyboard.up('ArrowUp');
+    await wait(400);
+    const c = await ev(() => ({ x: G.player.x, y: G.player.y, zone: G.world.zoneAt(G.player.x, G.player.y), cam: G.debug.cam.x }));
+    check('ola: pro angą elfas patenka į Grinčo olą', c.x > 2400 && c.zone === 'Grinčo ola' && c.cam > 2400, JSON.stringify(c));
+    await page.keyboard.down('ArrowDown');
+    await wait(700);
+    await page.keyboard.up('ArrowDown');
+    check('ola: urvo sienos neleidžia išeiti už olos', await ev(() => G.world.cave.walkable(G.player.x, G.player.y, 11)));
+    await place(2510, 790);
+    await page.keyboard.down('ArrowLeft');
+    await page.keyboard.down('ArrowDown');
+    await wait(900);
+    await page.keyboard.up('ArrowLeft');
+    await page.keyboard.up('ArrowDown');
+    await wait(500);
+    const o = await ev(() => ({ x: G.player.x, y: G.player.y }));
+    check('ola: pro šviesią angą grįžtama į lauką', o.x < 2400 && o.y > 140, JSON.stringify(o));
+    check('ola: dvyliktoji šukė guli Grinčo guolyje', await ev(() => G.shards.list.filter((s) => s.real && G.world.zoneAt(s.x, s.y) === 'Grinčo guolis').length === 1));
+  }
+
   // --- Nr. 3 Anglių lietus ---
   if (await has(3)) {
     await start(3);
