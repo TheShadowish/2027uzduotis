@@ -432,6 +432,51 @@ function check(name, ok, info = '') {
     check('Nr.16 dovana nunešta iki eglės', await ev(() => G.D.get(16).delivered && !G.D.first('winBlock', G.game)));
   }
 
+  // --- Nr. 17 Lavina ---
+  if (await has(17)) {
+    await start(17);
+    await ev(() => { const d = G.D.get(17); d.timer = 99; d.wave = 99; });
+    check('Nr.17 elfas turi tris gyvybes', await ev(() => G.D.get(17).lives === 3));
+    // žaisliukas, riedantis į medį, atšoka
+    const bounce = await ev(() => {
+      const d = G.D.get(17);
+      const t = G.world.circles.find((c) => c.kind === 'tree' && c.x > 200 && c.x < 800 && c.y > 700 && c.y < 1500 && G.dist(c.x, c.y, G.player.x, G.player.y) > 120);
+      const b = d.spawn(t.x, t.y - 60, 0, 200, 18);
+      return { id: d.balls.indexOf(b), ty: t.y };
+    });
+    await wait(500);
+    check('Nr.17 žaisliukas atšoka nuo medžio', await ev((o) => { const b = G.D.get(17).balls[o.id]; return !!b && b.hops > 0; }, bounce));
+    await ev(() => { G.D.get(17).balls.length = 0; });
+    // žaisliukas pataiko į elfą
+    await ev(() => { G.player.blink = 0; const p = G.player; G.D.get(17).spawn(p.x, p.y - 90, 0, 220, 20); });
+    await wait(600);
+    check('Nr.17 pataikęs žaisliukas atima gyvybę', await ev(() => G.D.get(17).lives === 2 && G.D.get(17).hits === 1));
+    // peršokus – ne
+    await wait(1400);
+    await ev(() => { G.player.blink = 0; const p = G.player; G.D.get(17).spawn(p.x, p.y - 70, 0, 230, 16); });
+    await wait(60);
+    await page.keyboard.press('Space');
+    await wait(500);
+    check('Nr.17 per žaisliuką galima peršokti', await ev(() => G.D.get(17).lives === 2));
+    // lavina
+    await ev(() => G.D.get(17).avalanche());
+    await wait(700);
+    await shot('17b-lavina');
+    check('Nr.17 lavina – daug žaisliukų iškart', await ev(() => G.D.get(17).balls.length >= 5));
+    await ev(() => { G.D.get(17).balls.length = 0; });
+    // karštas šokoladas
+    const c = await ev(() => G.D.get(17).cocoa[0]);
+    await place(c.x, c.y);
+    await wait(150);
+    check('Nr.17 karštas šokoladas grąžina gyvybę', await ev(() => G.D.get(17).lives === 3));
+    // netekus visų gyvybių – pabaiga
+    await ev(() => { const d = G.D.get(17); d.lives = 1; G.player.blink = 0; const p = G.player; d.spawn(p.x, p.y - 60, 0, 240, 20); });
+    await wait(500);
+    check('Nr.17 netekus visų gyvybių žaidimas baigiasi', await ev(() => G.game.state === 'lost'));
+    await wait(2600);
+    check('Nr.17 pabaigos lange – lavinos tekstas', await ev(() => /Lavina/.test(document.getElementById('endTitle').textContent)));
+  }
+
   // --- Nr. 6 Lūžtantis ledas ---
   if (await has(6)) {
     await start(6);

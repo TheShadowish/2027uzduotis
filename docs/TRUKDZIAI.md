@@ -225,9 +225,16 @@ Kiekvieną išdaigą galima išbandyti atskirai: pradžios ekrane spausk **Grin�
 
 ## Nr. 17 – Lavina (gruodžio 18 d.)
 
-> **Sąlyga:** Žaisliukų lavina. Kartu su sniegu nuo kalno rieda dideli eglutės žaisliukai. Užduotis: žaisliukai atšoka nuo kliūčių į šalis, o pataikęs į veikėją žaisliukas sudūžta ir atima vieną gyvybę.
+> **Sąlyga:** Nuo kalno ima riedėti dideli eglutės žaisliukai. Užduotis: jie atšoka nuo kliūčių, o pataikę į veikėją atima jam gyvybę.
 
-Dar neįgyvendinta.
+**Failas:** [`js/trukdziai/17-lavina.js`](../js/trukdziai/17-lavina.js)
+
+- Šiai išdaigai elfas gauna **tris gyvybes** – jos rodomos širdelėmis viršutinėje juostoje.
+- Kai elfas yra Eglių miške, nuo **Ledo uolų skardžio** (kalno) į pietus ima riedėti **dideli stikliniai eglutės žaisliukai** įvairiomis spalvomis, su auksinėmis kepurėlėmis ir juostelėmis. Kas 2–4 s nurieda vienas, o kas 32–40 s – visa **lavina**: dunda žemė, sudreba vaizdas ir iškart pajuda septyni žaisliukai.
+- Žaisliukai riedėdami greitėja ir **atšoka nuo medžių, uolų ir namų**, apsukdami juos iš šono, o atsitrenkę skambteli. Jų kontūrai matomi ir pro eglių šakas.
+- Pataikęs žaisliukas sudūžta, nustumia elfą ir **atima vieną gyvybę**; ekranas trumpam paraudonuoja. Per žaisliuką galima **peršokti** (tarpas).
+- **Karštas šokoladas** – keturi garuojantys puodeliai miške ir kaimelyje – grąžina vieną gyvybę. Išgertas puodelis vėl prisipildo po minutės.
+- **Netekus visų gyvybių žaidimas baigiasi** („Lavina nušlavė Žiburėlį!“).
 
 ## Nr. 18 – Grinčo šuo (gruodžio 19 d.)
 

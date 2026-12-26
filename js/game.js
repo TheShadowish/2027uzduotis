@@ -256,8 +256,12 @@
     showScreen('menu');
   }
 
-  function finish(won) {
+  // how – nebūtina pabaigos priežastis {title, text}; išdaigos gali pasiūlyti savo
+  // pabaigos tekstą per endText(won, game).
+  function finish(won, how) {
+    if (game.state === 'won' || game.state === 'lost') return;
     game.state = won ? 'won' : 'lost';
+    const custom = how || G.D.first('endText', won, game);
     game.endAt = game.t;
     G.audio.stopMusic();
     G.audio.play(won ? 'win' : 'lose');
@@ -275,14 +279,14 @@
       }
     }
     setTimeout(() => {
-      $('endTitle').textContent = won ? 'Kelrodė žvaigždė vėl šviečia!' : 'Išmušė vidurnaktis...';
-      $('endText').textContent = won
+      $('endTitle').textContent = custom && custom.title ? custom.title : won ? 'Kelrodė žvaigždė vėl šviečia!' : 'Išmušė vidurnaktis...';
+      $('endText').textContent = custom && custom.text ? custom.text : won
         ? 'Žiburėlis sudėjo visas dvylika šukių, ir Kalėdų Senelis vėl mato kelią. Grinčo išdaigos šįkart nepavyko!'
         : 'Žvaigždė liko nesudėta, o Grinčas trina rankas. Bandyk dar kartą – šukės laukia.';
       const rows = [
         ['Šukės', `${game.collected}/12`],
         ['Taškai', String(G.score.value)],
-        ['Laikas', won ? G.fmtClock(game.minutes) : '24:00'],
+        ['Laikas', won || game.minutes < TOTAL ? G.fmtClock(game.minutes) : '24:00'],
         ['Grinčo baudos', `${Math.round(game.penalty)} min.`]
       ];
       if (game.fakes) rows.push(['Netikrų šukių paimta', String(game.fakes)]);
@@ -368,10 +372,12 @@
     const s = dpr * zoom;
     const R = G.world.regionAt(cam.x);
     const inCave = R.cave;
+    const quake = G.D.reduce('shake', 0); // žemės drebėjimas (pvz., lavina)
+    const qx = quake ? Math.sin(t * 53) * quake : 0, qy = quake ? Math.cos(t * 47) * quake : 0;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.fillStyle = inCave ? '#05070c' : '#0b1630';
     ctx.fillRect(0, 0, cvs.width, cvs.height);
-    ctx.setTransform(s, 0, 0, s, (vw / 2 - cam.x * zoom) * dpr, (vh / 2 - cam.y * zoom) * dpr);
+    ctx.setTransform(s, 0, 0, s, (vw / 2 - cam.x * zoom + qx) * dpr, (vh / 2 - cam.y * zoom + qy) * dpr);
     const v = view();
 
     // žemė (lauko arba olos); kitos dalies objektai nukerpami
@@ -413,7 +419,7 @@
     // naktis ir šviesos
     drawDarkness(v, t, s);
 
-    ctx.setTransform(s, 0, 0, s, (vw / 2 - cam.x * zoom) * dpr, (vh / 2 - cam.y * zoom) * dpr);
+    ctx.setTransform(s, 0, 0, s, (vw / 2 - cam.x * zoom + qx) * dpr, (vh / 2 - cam.y * zoom + qy) * dpr);
     ctx.save();
     ctx.beginPath();
     ctx.rect(R.x0, R.y0, R.x1 - R.x0, R.y1 - R.y0);
@@ -746,6 +752,7 @@
   }
 
   // Testams ir derinimui
+  G.lose = (title, text) => finish(false, { title, text });
   G.debug = { startGame: (nr) => startGame(nr), finish, cam, view, pause, resume };
 
   boot();

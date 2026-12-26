@@ -189,6 +189,15 @@
       tone(midi(43), t, 0.3, 'sine', 0.16, sfxBus, 0.01, midi(38));
       noise(t, 0.12, 0.12, 'lowpass', 400, null, 1);
     },
+    rumble() {
+      const t = ctx.currentTime;
+      noise(t, 1.6, 0.35, 'lowpass', 180, 90, 1);
+      tone(48, t, 1.4, 'sine', 0.18, sfxBus, 0.2, 36);
+    },
+    bonk() {
+      const t = ctx.currentTime;
+      bell(midi(84 + Math.floor(Math.random() * 6)), t, 0.18, 0.05);
+    },
     whoosh() { noise(ctx.currentTime, 0.9, 0.08, 'bandpass', 400, 2200, 2.5); },
     thud() {
       const t = ctx.currentTime;
