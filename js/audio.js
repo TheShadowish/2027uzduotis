@@ -116,6 +116,13 @@
       const t = ctx.currentTime;
       for (let i = 0; i < 4; i++) tone(260 - i * 25, t + i * 0.13, 0.12, 'square', 0.07, sfxBus, 0.005, 200 - i * 20);
     },
+    // fejerverkas: kylantis švilpukas ir duslus sprogimas (delay – po kiek sekundžių sprogsta)
+    firework(delay = 0.9) {
+      const t = ctx.currentTime;
+      tone(900, t, delay, 'sine', 0.018, sfxBus, 0.05, 2200);
+      noise(t + delay, 0.5, 0.12, 'lowpass', 900, 200, 0.8);
+      noise(t + delay + 0.05, 0.35, 0.05, 'highpass', 3500, null, 0.7);
+    },
     chime(vol = 0.1) {
       const t = ctx.currentTime;
       bell(midi(93), t, 0.5, vol);

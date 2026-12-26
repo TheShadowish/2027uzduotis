@@ -741,6 +741,8 @@ function check(name, ok, info = '') {
     await wait(2800);
     check('naktis: dovana po egle, žvaigždė sudėta – pergalė', await ev(() => G.game.state === 'won' && G.D.get(16).delivered));
     check('naktis: pabaigoje – Grinčo laiško istorija', await ev(() => /žalia/.test(document.getElementById('endText').textContent)));
+    check('naktis: pabaigoje parodyti nauji pasiekimai (Grinčo draugas)', await ev(() => !document.getElementById('endAch').hidden && /Grinčo draugas/.test(document.getElementById('endAch').textContent)));
+    check('pasiekimai išsaugoti, treniruotės pažymėtos', await ev(() => G.achievements.earned().includes('friend') && G.achievements.practiced().length >= 15));
     await shot('09-visa-naktis');
   }
 

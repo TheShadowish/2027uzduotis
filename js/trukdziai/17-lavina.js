@@ -39,6 +39,7 @@
     reset() {
       this.balls = [];
       this.lives = maxLives();
+      this.lost = 0; // kiek gyvybių prarasta (pasiekimui „Atsargus elfas“)
       this.cocoa = COCOA.map(([x, y]) => ({ x, y, back: 0 }));
       this.timer = 2;
       this.wave = 22;
@@ -171,6 +172,7 @@
           P.hit({ stun: 0.6, kx: (b.vx / l) * 300, ky: (b.vy / l) * 300 });
           this.hits++;
           this.lives--;
+          this.lost++;
           this.flash = 0.5;
           this.pop(b, i);
           G.audio.play('hit');

@@ -132,6 +132,65 @@
       }
     }
   };
+  // ---------- Fejerverkai po pergalės (piešiami virš nakties tamsos) ----------
+  const rockets = [], sparks = [];
+  let nextRocket = 0;
+  const FW_COLORS = ['#ffe27a', '#ff6a6a', '#8bd94f', '#7ad3ff', '#ff8be0', '#ffffff'];
+  function updateFireworks(dt) {
+    const tr = G.world.tree;
+    nextRocket -= dt;
+    if (nextRocket <= 0 && rockets.length < 4) {
+      nextRocket = G.rand(0.45, 1.1);
+      const x = tr.x + G.rand(-380, 380), top = tr.y - G.rand(230, 380);
+      const vy = -G.rand(420, 520);
+      rockets.push({ x, y: tr.y + 40, vx: G.rand(-30, 30), vy, top, col: FW_COLORS[Math.floor(Math.random() * FW_COLORS.length)] });
+      G.audio.play('firework', (tr.y + 40 - top) / -vy);
+    }
+    for (let i = rockets.length - 1; i >= 0; i--) {
+      const r = rockets[i];
+      r.x += r.vx * dt;
+      r.y += r.vy * dt;
+      if (Math.random() < 0.7) sparks.push({ x: r.x, y: r.y, vx: G.rand(-12, 12), vy: G.rand(10, 40), life: 0.35, max: 0.35, col: '#ffd9a0', r: 1.4 });
+      if (r.y <= r.top) {
+        rockets.splice(i, 1);
+        const n = 54, sp = G.rand(140, 200);
+        for (let k = 0; k < n; k++) {
+          const a = (k / n) * TAU + G.rand(-0.05, 0.05), v = sp * G.rand(0.75, 1.05);
+          sparks.push({ x: r.x, y: r.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1.5, max: 1.5, col: k % 5 ? r.col : '#ffffff', r: 2.8 });
+        }
+      }
+    }
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const s = sparks[i];
+      s.life -= dt;
+      if (s.life <= 0) { sparks.splice(i, 1); continue; }
+      s.vx *= Math.exp(-dt * 1.6);
+      s.vy = s.vy * Math.exp(-dt * 1.6) + 90 * dt; // lėtėja ir krinta
+      s.x += s.vx * dt;
+      s.y += s.vy * dt;
+    }
+  }
+  function drawFireworks() {
+    if (!rockets.length && !sparks.length) return;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for (const s of sparks) {
+      ctx.globalAlpha = Math.min(1, (s.life / s.max) * 1.4);
+      ctx.fillStyle = s.col;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, TAU);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = '#fff3c4';
+    for (const r of rockets) {
+      ctx.beginPath();
+      ctx.arc(r.x, r.y, 2.6, 0, TAU);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
   function updateParts(dt) {
     for (let i = parts.length - 1; i >= 0; i--) {
       const p = parts[i];
@@ -204,7 +263,7 @@
 
   // ---------- Būsenos ----------
   function showScreen(id) {
-    for (const s of ['menu', 'pause', 'end', 'cal', 'dlg']) $(s).hidden = s !== id;
+    for (const s of ['menu', 'pause', 'end', 'cal', 'dlg', 'ach']) $(s).hidden = s !== id;
     const playing = id === null;
     $('hud').hidden = !playing && game.state !== 'paused' && game.state !== 'dialog';
     $('minimap').hidden = !playing;
@@ -231,11 +290,14 @@
     game.state = 'playing';
     G.world.restored = false;
     parts.length = 0;
+    rockets.length = sparks.length = 0;
     G.emit('game:reset', game);
     G.player.reset(G.world.start.x, G.world.start.y);
     G.shards.reset();
     G.D.call('reset', game);
     if (practiceNr) {
+      const got = G.achievements ? G.achievements.practice(practiceNr) : [];
+      if (got.length) setTimeout(() => G.toast(`🏅 Pasiekimas: ${got[0].title}!`, 'gold'), 1400);
       const d = G.D.get(practiceNr);
       if (d && d.practice) G.player.reset(d.practice.x, d.practice.y);
       G.toast(`Treniruotė: Grinčo išdaiga Nr. ${practiceNr}`, 'grinch');
@@ -307,6 +369,7 @@
       G.fx.burst(G.world.tree.x, G.world.tree.y - 190, '#ffe27a', 60, 220, 1.6);
       G.fx.burst(G.world.tree.x, G.world.tree.y - 190, '#ffffff', 30, 160, 1.4);
     }
+    const fresh = G.achievements ? G.achievements.check(game, won) : [];
     let bestNote = '';
     if (won && !game.practice) {
       const best = G.store.get(bestKey(), null);
@@ -315,7 +378,9 @@
         bestNote = 'Naujas rekordas!';
       }
     }
+    const endedAt = game.endAt;
     setTimeout(() => {
+      if (game.endAt !== endedAt || (game.state !== 'won' && game.state !== 'lost')) return; // jau prasidėjo naujas žaidimas
       $('endTitle').textContent = custom && custom.title ? custom.title : won ? 'Kelrodė žvaigždė vėl šviečia!' : 'Išmušė vidurnaktis...';
       $('endText').textContent = custom && custom.text ? custom.text : won
         ? 'Žiburėlis sudėjo visas dvylika šukių, ir Kalėdų Senelis vėl mato kelią. Grinčo išdaigos šįkart nepavyko!'
@@ -342,8 +407,51 @@
         li.append(s1, s2);
         ul.appendChild(li);
       }
+      renderAch($('endAch'), fresh, 'Nauji pasiekimai');
       showScreen('end');
+      if (fresh.length) G.audio.play('chime');
     }, won ? 2200 : 1200);
+  }
+
+  // Pasiekimų ženkliukai (pabaigos ekrane – tik nauji)
+  function renderAch(box, list, heading) {
+    box.textContent = '';
+    box.hidden = !list.length;
+    if (!list.length) return;
+    const h = document.createElement('h3');
+    h.textContent = heading;
+    box.appendChild(h);
+    for (const a of list) {
+      const p = document.createElement('div');
+      p.className = 'badge';
+      p.textContent = `${a.icon} ${a.title}`;
+      p.title = a.text;
+      box.appendChild(p);
+    }
+  }
+
+  function openAchievements() {
+    const have = new Set(G.achievements.earned());
+    const ul = $('achList');
+    ul.textContent = '';
+    for (const a of G.achievements.list) {
+      const li = document.createElement('li');
+      li.className = have.has(a.id) ? 'got' : '';
+      const ic = document.createElement('span');
+      ic.className = 'ic';
+      ic.textContent = have.has(a.id) ? a.icon : '🔒';
+      const body = document.createElement('div');
+      const t = document.createElement('b');
+      t.textContent = a.title;
+      const d = document.createElement('span');
+      d.textContent = a.text;
+      body.append(t, d);
+      li.append(ic, body);
+      ul.appendChild(li);
+    }
+    const n = G.achievements.practiced().length;
+    $('achInfo').textContent = `Gauta ${have.size} iš ${G.achievements.list.length}. Treniruotėje išbandyta išdaigų: ${n}/21.`;
+    showScreen('ach');
   }
 
   function updateBest() {
@@ -353,6 +461,7 @@
     if (easy !== null) bits.push(`ramiame režime ${G.fmtClock(easy)}`);
     $('best').textContent = bits.length ? `Geriausias rezultatas: ${bits.join(', ')}.` : '';
     $('chkEasy').checked = !!G.store.get('dvs-easy', false);
+    if (G.achievements) $('btnAch').textContent = `Pasiekimai ${G.achievements.earned().length}/${G.achievements.list.length}`;
   }
 
   // ---------- Atnaujinimas ----------
@@ -469,6 +578,7 @@
     ctx.clip();
     G.D.call('drawAfterDark', ctx, v, t);
     drawGlows(v, t);
+    drawFireworks();
     ctx.restore();
 
     // snaigės (oloje nesninga)
@@ -681,7 +791,8 @@
       li.append(day, body);
       if (d && d.practice) {
         const b = document.createElement('button');
-        b.textContent = 'Išbandyti';
+        const tried = G.achievements && G.achievements.practiced().includes(c.nr);
+        b.textContent = tried ? '✓ Dar kartą' : 'Išbandyti';
         b.addEventListener('click', () => startGame(c.nr));
         li.appendChild(b);
       } else {
@@ -711,6 +822,7 @@
         if (game.state === 'won') {
           updateCamera(dt, G.world.tree.x, G.world.tree.y - 80);
           if (Math.random() < dt * 6) G.fx.burst(G.world.tree.x + G.rand(-60, 60), G.world.tree.y - 190 + G.rand(-40, 40), Math.random() < 0.5 ? '#ffe27a' : '#ff8be0', 10, 140, 1.1);
+          if (game.t - game.endAt > 1.2) updateFireworks(dt); // fejerverkai po trumpos pauzės
         }
       }
       if (game.state !== 'paused') updateFlakes(dt, game.t);
@@ -752,6 +864,8 @@
   function bindUI() {
     $('btnPlay').addEventListener('click', () => startGame());
     $('chkEasy').addEventListener('change', (e) => G.store.set('dvs-easy', e.target.checked));
+    $('btnAch').addEventListener('click', openAchievements);
+    $('btnAchBack').addEventListener('click', () => { showScreen('menu'); updateBest(); });
     $('btnAgain').addEventListener('click', () => startGame(game.practiceNr));
     $('btnEndMenu').addEventListener('click', toMenu);
     $('btnCal').addEventListener('click', () => openCalendar('menu'));

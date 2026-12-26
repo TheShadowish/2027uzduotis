@@ -42,6 +42,7 @@
     <div class="btns">
       <button class="primary" id="btnPlay">Žaisti</button>
       <button id="btnCal">Grinčo kalendorius</button>
+      <button id="btnAch">Pasiekimai</button>
     </div>
     <label class="mode"><input type="checkbox" id="chkEasy"> <span><b>Ramus režimas</b> – naktis trunka 15 min., elfas turi 5 gyvybes, Grinčo baudos perpus mažesnės.</span></label>
     <p class="help">Valdymas: rodyklės arba W A S D, tarpas – šuolis, E – veiksmas. Telefone vilk pirštu bet kurioje ekrano vietoje ir spausk mygtukus dešinėje. P – pauzė, M – garsas.</p>
@@ -70,6 +71,7 @@
     <h2 id="endTitle"></h2>
     <p id="endText"></p>
     <ul class="stats" id="endStats"></ul>
+    <div id="endAch" hidden></div>
     <div class="btns">
       <button class="primary" id="btnAgain">Žaisti dar kartą</button>
       <button id="btnEndMenu">Į meniu</button>
@@ -83,6 +85,15 @@
     <h2 id="dlgTitle"></h2>
     <p id="dlgText"></p>
     <div class="btns" id="dlgBtns"></div>
+  </div>
+</section>
+
+<section class="screen" id="ach" hidden>
+  <div class="card wide">
+    <h2>Pasiekimai</h2>
+    <p id="achInfo"></p>
+    <ul class="achList" id="achList"></ul>
+    <div class="btns"><button class="primary" id="btnAchBack">Atgal</button></div>
   </div>
 </section>
 
@@ -124,6 +135,7 @@
 <script src="js/trukdziai/19-pagreitintas-laikrodis.js"></script>
 <script src="js/trukdziai/20-pavogta-suke.js"></script>
 <script src="js/trukdziai/21-finaline-kova.js"></script>
+<script src="js/pasiekimai.js"></script>
 <script src="js/game.js"></script>
 </body>
 </html>

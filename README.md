@@ -49,6 +49,8 @@ Galima žaisti ir **žaidimo pulteliu**: kairė lazdelė arba kryžmė – eiti,
   - pauzės ekrane rodomas sąrašas „Ką dar reikia padaryti“: šukės, rakto dalys, sargai, laikrodis, dovana, Grinčas.
 - **Elfas Žiburėlis:** žingsniuoja, mojuoja rankomis ir siūbuoja žibintu. Jis atsisuka ta kryptimi, kuria eina (šonu, į mus ar nugara). Pusnyse ir su sunkia dovana žingsniai sulėtėja, o kiekvienas žingsnis sniege pakelia dulkių ir tyliai girgžteli. Ore elfas iškelia rankas, nusileidęs pritūpia, o apsvaigus aplink galvą sukasi žvaigždutės.
 - **Rekordas:** greičiausias laikas išsaugomas naršyklėje.
+- **Pasiekimai** (9, mygtukas meniu): Kelrodė žvaigždė, Grinčo draugas, Žaibas (pergalė iki 22:00), Be baudų, Atsargus elfas (nė vienos prarastos gyvybės), Sausos kojos (neįlūžus į ledą), Neapgautas (be netikrų šukių), Smaližius (visos saldainių lazdelės) ir Visas kalendorius (išbandytos visos 21 išdaigos). Nauji pasiekimai parodomi pabaigos ekrane, o kalendoriuje išbandytos išdaigos pažymimos ✓.
+- **Pergalė:** laimėjus virš kaimelio šaudomi fejerverkai.
 - **Mažiau judesio:** jei operacinėje sistemoje įjungta „mažinti judesį“, ekranas per laviną nedreba.
 - **Grinčo kalendorius** (pradžios ekrane): visos išdaigos (21). Kiekvieną galima išbandyti atskirai treniruotės režimu: jame veikia tik pasirinkta išdaiga, o kitų išdaigų kliūtys jau įveiktos (vartai atrakinti, sargai pasitraukę ir pan.).
 
@@ -103,6 +105,7 @@ js/shards.js               žvaigždės šukės
 js/disruptions.js          Grinčo išdaigų registras ir kalendorius
 js/cave.js                 Grinčo ola (antra žemėlapio dalis)
 js/taskai.js               taškai ir saldainių lazdelės
+js/pasiekimai.js           pasiekimai (tikrinami pabaigoje, saugomi naršyklėje)
 js/trukdziai/NN-*.js       po vieną failą kiekvienai išdaigai
 js/game.js                 žaidimo ciklas, kamera, naktinė šviesa, HUD
 tests/smoke.js             automatinė patikra naršyklėje
@@ -122,7 +125,7 @@ Kad žaidimas sklandžiai veiktų ir telefone, nakties sluoksnis (tamsa su švie
 
 ## Testai
 
-Automatinė patikra paleidžia žaidimą tikroje naršyklėje (Chromium per Playwright). Ji patikrina pradžią, judėjimą, šuolį, Grinčo olą, taškus, pergalę, pralaimėjimą, telefono režimą ir kiekvieną iš 21 išdaigos, elfo ėjimo animaciją, pauzės tikslų sąrašą, ramų režimą, žaidimo pultelį, o pabaigoje sužaidžia visą naktį nuo pradžios iki pergalės (daugiau nei 130 patikrų). Patikra trunka apie dvi minutes.
+Automatinė patikra paleidžia žaidimą tikroje naršyklėje (Chromium per Playwright). Ji patikrina pradžią, judėjimą, šuolį, Grinčo olą, taškus, pergalę, pralaimėjimą, telefono režimą ir kiekvieną iš 21 išdaigos, elfo ėjimo animaciją, pauzės tikslų sąrašą, ramų režimą, žaidimo pultelį, pasiekimus, o pabaigoje sužaidžia visą naktį nuo pradžios iki pergalės (daugiau nei 130 patikrų). Patikra trunka apie dvi minutes.
 
 ```bash
 npm install
