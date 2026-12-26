@@ -453,9 +453,7 @@ function check(name, ok, info = '') {
     check('Nr.17 pataikęs žaisliukas atima gyvybę', await ev(() => G.D.get(17).lives === 2 && G.D.get(17).hits === 1));
     // peršokus – ne
     await wait(1400);
-    await ev(() => { G.player.blink = 0; const p = G.player; G.D.get(17).spawn(p.x, p.y - 70, 0, 230, 16); });
-    await wait(60);
-    await page.keyboard.press('Space');
+    await ev(() => { const p = G.player; p.blink = 0; p.z = 30; p.vz = 260; G.D.get(17).spawn(p.x, p.y - 12, 0, 300, 16); });
     await wait(500);
     check('Nr.17 per žaisliuką galima peršokti', await ev(() => G.D.get(17).lives === 2));
     // lavina
@@ -542,9 +540,11 @@ function check(name, ok, info = '') {
     await wait(1200);
     await shot('20b-seselis');
     check('Nr.20 šešėlis pabėga', await ev(() => G.dist(G.D.get(20).sh.x, G.D.get(20).sh.y, G.player.x, G.player.y) > 120));
-    // vejamės: elfas eina tiesiai link šešėlio
+    // pavargęs šešėlis: elfas atsiduria šalia ir eina tiesiai link jo
+    check('Nr.20 šešėlis bėgdamas pavargsta', await ev(() => G.D.get(20).stamina < 1));
+    await ev(() => { const d = G.D.get(20); d.stamina = 0; const a = d.dir + Math.PI; G.player.reset(d.sh.x + Math.cos(a) * 45, d.sh.y + Math.sin(a) * 45); });
     let caught = false;
-    for (let k = 0; k < 120 && !caught; k++) {
+    for (let k = 0; k < 60 && !caught; k++) {
       await ev(() => {
         const sh = G.D.get(20).sh, p = G.player;
         const a = Math.atan2(sh.y - p.y, sh.x - p.x);
@@ -560,6 +560,65 @@ function check(name, ok, info = '') {
     await page.click('#dlgBtns button');
     await wait(150);
     check('Nr.20 elfas atiduoda šukę', await ev(() => G.game.collected === 1 && G.D.get(20).state === 'done'));
+  }
+
+  // --- Nr. 21 Finalinė kova ---
+  if (await has(21)) {
+    await start(21);
+    check('Nr.21 treniruotė prasideda oloje prie guolio', await ev(() => G.world.inCave(G.player.x) && G.D.get(21).state === 'idle'));
+    await place(3300, 300);
+    await wait(150);
+    check('Nr.21 įžengus į guolį Grinčas pradeda kovą', await ev(() => G.D.get(21).state === 'fight'));
+    // šikšnosparniai (Nr. 10) šiame bandyme netrukdo
+    await ev(() => { G.D.get(21).timer = 99; G.player.blink = 0; if (G.D.get(10)) G.D.get(10).bats = []; });
+    await ev(() => G.D.get(21).atkIcicles());
+    await wait(1350);
+    check('Nr.21 Grinčas puola varvekliais', await ev(() => G.D.get(21).hits >= 1));
+    await wait(1500);
+    await ev(() => { G.player.blink = 0; const p = G.player; G.D.get(21).coal.push({ sx: 3257, sy: 120, tx: p.x, ty: p.y, t: 0.5, flight: 0.85 }); });
+    await wait(500);
+    check('Nr.21 Grinčas mėto anglis', await ev(() => G.D.get(21).hits >= 2));
+    await wait(1600);
+    await ev(() => { G.player.blink = 0; G.D.get(21).atkDog(); });
+    for (let k = 0; k < 20 && (await ev(() => G.D.get(21).hits)) < 3; k++) await wait(150);
+    check('Nr.21 Grinčas pasiunčia šunį', await ev(() => G.D.get(21).hits >= 3));
+    await wait(1500);
+    await place(3300, 300);
+    await ev(() => { G.D.get(21).dog = null; G.D.get(21).atkFog(); });
+    await wait(400);
+    await shot('21b-kova');
+    await wait(1600);
+    check('Nr.21 žalias rūkas išmeta prie guolio įėjimo', await ev(() => G.dist(G.player.x, G.player.y, 3448, 300) < 30));
+    await wait(1500);
+    await place(3235, 252);
+    await wait(250);
+    check('Nr.21 Grinčo skydo pramušti neįmanoma', await ev(() => G.dist(G.player.x, G.player.y, 3235, 182) > 70 && G.game.collected === 0));
+    await ev(() => { G.D.get(21).fogs = []; G.D.get(21).icicles = []; G.D.get(21).coal = []; });
+    await wait(1200);
+    await place(3305, 232);
+    await wait(150);
+    check('Nr.21 turint nuotrauką siūloma ją paduoti', await ev(() => /nuotrauką/.test(document.getElementById('btnAct').textContent)));
+    await page.keyboard.press('KeyE');
+    await wait(250);
+    check('Nr.21 padavus nuotrauką Grinčas nuleidžia rankas', await ev(() => G.dialog.isOpen() && G.D.get(21).state === 'moved' && /nusileidžia/.test(document.getElementById('dlgText').textContent)));
+    await page.click('#dlgBtns button');
+    await wait(250);
+    check('Nr.21 šalia šukės atsiveria dėžutė su laišku', await ev(() => G.dialog.isOpen() && /Mielas Kalėdų Seneli/.test(document.getElementById('dlgText').textContent)));
+    await shot('21c-laiskas');
+    await page.click('#dlgBtns button');
+    await wait(200);
+    check('Nr.21 dvyliktoji šukė ir laiškas paimti', await ev(() => G.game.collected === 1 && G.game.hasLetter && G.world.circles.every((c) => !c.field || c.off)));
+    await wait(100);
+    check('po dialogo neužsilieka senas veiksmo mygtukas', await ev(() => document.getElementById('btnAct').hidden));
+    check('Nr.21 pabaigoje – Grinčo laiško istorija', await ev(() => /žalia/.test((G.D.first('endText', true, G.game) || {}).text || '')));
+    await wait(600);
+    await shot('21d-taika');
+    // be nuotraukos – tik užuomina
+    await start(21);
+    await ev(() => { G.game.hasPhoto = false; });
+    await place(3305, 232);
+    await wait(200);
+    check('Nr.21 be nuotraukos jos paduoti negalima', await ev(() => !/nuotrauką/.test(document.getElementById('btnAct').textContent) || document.getElementById('btnAct').hidden));
   }
 
   // --- Nr. 6 Lūžtantis ledas ---

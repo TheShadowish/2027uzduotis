@@ -282,4 +282,19 @@ Kiekvieną išdaigą galima išbandyti atskirai: pradžios ekrane spausk **Grin�
 
 > **Sąlyga:** Grinčo oloje veikėjas susiduria su pačiu Grinču, kuris saugo paskutinę, dvyliktąją šukę. Užduotis: Grinčas puola naudodamas ankstesnius trukdžius (varveklius, anglis, žalią rūką, savo šunį), tačiau jo nugalėti neįmanoma. Kova baigiasi tik tada, kai veikėjas paduoda Grinčui rastą seną nuotrauką: Grinčas nuleidžia rankas, ir šalia šukės atsiveria dėžutė su jo laišku Kalėdų Seneliui.
 
-Dar neįgyvendinta.
+**Failas:** [`js/trukdziai/21-finaline-kova.js`](../js/trukdziai/21-finaline-kova.js)
+
+- **Grinčo guolyje** (Grinčo olos gale) stovi pats **Grinčas**. Prieš jį, po **žaliu kerų kupolu**, guli dvyliktoji šukė.
+- Elfui įžengus į guolį, Grinčas sušunka „Paskutinė šukė – mano!“ ir ima **pulti paeiliui** (kas ~3 s), naudodamas ankstesnes išdaigas:
+  1. **varvekliai** krenta nuo lubų aplink elfą – raudoni ratai ir šešėliai rodo, kur kris;
+  2. **anglys** – Grinčas meta tris anglis su taikymu į priekį, kur elfas bėga;
+  3. **žalias rūkas** išsiplečia ten, kur stovi elfas. Neišbėgus laiku, rūkas jį **išmeta prie guolio įėjimo**;
+  4. **šuo Kudlius** (iš Nr. 18) išbėga iš guolio krašto ir puola elfą.
+- **Grinčo nugalėti neįmanoma.** Bandant prasibrauti pro kupolą, elfą atmeta („Cha! Manęs nenugalėsi!“). Kova guolyje šiek tiek apšviesta, kad puolimai būtų matomi tamsoje.
+- Be nuotraukos po kelių sekundžių pasirodo užuomina: „Gal jį sujaudintų kas nors iš praeities? Paieškok laikrodžio bokšte.“
+- Turint **seną nuotrauką** iš laikrodžio bokšto (Nr. 19), priėjus siūloma **„Paduoti nuotrauką“** (E):
+  1. Grinčas žiūri į nuotrauką, **nuleidžia rankas**, skydas užgęsta, o rūkas išsisklaido.
+  2. Šalia šukės **atsiveria medinė dėžutė su jo laišku Kalėdų Seneliui**. Laiškas nupieštas dialogo lange.
+  3. Elfas paima šukę ir laišką (+200 taškų). Grinčas lieka ramiai stovėti su nuotrauka rankose.
+- Sudėjus visas šukes, pabaigos lange papasakojama, kad Kalėdų Senelis po egle rado Grinčo laišką, o kitą rytą dirbtuvėse atsirado dar viena kėdė – žalia.
+- Treniruotėje nuotrauka duodama iš karto. Kitų išdaigų treniruotėse Grinčas jau taikus, kad netrukdytų.

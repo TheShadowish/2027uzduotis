@@ -200,6 +200,7 @@
     if (!playing) {
       $('note').hidden = true;
       $('actions').hidden = true;
+      $('btnAct').hidden = true; // kitaip po dialogo liktų senas veiksmo užrašas
       lastHud.sign = null;
       lastHud.act = null;
     }
