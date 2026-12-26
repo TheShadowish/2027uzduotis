@@ -32,6 +32,7 @@ function check(name, ok, info = '') {
   const start = (nr) => ev((n) => G.debug.startGame(n), nr || 0);
   const place = (x, y) => ev(([a, b]) => { G.player.reset(a, b); }, [x, y]);
   const has = (nr) => ev((n) => !!G.D.get(n), nr);
+  const G_START = (p) => Math.hypot(p.x - 1200, p.y - 1600) < 5;
 
   // --- Pradžia ---
   check('meniu rodomas', await ev(() => !document.getElementById('menu').hidden));
@@ -277,6 +278,36 @@ function check(name, ok, info = '') {
     await place(e.x + 70, e.y + 20);
     await wait(300);
     check('Nr.11 ledo adata apsvaigina ir atima 2 min.', (await ev(() => G.game.penalty)) === pen0 + 2);
+  }
+
+  // --- Nr. 12 Sniego seniai sargai ---
+  if (await has(12)) {
+    await start(12);
+    const walkNorth = async () => {
+      await place(1030, 580);
+      await page.keyboard.down('ArrowUp');
+      await wait(900);
+      await page.keyboard.up('ArrowUp');
+    };
+    await walkNorth();
+    const q1 = await ev(() => ({ open: G.dialog.isOpen(), n: document.querySelectorAll('#dlgBtns button').length, cur: G.D.get(12).current && G.D.get(12).current.correct }));
+    check('Nr.12 sniego senis užtveria kelią ir užduoda klausimą su 3 atsakymais', q1.open && q1.n === 3, JSON.stringify(q1));
+    await shot('12b-sargas');
+    await page.keyboard.press('Digit' + (((q1.cur + 1) % 3) + 1)); // neteisingas atsakymas
+    await wait(1200);
+    const back = await ev(() => ({ x: G.player.x, y: G.player.y, open: G.dialog.isOpen() }));
+    check('Nr.12 neteisingai atsakius elfas grąžinamas į pradžią', !back.open && G_START(back), JSON.stringify(back));
+    await ev(() => { G.D.get(12).cool = 0; });
+    await walkNorth();
+    const q2 = await ev(() => G.dialog.isOpen() && G.D.get(12).current.correct);
+    await page.keyboard.press('Digit' + (q2 + 1)); // teisingas atsakymas
+    await wait(1300);
+    await page.keyboard.down('ArrowUp');
+    await wait(900);
+    await page.keyboard.up('ArrowUp');
+    const pass = await ev(() => ({ y: G.player.y, passed: G.D.get(12).guards[0].passed, open: G.dialog.isOpen() }));
+    check('Nr.12 teisingai atsakius sargas pasitraukia ir kelias atviras', pass.passed && !pass.open && pass.y < 440, JSON.stringify(pass));
+    check('Nr.12 sargų klausimų yra bent 10', (await ev(() => G.D.get(12).questions.length)) >= 10);
   }
 
   // --- Nr. 6 Lūžtantis ledas ---

@@ -150,7 +150,17 @@ Kiekvieną išdaigą galima išbandyti atskirai: pradžios ekrane spausk **Grin�
 
 > **Sąlyga:** Sargas su mįsle. Sniego senis užtveria kelią ir užduoda klausimą apie Kalėdas. Užduotis: teisingai atsakius jis pasitraukia, o neteisingai atsakius veikėjas grąžinamas atgal į žaidimo pradžią.
 
-Dar neįgyvendinta.
+**Failas:** [`js/trukdziai/12-sniego-seniai-sargai.js`](../js/trukdziai/12-sniego-seniai-sargai.js)
+
+- Grinčas pastatė du sniego senius sargus su žaliais šalikais:
+  - **kanjono sargą** – Ledo uolų angoje, tarp dviejų sniego plytų sienų;
+  - **olos sargą** – milžiną, užtveriantį siaurą Grinčo olos urvą.
+- Kol sargas laukia, virš jo mirksi klaustukas, o mini žemėlapyje jis pažymėtas balta žalio kontūro dėmele.
+- Priėjus prie sargo atsidaro langas su jo piešiniu, **klausimu apie Kalėdas** ir **trimis atsakymais** (pele, pirštu arba klavišais 1–3). Atsakymų tvarka kaskart kita.
+- 12 klausimų apie lietuviškas Kūčių ir Kalėdų tradicijas: dvylika patiekalų, šienas po staltiese, kūčiukai su aguonų pienu, šiaudo traukimas, Trys Karaliai, Kelrodė žvaigždė ir kt.
+- **Teisingai** atsakius, sargas nuslenka į šalį ir kelias atsiveria.
+- **Neteisingai** atsakius, Grinčas nusijuokia, o elfas **grąžinamas į žaidimo pradžią** – kaimelį. Kitą kartą tas pats sargas užduos kitą klausimą.
+- Pasaulio šiaurinis ir vakarinis pakraščiai uždaryti, kad sargų nebūtų galima apeiti palei kraštą.
 
 ## Nr. 13 – Pikti pingvinai (gruodžio 14 d.)
 

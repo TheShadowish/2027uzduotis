@@ -112,6 +112,9 @@
   world.build = function () {
     const R = G.rng(2026);
 
+    // pasaulio šiaurinis ir vakarinis kraštai uždaryti, kad pakraščiu neapeitum uolų
+    world.rects.push({ x: 0, y: 0, w: W, h: 40 }, { x: 0, y: 0, w: 40, h: 600 });
+
     // --- Ledo uolų kanjonas (šiaurės vakarai) ---
     addCliff(40, 40, 1120, 120);
     addCliff(40, 420, 860, 120);
