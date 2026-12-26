@@ -228,6 +228,38 @@ function check(name, ok, info = '') {
     check('Nr.8 pūgai praėjus kauburiai išnyksta', await ev(() => !G.D.get(8).storm && G.D.get(8).mounds.length === 0 && !G.world.circles.some((c) => c.mound)));
   }
 
+  // --- Nr. 10 Šikšnosparniai ---
+  if (await has(10)) {
+    await start(10);
+    // be žibinto: einant urvu link pirmos kolonijos (2640,528) šikšnosparniai neleidžia praeiti
+    const walkUp = async () => {
+      await place(2700, 660);
+      await page.keyboard.down('ArrowUp');
+      await page.keyboard.down('ArrowLeft');
+      await wait(450);
+      await page.keyboard.up('ArrowLeft');
+      await wait(1900);
+      await page.keyboard.up('ArrowUp');
+      return ev(() => ({ y: G.player.y, hits: G.D.get(10).hits, attack: G.D.get(10).bats.filter((b) => b.state === 'attack').length }));
+    };
+    const r1 = await walkUp();
+    check('Nr.10 be žibinto šikšnosparniai puola ir atstumia', r1.hits > 0 && r1.attack > 0 && r1.y > 500, JSON.stringify(r1));
+    await shot('10b-siksnosparniai');
+    await place(2490, 790);
+    await wait(150);
+    check('Nr.10 prie stovo siūloma paimti žibintą', await ev(() => !document.getElementById('btnAct').hidden && /žibint/i.test(document.getElementById('btnAct').textContent)));
+    await page.click('#btnAct');
+    await wait(100);
+    check('Nr.10 žibintas dega', await ev(() => G.D.get(10).burn > 30));
+    await ev(() => { const d = G.D.get(10); d.hits = 0; for (const b of d.bats) { b.state = 'roost'; b.x = b.hx; b.y = b.hy; b.cool = 0; } });
+    const r2 = await walkUp();
+    check('Nr.10 su žibintu šikšnosparniai pabėga ir elfas praeina', r2.hits === 0 && r2.y < 480 && (await ev(() => G.D.get(10).bats.some((b) => b.state === 'flee'))), JSON.stringify(r2));
+    await shot('10c-zibintas');
+    await ev(() => { G.D.get(10).burn = 0.05; });
+    await wait(200);
+    check('Nr.10 žibintas dega ribotą laiką', await ev(() => G.D.get(10).burn === 0));
+  }
+
   // --- Nr. 6 Lūžtantis ledas ---
   if (await has(6)) {
     await start(6);

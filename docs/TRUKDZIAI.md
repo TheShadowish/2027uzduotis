@@ -124,7 +124,15 @@ Kiekvieną išdaigą galima išbandyti atskirai: pradžios ekrane spausk **Grin�
 
 > **Sąlyga:** Šviesos bijantys šikšnosparniai saugo kelią olose. Užduotis: juos galima nubaidyti tik paėmus žibintą, kuris dega ribotą laiką.
 
-Dar neįgyvendinta.
+**Failai:** [`js/trukdziai/10-siksnosparniai.js`](../js/trukdziai/10-siksnosparniai.js), olos žemėlapis – [`js/cave.js`](../js/cave.js)
+
+- Šiai išdaigai atsirado **Grinčo ola** – nauja požeminė žemėlapio dalis. Į ją patenkama pro angą Grinčo kaminų slėnio uoloje (už užrakintų vartų, Nr. 5). Olą sudaro urvai, salės, stalagmitai ir šviečiantys ledo kristalai. Oloje labai tamsu ir nesninga, o olos gilumoje, **Grinčo guolyje**, guli dvyliktoji šukė.
+- Urvuose kabo **keturios šikšnosparnių kolonijos** (po 6). Tamsoje matosi tik jų raudonos akys, o mini žemėlapyje kolonijos pažymėtos raudonai.
+- Prisiartinus **be šviesos**, šikšnosparniai pakyla ir puola: įkandę apsvaigina elfą ir **stumia jį atgal**, todėl pro koloniją nepraeisi.
+- Prie olos įėjimo stovi **žibintų stovas**. Paspaudus „Paimti žibintą“ (E arba mygtukas), žibintas **dega 40 sekundžių**:
+  - elfo šviesa oloje sustiprėja;
+  - šviesos bijantys šikšnosparniai **išsilaksto** į tamsius kampus ir ten tūno, kol šviesa nutolsta.
+- Kai lieka 8 s, pasirodo įspėjimas, o paskutines sekundes liepsna mirgėja. Užgesus naują žibintą galima pasiimti prie stovo. Viršuje rodomas likęs degimo laikas.
 
 ## Nr. 11 – Ledo kerai (gruodžio 12 d.)
 

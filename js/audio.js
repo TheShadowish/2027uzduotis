@@ -146,6 +146,15 @@
       noise(t, 0.6, 0.18, 'lowpass', 600, 200, 1);
       tone(midi(50), t, 0.8, 'sine', 0.12, sfxBus, 0.05, midi(43));
     },
+    squeak() {
+      const t = ctx.currentTime;
+      for (let i = 0; i < 3; i++) tone(3200 + Math.random() * 900, t + i * 0.06 + Math.random() * 0.03, 0.05, 'square', 0.035, sfxBus, 0.003, 2400);
+    },
+    lantern() {
+      const t = ctx.currentTime;
+      noise(t, 0.25, 0.2, 'highpass', 1500, 3000, 1);
+      tone(midi(69), t + 0.05, 0.5, 'sine', 0.12, sfxBus, 0.02, midi(76));
+    },
     whoosh() { noise(ctx.currentTime, 0.9, 0.08, 'bandpass', 400, 2200, 2.5); },
     thud() {
       const t = ctx.currentTime;
