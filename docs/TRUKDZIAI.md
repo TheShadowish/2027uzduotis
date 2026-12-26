@@ -197,7 +197,16 @@ Kiekvieną išdaigą galima išbandyti atskirai: pradžios ekrane spausk **Grin�
 
 > **Sąlyga:** Grinčas užbūrė eglutes ir užrakino kelią per mišką. Užduotis: eglių lemputės sumirksi tam tikra tvarka, o veikėjas turi tą tvarką atsiminti ir paliesti egles ta pačia seka. Kiekvieną kartą seka pailgėja viena egle, o suklydus viskas prasideda iš naujo.
 
-Dar neįgyvendinta.
+**Failas:** [`js/trukdziai/15-uzburtos-egles.js`](../js/trukdziai/15-uzburtos-egles.js)
+
+- Pietvakarių miško kampą, kuriame guli šukė, Grinčas aptvėrė **užburta eglaičių gyvatvore**, o kelią per ją užrakino violetiniu **magišku skydu**. Gyvatvorė siekia pasaulio kraštus, todėl jos neapeisi.
+- Šalia, miško aikštelėje, stovi **keturios užburtos eglės** su raudonomis, geltonomis, mėlynomis ir rožinėmis lemputėmis. Po kiekviena eglė yra tos pačios spalvos ratas – ten egles ir reikia paliesti.
+- Priėjus eglės **sumirksi tam tikra tvarka**: kiekviena užsidega ryškiai, nušviečia aplinką ir suskamba savo nata. Tada egles reikia **paliesti ta pačia seka** – įeiti į spalvotą ratą po egle.
+- **Kas raundą seka pailgėja viena egle**: 2 → 3 → 4. Pradžia lieka ta pati, prie jos prisideda nauja eglė.
+- **Suklydus** Grinčas nusijuokia, o **viskas prasideda iš naujo** – nuo naujos 2 eglių sekos.
+- Įveikus visus tris raundus skydas dingsta, kelias per mišką atsiveria, o elfas gauna +50 taškų.
+- Viršuje rodoma, ar dabar reikia įsiminti seką, ar ją kartoti, ir kiek eglių jau paliesta.
+- Ledo kerų (Nr. 11) eglės prie šios aikštelės neparenkamos, kad išdaigos viena kitai netrukdytų.
 
 ## Nr. 16 – Sugadintos dovanos (gruodžio 17 d.)
 

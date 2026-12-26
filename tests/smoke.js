@@ -364,6 +364,52 @@ function check(name, ok, info = '') {
     check('Nr.14 po kurio laiko raidės subyra', await ev(() => !G.world.circles.some((c) => c.letter)));
   }
 
+  // --- Nr. 15 Užburtos eglės ---
+  if (await has(15)) {
+    await start(15);
+    const tryGate = async () => {
+      await place(560, 1362);
+      await page.keyboard.down('ArrowLeft');
+      await wait(700);
+      await page.keyboard.up('ArrowLeft');
+      return ev(() => G.player.x);
+    };
+    check('Nr.15 kelias per mišką užrakintas', (await tryGate()) > 520);
+    check('Nr.15 gyvatvorės neapeisi pakraščiu', await ev(async () => {
+      for (const [x, y] of [[300, 1300], [540, 1700]]) {
+        G.player.reset(x, y);
+        for (let i = 0; i < 40; i++) G.world.move(G.player, x < 500 ? 0 : -8, x < 500 ? 8 : 0);
+        if (G.player.x < 512 && G.player.y > 1338) return false;
+      }
+      return true;
+    }));
+    await place(625, 1445);
+    await wait(150);
+    const touch = async (i) => {
+      const t = await ev((k) => { const t = G.D.get(15).trees[k]; return { x: t.x, y: t.y }; }, i);
+      await place(t.x + 30, t.y + 6);
+      await wait(120);
+      await place(625, 1445);
+      await wait(120);
+    };
+    const waitInput = async () => { for (let k = 0; k < 40 && (await ev(() => G.D.get(15).phase)) !== 'input'; k++) await wait(150); };
+    await waitInput();
+    await shot('15b-egles');
+    check('Nr.15 eglės sumirksi seka iš 2', await ev(() => G.D.get(15).phase === 'input' && G.D.get(15).seq.length === 2));
+    // klaida: paliečiama ne ta eglė
+    const wrong = await ev(() => (G.D.get(15).seq[0] + 1) % 4);
+    await touch(wrong);
+    check('Nr.15 suklydus viskas prasideda iš naujo', await ev(() => G.D.get(15).fails === 1 && G.D.get(15).round === 0 && G.D.get(15).phase === 'show'));
+    for (let r = 0; r < 3; r++) {
+      await waitInput();
+      const seq = await ev(() => G.D.get(15).seq.slice(0, [2, 3, 4][G.D.get(15).round]));
+      for (const i of seq) await touch(i);
+      if (r < 2) check(`Nr.15 seka pailgėja (${seq.length + 1})`, await ev((n) => G.D.get(15).seq.length === n, seq.length + 1));
+    }
+    check('Nr.15 įveikus visus raundus kelias atsiveria', await ev(() => G.D.get(15).open));
+    check('Nr.15 pro atvertą kelią galima praeiti', (await tryGate()) < 500);
+  }
+
   // --- Nr. 6 Lūžtantis ledas ---
   if (await has(6)) {
     await start(6);

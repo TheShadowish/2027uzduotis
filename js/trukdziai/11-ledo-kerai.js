@@ -19,15 +19,20 @@
     trees: [],
     needles: [],
 
-    setup(world) {
-      // užkerėtos eglės: miške, netoli takų, ne per arti viena kitos
+    // Užkerėtos eglės parenkamos pirmo žaidimo pradžioje, kai jau sustatytos visų
+    // išdaigų kliūtys (kad kitos išdaigos jų nepašalintų).
+    pick() {
+      const world = G.world;
+      // miške, netoli takų, ne per arti viena kitos
       const forest = (x, y) => x < 840 && y > 600;
-      const cand = world.statics.filter((s) => s.kind === 'tree' && forest(s.ref.x, s.ref.y));
+      const cand = world.statics.filter((s) => s.kind === 'tree' && !s.draw && !s.ref.hedge && !s.ref.magic && forest(s.ref.x, s.ref.y));
       cand.sort((a, b) => (a.ref.x * 7 + a.ref.y * 13) % 97 - (b.ref.x * 7 + b.ref.y * 13) % 97);
       for (const st of cand) {
         const t = st.ref;
         if (!world.onPath(t.x, t.y, 95) || world.onPath(t.x, t.y, 48)) continue;
-        if (this.trees.some((e) => G.dist(e.x, e.y, t.x, t.y) < 170)) continue;
+        const simon = G.D.get(15); // ne prie užburtų eglių aikštelės (Nr. 15)
+        if (simon && simon.trees.some((m) => G.dist(m.x, m.y, t.x, t.y) < 200)) continue;
+        if (this.trees.some((e) => G.dist(e.x, e.y, t.x, t.y) < 150)) continue;
         if (this.trees.length >= 14) break;
         const e = { x: t.x, y: t.y, t, freeze: 0, state: 'idle', timer: 0, seed: Math.floor(t.x * 31 + t.y) };
         this.trees.push(e);
@@ -36,6 +41,10 @@
     },
 
     reset() {
+      if (!this.picked) {
+        this.picked = true;
+        this.pick();
+      }
       this.needles = [];
       for (const e of this.trees) {
         e.state = 'idle';
