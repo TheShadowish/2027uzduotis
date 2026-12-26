@@ -268,7 +268,15 @@ Kiekvieną išdaigą galima išbandyti atskirai: pradžios ekrane spausk **Grin�
 
 > **Sąlyga:** Veikėjui radus šukę, ją pagriebia paslaptingas šešėlis ir pabėga. Užduotis: veikėjas turi vytis šešėlį, o pasivijęs pamato, kad tai ne Grinčas, o elfas, kuris šnabžda: „Kalėdų Senelis liepė jos neatiduoti.“
 
-Dar neįgyvendinta.
+**Failas:** [`js/trukdziai/20-pavogta-suke.js`](../js/trukdziai/20-pavogta-suke.js)
+
+- Kai elfas prieina prie šukės Sniego laukuose (prie kelio į Ledo uolas), iš priešingos pusės iššoka **paslaptingas šešėlis** – tamsi figūra su gobtuvu ir šviečiančiomis akimis. Jis **pagriebia šukę** ir su sukikenimu leidžiasi bėgti.
+- Šešėlis bėga nuo elfo, vingiuodamas ir apeidamas medžius, uolas ir namus.
+  - Iš pradžių jis **greitesnis už elfą** (250 px/s), bet bėgdamas **pavargsta** iki 105 px/s. Viršuje rodoma, kiek jam liko jėgų.
+  - Jei elfas atsilieka per toli, šešėlis sustoja pailsėti ir laukia – jėgos pamažu grįžta.
+  - Šukė šviečia jo rankose, o žemėlapyje šešėlis mirksi geltonai.
+- **Pasivijus** paaiškėja, kad tai **ne Grinčas, o mažas elfas** tamsiu apsiaustu (nupieštas dialogo lange su pirštu prie lūpų). Jis šnabžda: **„Kalėdų Senelis liepė jos neatiduoti.“**
+- Paklaustas kodėl, elfas paaiškina, kad, anot Senelio, šukes surinks tik tas, kuris nepasiduos. Tada **atiduoda šukę** ir perspėja saugotis Grinčo olos (užuomina apie finalinę kovą). Elfas gauna šukę ir +50 taškų.
 
 ## Nr. 21 – Finalinė kova (gruodžio 22 d.)
 

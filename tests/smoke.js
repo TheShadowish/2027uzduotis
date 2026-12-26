@@ -533,6 +533,35 @@ function check(name, ok, info = '') {
     await shot('19c-bokstas');
   }
 
+  // --- Nr. 20 Pavogta šukė ---
+  if (await has(20)) {
+    await start(20);
+    await place(1080, 690);
+    await wait(200);
+    check('Nr.20 šešėlis pagriebia rastą šukę', await ev(() => G.D.get(20).state === 'flee' && G.D.get(20).shard.taken && G.game.collected === 0));
+    await wait(1200);
+    await shot('20b-seselis');
+    check('Nr.20 šešėlis pabėga', await ev(() => G.dist(G.D.get(20).sh.x, G.D.get(20).sh.y, G.player.x, G.player.y) > 120));
+    // vejamės: elfas eina tiesiai link šešėlio
+    let caught = false;
+    for (let k = 0; k < 120 && !caught; k++) {
+      await ev(() => {
+        const sh = G.D.get(20).sh, p = G.player;
+        const a = Math.atan2(sh.y - p.y, sh.x - p.x);
+        G.input.keys.clear && 0;
+        G.world.move(p, Math.cos(a) * 175 * 0.1, Math.sin(a) * 175 * 0.1);
+      });
+      await wait(100);
+      caught = await ev(() => G.D.get(20).state === 'caught');
+    }
+    check('Nr.20 pavargęs šešėlis pasivejamas', caught);
+    check('Nr.20 tai elfas, kuris šnabžda', await ev(() => G.dialog.isOpen() && /Kalėdų Senelis liepė jos neatiduoti/.test(document.getElementById('dlgText').textContent)));
+    await shot('20c-elfas');
+    await page.click('#dlgBtns button');
+    await wait(150);
+    check('Nr.20 elfas atiduoda šukę', await ev(() => G.game.collected === 1 && G.D.get(20).state === 'done'));
+  }
+
   // --- Nr. 6 Lūžtantis ledas ---
   if (await has(6)) {
     await start(6);
