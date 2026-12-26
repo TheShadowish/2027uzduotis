@@ -69,6 +69,7 @@
         G.audio.play('pickup');
         G.fx.burst(p.x, p.y - 8, '#ffe9a0', 18, 100, 0.7);
         G.toast(`Rakto dalis (${p.name}) rasta! ${this.got}/3`, 'gold');
+        G.emit('keypart', p);
       }
       if (this.open) return;
       const gx = GATE.x + GATE.w / 2, gy = GATE.y + GATE.h;

@@ -281,6 +281,7 @@
         : 'Žvaigždė liko nesudėta, o Grinčas trina rankas. Bandyk dar kartą – šukės laukia.';
       const rows = [
         ['Šukės', `${game.collected}/12`],
+        ['Taškai', String(G.score.value)],
         ['Laikas', won ? G.fmtClock(game.minutes) : '24:00'],
         ['Grinčo baudos', `${Math.round(game.penalty)} min.`]
       ];
@@ -564,6 +565,8 @@
     }
     const cnt = `${game.collected}/12`;
     if (lastHud.cnt !== cnt) { $('count').textContent = 'Šukės ' + cnt; lastHud.cnt = cnt; }
+    const sc = '⭐ ' + G.score.value;
+    if (lastHud.sc !== sc) { $('score').textContent = sc; lastHud.sc = sc; }
     const zone = (game.practice ? 'Treniruotė · ' : '') + G.world.zoneAt(G.player.x, G.player.y);
     if (lastHud.zone !== zone) { $('zone').textContent = zone; lastHud.zone = zone; }
 

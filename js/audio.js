@@ -165,6 +165,11 @@
       for (let i = 0; i < 5; i++) tone(2400 + i * 300, t + i * 0.02, 0.12, 'triangle', 0.05, sfxBus, 0.002, 900);
       noise(t, 0.2, 0.2, 'highpass', 4000, null, 1);
     },
+    candy() {
+      const t = ctx.currentTime;
+      bell(midi(84), t, 0.25, 0.1);
+      bell(midi(91), t + 0.05, 0.3, 0.08);
+    },
     whoosh() { noise(ctx.currentTime, 0.9, 0.08, 'bandpass', 400, 2200, 2.5); },
     thud() {
       const t = ctx.currentTime;

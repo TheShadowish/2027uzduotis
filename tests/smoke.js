@@ -103,6 +103,17 @@ function check(name, ok, info = '') {
     await shot('03-varvekliai');
   }
 
+  // --- Taškai ---
+  {
+    await start(0);
+    const c = await ev(() => { const c = G.score.candies[0]; return { x: c.x, y: c.y, n: G.score.candies.length }; });
+    check('taškai: po žemėlapį išbarstyta saldainių lazdelių', c.n >= 30, String(c.n));
+    await place(c.x, c.y + 6);
+    await wait(150);
+    check('taškai: saldainio lazdelė duoda 10 taškų', (await ev(() => G.score.value)) === 10);
+    check('taškai: rodomi viršutinėje juostoje', await ev(() => document.getElementById('score').textContent.includes('10')));
+  }
+
   // --- Grinčo ola ---
   {
     await start(5); // treniruotė: vartai uždaryti, bet į slėnį perkeliame tiesiai

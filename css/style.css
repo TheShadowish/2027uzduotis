@@ -65,13 +65,19 @@ button.icon { width: 44px; padding: 0; font-size: 18px; }
 .pill.gold { color: var(--gold); }
 .pill.late { color: #ff8d7f; border-color: #ff8d7f; animation: pulse 1s infinite; }
 .pill.zone { font-weight: 700; color: var(--muted); }
+#score { color: #ffe9a8; }
 .pill.small { padding: 3px 10px; font-size: 14px; }
 .pill.bad { color: #ff8d7f; border-color: rgba(255, 141, 127, 0.7); }
 .pill.grinch { color: var(--grinch); border-color: rgba(139, 217, 79, 0.7); }
 .pill.ok { color: #bfe8ff; border-color: rgba(191, 232, 255, 0.6); }
 #status { margin-top: 6px; gap: 6px; }
 #status:empty { display: none; }
-@media (max-width: 480px) { .pill.zone { display: none; } }
+@media (max-width: 480px) {
+  .pill.zone { display: none; }
+  #hud .bar:first-child { gap: 5px; }
+  #hud .bar:first-child .pill { padding: 5px 9px; font-size: 15px; }
+  #hud .bar:first-child button.icon { width: 38px; }
+}
 
 #toasts {
   position: fixed;
