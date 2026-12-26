@@ -138,7 +138,13 @@ Kiekvieną išdaigą galima išbandyti atskirai: pradžios ekrane spausk **Grin�
 
 > **Sąlyga:** Grinčas užkerėjo eglių mišką. Užduotis: veikėjui praeinant, eglės sustingsta į ledą ir paleidžia aštrias ledo adatas.
 
-Dar neįgyvendinta.
+**Failas:** [`js/trukdziai/11-ledo-kerai.js`](../js/trukdziai/11-ledo-kerai.js)
+
+- Eglių miške prie takų Grinčas užkerėjo iki 14 eglių. Jas išduoda melsvi žiburėliai šakose – atidus žaidėjas jas pastebi iš anksto.
+- Elfui priartėjus (~90 px), eglė per 0,7 s **sustingsta į ledą**: ją apgaubia permatomas ledo apvalkalas su spygliais, pasigirsta ledo traškesys.
+- Tada eglė į visas puses paleidžia **10 aštrių ledo adatų**. Jos skrieja iki 270 px ir šviečia tamsoje.
+- Pataikiusi adata apsvaigina elfą, atstumia jį skrydžio kryptimi ir atima **2 minutes**.
+- Sustingusi eglė po 6 s pradeda tirpti, o po 10 s vėl laukia praeivio. Taip pat galima prabėgti greitai arba eglę apeiti kitu taku.
 
 ## Nr. 12 – Sniego seniai sargai (gruodžio 13 d.)
 

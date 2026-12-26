@@ -155,6 +155,16 @@
       noise(t, 0.25, 0.2, 'highpass', 1500, 3000, 1);
       tone(midi(69), t + 0.05, 0.5, 'sine', 0.12, sfxBus, 0.02, midi(76));
     },
+    freeze() {
+      const t = ctx.currentTime;
+      noise(t, 0.6, 0.18, 'highpass', 3000, 6000, 1);
+      [88, 91, 95].forEach((n, i) => tone(midi(n), t + i * 0.12, 0.25, 'sine', 0.05, sfxBus));
+    },
+    needles() {
+      const t = ctx.currentTime;
+      for (let i = 0; i < 5; i++) tone(2400 + i * 300, t + i * 0.02, 0.12, 'triangle', 0.05, sfxBus, 0.002, 900);
+      noise(t, 0.2, 0.2, 'highpass', 4000, null, 1);
+    },
     whoosh() { noise(ctx.currentTime, 0.9, 0.08, 'bandpass', 400, 2200, 2.5); },
     thud() {
       const t = ctx.currentTime;

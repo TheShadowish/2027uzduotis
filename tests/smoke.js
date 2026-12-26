@@ -260,6 +260,25 @@ function check(name, ok, info = '') {
     check('Nr.10 žibintas dega ribotą laiką', await ev(() => G.D.get(10).burn === 0));
   }
 
+  // --- Nr. 11 Ledo kerai ---
+  if (await has(11)) {
+    await start(11);
+    const n11 = await ev(() => G.D.get(11).trees.length);
+    check('Nr.11 miške yra užkerėtų eglių', n11 >= 8, String(n11));
+    const e = await ev(() => { const t = G.D.get(11).trees[0]; return { x: t.x, y: t.y }; });
+    await place(e.x + 70, e.y + 20);
+    await wait(250);
+    check('Nr.11 priartėjus eglė stingsta į ledą', await ev(() => G.D.get(11).trees[0].state === 'freezing'));
+    await wait(650);
+    check('Nr.11 sustingusi eglė paleidžia ledo adatas', await ev(() => G.D.get(11).trees[0].state === 'frozen' && G.D.get(11).needles.length > 0));
+    await shot('11b-ledo-kerai');
+    const pen0 = await ev(() => G.game.penalty);
+    await ev(([x, y]) => { const d = G.D.get(11); d.needles = [{ x: x - 30, y: y - 16, a: 0, dist: 0 }]; G.player.blink = 0; }, [e.x + 70, e.y + 20]);
+    await place(e.x + 70, e.y + 20);
+    await wait(300);
+    check('Nr.11 ledo adata apsvaigina ir atima 2 min.', (await ev(() => G.game.penalty)) === pen0 + 2);
+  }
+
   // --- Nr. 6 Lūžtantis ledas ---
   if (await has(6)) {
     await start(6);
