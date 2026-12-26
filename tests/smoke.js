@@ -512,6 +512,27 @@ function check(name, ok, info = '') {
     check('Nr.18 palietus šunį batas atgaunamas', await ev(() => G.D.get(18).boot && G.D.get(18).state === 'away'));
   }
 
+  // --- Nr. 19 Pagreitintas laikrodis ---
+  if (await has(19)) {
+    await start(19);
+    const m0 = await ev(() => G.game.minutes);
+    await wait(2000);
+    const m1 = await ev(() => G.game.minutes);
+    check('Nr.19 laikas bėga dvigubai greičiau', await ev(() => G.D.reduce('timeScale', 1) === 2) && m1 - m0 > 4.5, (m1 - m0).toFixed(2));
+    await place(2230, 1690);
+    await wait(150);
+    check('Nr.19 prie laikrodžio siūloma atidaryti langelį', await ev(() => /langelį/.test(document.getElementById('btnAct').textContent)));
+    await page.keyboard.press('KeyE');
+    await wait(300);
+    check('Nr.19 langelyje – sena nuotrauka', await ev(() => G.dialog.isOpen() && /50 metų/.test(document.getElementById('dlgText').textContent) && G.game.hasPhoto));
+    await shot('19b-nuotrauka');
+    await page.click('#dlgBtns button');
+    await wait(150);
+    check('Nr.19 pataisytas laikrodis eina normaliai', await ev(() => G.D.reduce('timeScale', 1) === 1 && G.game.state === 'playing'));
+    await wait(300);
+    await shot('19c-bokstas');
+  }
+
   // --- Nr. 6 Lūžtantis ledas ---
   if (await has(6)) {
     await start(6);

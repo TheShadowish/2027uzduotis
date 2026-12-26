@@ -118,6 +118,11 @@
       bell(midi(98), t + 0.06, 0.4, vol * 0.6);
     },
     tick() { tone(1800, ctx.currentTime, 0.05, 'square', 0.04, sfxBus); },
+    tickAt(vol = 1) {
+      const t = ctx.currentTime;
+      tone(2400, t, 0.03, 'square', 0.05 * vol, sfxBus);
+      tone(1200, t + 0.12, 0.03, 'square', 0.04 * vol, sfxBus);
+    },
     swap(back) {
       const t = ctx.currentTime;
       const a = back ? [72, 79] : [79, 72];

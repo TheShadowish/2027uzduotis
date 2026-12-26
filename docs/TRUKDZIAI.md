@@ -254,7 +254,15 @@ Kiekvieną išdaigą galima išbandyti atskirai: pradžios ekrane spausk **Grin�
 
 > **Sąlyga:** Grinčas užbūrė laikrodį, ir šis ėmė skubėti, todėl žaidimo laikas bėga dvigubai greičiau. Užduotis: veikėjas turi surasti laikrodį ir atidaryti jo langelį, kad jį pataisytų, o viduje randa nuotrauką su Kalėdų Seneliu ir Grinču, darytą prieš 50 metų.
 
-Dar neįgyvendinta.
+**Failas:** [`js/trukdziai/19-pagreitintas-laikrodis.js`](../js/trukdziai/19-pagreitintas-laikrodis.js)
+
+- Sniego laukų pietryčiuose stovi senas kaimelio **laikrodžio bokštas**. Grinčas jį užbūrė: ciferblatas švyti žaliai, rodyklės sukasi kaip pašėlusios, švytuoklė mosuoja, o **žaidimo laikas iki vidurnakčio bėga dvigubai greičiau**.
+- Bokštą reikia **surasti pačiam**:
+  - jį išduoda skubus **tiksėjimas** – kuo arčiau, tuo garsiau;
+  - žaidžiantiems be garso po minutės bokštas ima mirksėti žemėlapyje.
+- Priėjus siūloma **„Atidaryti laikrodžio langelį“** (E). Kerai nutrūksta, laikas vėl bėga įprastai, o pataisytos rodyklės rodo žaidimo laiką. Elfas gauna +50 taškų.
+- **Langelio viduje** – sena, pageltusi **nuotrauka**: jaunas Kalėdų Senelis ir mažas Grinčas apsikabinę prie dirbtuvių, o kitoje pusėje užrašyta: „Dirbtuvėse. Prieš 50 metų.“ Nuotrauka nupiešta dialogo lange.
+- Elfas nuotrauką pasiima (viršuje rodoma „📷 Sena nuotrauka“) – jos prireiks **finalinėje kovoje (Nr. 21)**.
 
 ## Nr. 20 – Pavogta šukė (gruodžio 21 d.)
 
