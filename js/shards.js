@@ -61,7 +61,7 @@
       g.rotate(Math.sin(time * 0.9 + s.phase) * 0.25);
       const gr = g.createLinearGradient(-8, -10, 8, 10);
       if (fake) {
-        // 1976-ųjų stiklinio burbulo šukė: blyškesnė, šaltesnė, nemirksi
+        // Grinčo užkerėta anglis, apsimetusi šuke: blyškesnė, šaltesnė, nemirksi
         gr.addColorStop(0, '#f6f7e6');
         gr.addColorStop(0.5, '#dfe2b8');
         gr.addColorStop(1, '#a9b884');

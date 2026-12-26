@@ -24,18 +24,31 @@
 //   });
 // Veiksmui (E klavišas arba mygtukas) update metu kviečiama G.act.offer(tekstas, fn).
 (function (G) {
-  // Kalendorius: gruodžio 2–22 d. kasdien po naują išdaigą.
-  const known = {
-    1: 'Klampios pusnys',
-    2: 'Varvekliai',
-    6: 'Pėdsakai ant ledo',
-    7: 'Sumaišytos šukės',
-    9: 'Žalias rūkas'
-  };
-  G.calendar = [];
-  for (let nr = 1; nr <= 21; nr++) {
-    G.calendar.push({ nr, day: nr + 1, title: known[nr] || null });
-  }
+  // Kalendorius: gruodžio 2–22 d. kasdien po naują išdaigą (oficialūs pavadinimai ir sąlygos iš Discord).
+  const known = [
+    ['Klampios pusnys', 'Grinčas supustė sniegą ant kelių: zonose veikėjas juda dvigubai lėčiau.'],
+    ['Varvekliai', 'Grinčas apkalė uolas varvekliais: veikėjui priartėjus, varveklis sudreba ir po sekundės nukrenta.'],
+    ['Anglių lietus', 'Grinčas mėto anglis, keliančias juodus dūmus: anglis sudūžta ir kelias sekundes ekranas aptemsta.'],
+    ['Apversti ženklai', 'Grinčas apsuko kelio rodykles: palietus apverstą ženklą, valdymas kelioms sekundėms susikeičia.'],
+    ['Užrakinti vartai', 'Grinčas paslėpė tris rakto dalis: vartai atsidaro tik surinkus visas tris.'],
+    ['Lūžtantis ledas', 'Grinčas palieka pėdsakus ant ledo: saugu eiti tik žaliais pėdsakais, kitur ledas lūžta.'],
+    ['Netikros šukės', 'Grinčas sumaišė šukes: paimta netikra šukė virsta anglimi, o šalia atsiranda raštelis apie tai, kas nutiko prieš 50 metų.'],
+    ['Pūga', 'Grinčas sukėlė pūgą: ant kelio atsiranda sniego kauburiai, kuriuos reikia peršokti.'],
+    ['Žalias rūkas', 'Grinčas leidžia žalią rūką: patekęs į jį veikėjas grįžta į žaidimo pradžią.'],
+    ['Šikšnosparniai', 'Šviesos bijantys šikšnosparniai saugo kelią olose: juos nubaido tik ribotą laiką degantis žibintas.'],
+    ['Ledo kerai', 'Grinčas užkerėjo eglių mišką: veikėjui praeinant, eglės sustingsta į ledą ir paleidžia ledo adatas.'],
+    ['Sniego seniai sargai', 'Sniego senis užtveria kelią ir užduoda klausimą apie Kalėdas: teisingai atsakius pasitraukia, neteisingai – atgal į pradžią.'],
+    ['Pikti pingvinai', 'Pamiršti pingvinai puola veikėją, kol šis neatiduoda jiems dovanos – dalies surinktų taškų.'],
+    ['Grinčo juokas', 'Iš dangaus krenta didelės raidės „CHA CHA CHA“ – kliūtys, nuo kurių reikia išsisukti.'],
+    ['Užburtos eglės', 'Eglių lemputės sumirksi tam tikra tvarka – reikia paliesti egles ta pačia seka; seka vis ilgėja.'],
+    ['Sugadintos dovanos', 'Dovaną reikia nunešti iki lygio pabaigos, bet ji kas kelias sekundes sunkėja.'],
+    ['Lavina', 'Nuo kalno rieda dideli eglutės žaisliukai: atšoka nuo kliūčių, o pataikę atima gyvybę.'],
+    ['Grinčo šuo', 'Šuo seka pėdsakais: stovint jis prieina, pagriebia batą ir pabėga; be bato eini lėčiau.'],
+    ['Pagreitintas laikrodis', 'Laikas bėga dvigubai greičiau: reikia surasti laikrodį ir jį pataisyti; viduje – sena nuotrauka.'],
+    ['Pavogta šukė', 'Paslaptingas šešėlis pagriebia šukę ir pabėga – reikia jį pavyti.'],
+    ['Finalinė kova', 'Grinčo oloje Grinčas saugo paskutinę šukę; kova baigiasi tik padavus jam seną nuotrauką.']
+  ];
+  G.calendar = known.map(([title, task], i) => ({ nr: i + 1, day: i + 2, title, task }));
 
   G.disruptions = [];
   G.registerDisruption = function (d) {

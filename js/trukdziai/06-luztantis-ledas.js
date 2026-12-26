@@ -1,6 +1,8 @@
 'use strict';
-// Grinčo išdaiga Nr. 6 (gruodžio 7 d.): Pėdsakai ant ledo.
-// Ežero ledas suplonėjo. Grinčas perėjo ežerą ir paliko pėdsakus – tik jais
+// Grinčo išdaiga Nr. 6 (gruodžio 7 d.): Lūžtantis ledas.
+// Sąlyga: „Grinčas palieka pėdsakus ant ledo. Saugu eiti tik žaliais Grinčo
+// pėdsakais, o kitur ledas lūžta.“
+// Ežero ledas suplonėjo. Grinčas perėjo ežerą ir paliko žalius pėdsakus – tik jais
 // eidamas elfas nepramuš ledo. Nukrypus ledas sutraška, o po akimirkos įlūžta:
 // elfas iškrenta į krantą ir praranda 3 minutes. Pramušta eketė po kiek laiko užšąla.
 (function (G) {
@@ -19,8 +21,8 @@
 
   const d = {
     nr: 6,
-    title: 'Pėdsakai ant ledo',
-    about: 'Ežero ledas plonas. Saugu eiti tik Grinčo pėdsakais – nukrypus ledas įlūžta, elfas atsiduria krante ir praranda 3 minutes.',
+    title: 'Lūžtantis ledas',
+    about: 'Ežero ledas plonas. Saugu eiti tik žaliais Grinčo pėdsakais – kitur ledas lūžta, elfas atsiduria krante ir praranda 3 minutes.',
     practice: { x: SHORE.x, y: SHORE.y },
     safe: new Set(),
     cells: new Map(),
@@ -53,7 +55,7 @@
       this.safe.clear();
       for (const r of ROUTES) for (const [i, j] of r) this.safe.add(this.key(i, j));
       world.clearAround(1410, 990, 26);
-      world.addSign(1410, 990, 'Plonas ledas', 'Ledas suplonėjo! Grinčas perėjo ežerą – jo pėdsakai rodo, kur ledas laiko. Nukrypsi – įlūši.');
+      world.addSign(1410, 990, 'Lūžtantis ledas', 'Ledas suplonėjo! Grinčas perėjo ežerą – jo žali pėdsakai rodo, kur ledas laiko. Nukrypsi – įlūši.');
 
       // Grinčo pėdsakai nupiešiami ant ledo
       world.groundPainters.push((g) => {
@@ -79,7 +81,7 @@
       g.save();
       g.translate(x, y);
       g.rotate(ang);
-      g.fillStyle = 'rgba(52,104,46,0.6)';
+      g.fillStyle = 'rgba(58,150,48,0.72)'; // žali Grinčo pėdsakai
       g.beginPath();
       g.ellipse(0, 0, 9, 5, 0, 0, TAU);
       g.fill();
@@ -99,7 +101,7 @@
       const P = G.player;
       let cur = null;
       if (P.hidden <= 0 && this.onIce(P.x, P.y)) {
-        G.once('ice', () => G.toast('Ledas plonas! Eik tik Grinčo pėdsakais.', 'grinch'));
+        G.once('ice', () => G.toast('Ledas plonas! Eik tik žaliais Grinčo pėdsakais.', 'grinch'));
         const [i, j] = this.cellOf(P.x, P.y);
         const k = this.key(i, j);
         if (!this.safe.has(k)) {

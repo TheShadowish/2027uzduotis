@@ -94,13 +94,15 @@ function check(name, ok, info = '') {
     const ic = await ev(() => { const i = G.D.get(2).icicles[3]; return { x: i.x, gy: i.gy }; });
     const before = await ev(() => G.game.penalty);
     await place(ic.x, ic.gy);
-    await wait(1600);
+    await wait(700);
+    check('Nr.2 varveklis dar dreba (krenta tik po sekundės)', await ev(() => G.D.get(2).icicles[3].state === 'shake'));
+    await wait(900);
     const st = await ev(() => ({ pen: G.game.penalty, s: G.D.get(2).icicles[3].state }));
     check('Nr.2 varveklis nukrito ant elfo ir pridėjo baudą', st.pen > before, `bauda ${st.pen} min., būsena ${st.s}`);
     await shot('03-varvekliai');
   }
 
-  // --- Nr. 6 Pėdsakai ant ledo ---
+  // --- Nr. 6 Lūžtantis ledas ---
   if (await has(6)) {
     await start(6);
     const safe = await ev(() => G.D.get(6).cellCenter(2, 6));
@@ -118,7 +120,7 @@ function check(name, ok, info = '') {
     await shot('04-ledas');
   }
 
-  // --- Nr. 7 Sumaišytos šukės ---
+  // --- Nr. 7 Netikros šukės ---
   if (await has(7)) {
     await start(7);
     const info = await ev(() => ({ fakes: G.shards.list.filter((s) => !s.real).length, real: G.shards.list.filter((s) => s.real).length }));
@@ -128,6 +130,14 @@ function check(name, ok, info = '') {
     await wait(300);
     const r = await ev(() => ({ c: G.game.collected, pen: G.game.penalty, fakes: G.game.fakes }));
     check('Nr.7 netikra šukė neskaičiuojama ir baudžiama', r.c === 0 && r.pen > 0 && r.fakes === 1, JSON.stringify(r));
+    const coal = await ev(([x, y]) => {
+      const d = G.D.get(7);
+      const s = G.world.signNear(x + 34, y + 10);
+      return { coals: d.coals.length, note: s ? s.title : null, fifty: !!(s && /50 metų/.test(s.text)) };
+    }, [fake.x, fake.y]);
+    check('Nr.7 netikra šukė virto anglimi, šalia – raštelis apie prieš 50 metų', coal.coals === 1 && coal.note && coal.fifty, JSON.stringify(coal));
+    await wait(200);
+    check('Nr.7 raštelis rodomas užrašų lange', await ev(() => !document.getElementById('note').hidden && /raštelis/.test(document.getElementById('noteTitle').textContent)));
     await shot('05-sukes');
   }
 

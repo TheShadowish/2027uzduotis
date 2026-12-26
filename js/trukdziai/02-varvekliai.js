@@ -1,17 +1,17 @@
 'use strict';
 // Grinčo išdaiga Nr. 2 (gruodžio 3 d.): Varvekliai.
-// Grinčas apkabino Ledo uolas aštriais varvekliais. Kai elfas prieina po varvekliu,
-// šis sudreba, o po akimirkos nukrenta. Pataikęs varveklis apsvaigina elfą
-// ir atima 5 minutes. Po kurio laiko varveklis vėl priauga.
+// Sąlyga: „Grinčas apkalė uolas aštriais varvekliais. Veikėjui priartėjus,
+// varveklis sudreba ir po sekundės nukrenta.“
+// Pataikęs varveklis apsvaigina elfą ir atima 5 minutes. Po kurio laiko varveklis vėl priauga.
 (function (G) {
   const TAU = G.TAU;
   const HANG_Y = 160; // viršutinės uolos apatinis kraštas
-  const SHAKE = 0.6, FALL = 0.25, REGROW = 6;
+  const SHAKE = 1.0, FALL = 0.25, REGROW = 6; // dreba 1 s, tada krenta
 
   const d = {
     nr: 2,
     title: 'Varvekliai',
-    about: 'Ledo uolose kabo varvekliai. Sudrebėjęs varveklis po akimirkos nukrenta – pataikęs apsvaigina ir atima 5 minutes.',
+    about: 'Ledo uolose kabo varvekliai. Elfui priartėjus varveklis sudreba ir po sekundės nukrenta – pataikęs apsvaigina ir atima 5 minutes.',
     practice: { x: 1000, y: 480 },
     icicles: [],
 
@@ -27,7 +27,7 @@
         });
       }
       world.clearAround(1060, 395, 24);
-      world.addSign(1060, 395, 'Varvekliai', 'Grinčas apkabino uolas varvekliais. Sudrebėjęs varveklis po akimirkos nukrenta – nestovėk po juo!');
+      world.addSign(1060, 395, 'Varvekliai', 'Grinčas apkalė uolas varvekliais. Sudrebėjęs varveklis po sekundės nukrenta – nestovėk po juo!');
     },
 
     reset() {

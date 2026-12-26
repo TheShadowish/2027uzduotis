@@ -604,7 +604,7 @@
       title.textContent = `Nr. ${c.nr}` + (c.title ? ` · ${c.title}` : '');
       const desc = document.createElement('span');
       desc.className = d ? 'd' : 'd todo';
-      desc.textContent = d ? d.about : (c.title ? 'Dar neįgyvendinta.' : 'Laukia Grinčo išdaigos aprašymo.');
+      desc.textContent = d ? d.about : `${c.task} (dar neįgyvendinta)`;
       body.append(title, desc);
       li.append(day, body);
       if (d && d.practice) {

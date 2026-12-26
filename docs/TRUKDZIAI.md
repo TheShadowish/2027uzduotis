@@ -1,12 +1,14 @@
 # Grinčo išdaigų žurnalas
 
-Nuo gruodžio 2 iki 22 dienos TECHIN Discord serveryje kas rytą paskelbiama nauja Grinčo išdaiga – naujas reikalavimas žaidimui. Čia aprašyta, kaip kiekviena išdaiga įgyvendinta „Dvylikoje šukių“, kuriame faile ji yra ir kaip ją išbandyti.
+Nuo gruodžio 2 iki 22 dienos TECHIN Discord kanale #grinčo-trukdžiai kas rytą buvo paskelbiama nauja Grinčo išdaiga – naujas reikalavimas žaidimui. Čia surašytos oficialios sąlygos ir aprašyta, kaip kiekviena išdaiga įgyvendinta „Dvylikoje šukių“, kuriame faile ji yra ir kaip ją išbandyti.
 
 Kiekvieną išdaigą galima išbandyti atskirai: pradžios ekrane spausk **Grinčo kalendorius → Išbandyti**.
 
 ---
 
 ## Nr. 1 – Klampios pusnys (gruodžio 2 d.)
+
+> **Sąlyga:** Grinčas supustė sniegą ant kelių. Užduotis: sukurti zonas, kuriose veikėjas juda dvigubai lėčiau.
 
 **Failas:** [`js/trukdziai/01-klampios-pusnys.js`](../js/trukdziai/01-klampios-pusnys.js)
 
@@ -18,44 +20,69 @@ Kiekvieną išdaigą galima išbandyti atskirai: pradžios ekrane spausk **Grin�
 
 ## Nr. 2 – Varvekliai (gruodžio 3 d.)
 
+> **Sąlyga:** Grinčas apkalė uolas aštriais varvekliais. Užduotis: veikėjui priartėjus, varveklis sudreba ir po sekundės nukrenta.
+
 **Failas:** [`js/trukdziai/02-varvekliai.js`](../js/trukdziai/02-varvekliai.js)
 
 - Ledo uolų kanjone ant uolos krašto kabo 15 varveklių.
 - Kai elfas prieina po varvekliu, šis **sudreba** (traškesys, byrantis sniegas), o ant žemės didėjantis šešėlis rodo, kur jis nukris.
-- Po 0,6 s varveklis krenta. Pataikęs jis apsvaigina elfą, atstumia jį ir prideda **5 minučių baudą**.
+- Lygiai **po sekundės** varveklis krenta. Pataikęs jis apsvaigina elfą, atstumia jį ir prideda **5 minučių baudą**.
 - Sudužęs varveklis per 6 s vėl priauga.
 - Abi kanjono šukės guli po varvekliais, todėl pro juos reikia prabėgti, o ne stovėti.
 
-## Nr. 3–5 (gruodžio 4–6 d.)
+## Nr. 3 – Anglių lietus (gruodžio 4 d.)
+
+> **Sąlyga:** Grinčas mėto anglis, kurios kelia juodus dūmus. Užduotis: anglis sudūžta ir kelias sekundes ekranas aptemsta.
 
 Dar neįgyvendinta.
 
-## Nr. 6 – Pėdsakai ant ledo (gruodžio 7 d.)
+## Nr. 4 – Apversti ženklai (gruodžio 5 d.)
 
-**Failas:** [`js/trukdziai/06-pedsakai-ant-ledo.js`](../js/trukdziai/06-pedsakai-ant-ledo.js)
+> **Sąlyga:** Grinčas apsuko kelio rodykles į priešingą pusę. Užduotis: veikėjui palietus apverstą ženklą, valdymas kelioms sekundėms susikeičia: kairė tampa dešine, o dešinė – kaire.
 
-- Užšalusio ežero ledas suplonėjo. Grinčas perėjo ežerą ir paliko **žalsvus pėdsakus** nuo vakarų kranto iki didžiosios salelės ir toliau iki mažosios. Ant abiejų salelių guli šukės.
-- Ežeras padalytas į 44 px langelius. Ant pėdsakų ledas laiko, o kitur per 0,55 s **sutraška** (matomi įtrūkimai, girdisi traškesys) ir **įlūžta**.
+Dar neįgyvendinta.
+
+## Nr. 5 – Užrakinti vartai (gruodžio 6 d.)
+
+> **Sąlyga:** Grinčas paslėpė tris rakto dalis. Užduotis: vartai atsidaro tik surinkus visas tris dalis.
+
+Dar neįgyvendinta.
+
+## Nr. 6 – Lūžtantis ledas (gruodžio 7 d.)
+
+> **Sąlyga:** Grinčas palieka pėdsakus ant ledo. Užduotis: saugu eiti tik žaliais Grinčo pėdsakais, o kitur ledas lūžta.
+
+**Failas:** [`js/trukdziai/06-luztantis-ledas.js`](../js/trukdziai/06-luztantis-ledas.js)
+
+- Užšalusio ežero ledas suplonėjo. Grinčas perėjo ežerą ir paliko **žalius pėdsakus** nuo vakarų kranto iki didžiosios salelės ir toliau iki mažosios. Ant abiejų salelių guli šukės.
+- Ežeras padalytas į 44 px langelius. Ant pėdsakų ledas laiko, o kitur per 0,55 s **sutraška** (matomi įtrūkimai, girdisi traškesys) ir **lūžta**.
 - Įlūžęs elfas nugrimzta, atsiduria vakarų krante, o laikrodis peršoka **3 minutes**.
 - Pramušta eketė po 7 s vėl užšąla. Grįžus ant pėdsakų laiku, įtrūkimai pamažu užsitraukia.
 
-## Nr. 7 – Sumaišytos šukės (gruodžio 8 d.)
+## Nr. 7 – Netikros šukės (gruodžio 8 d.)
 
-**Failas:** [`js/trukdziai/07-sumaisytos-sukes.js`](../js/trukdziai/07-sumaisytos-sukes.js)
+> **Sąlyga:** Grinčas sumaišė šukes. Užduotis: paimta netikra šukė pavirsta anglimi, o šalia pasirodo raštelis su užuomina apie tai, kas nutiko prieš 50 metų.
 
-- Grinčas rado senelio Jono saldainių dėžutę su **1976 m. sudužusio stiklinio burbulo šukėmis** ir išbarstė penkias jų tarp tikrųjų žvaigždės šukių.
+**Failas:** [`js/trukdziai/07-netikros-sukes.js`](../js/trukdziai/07-netikros-sukes.js)
+
+- Tarp 12 tikrų šukių Grinčas išbarstė penkias **užkerėtas anglis**, kurios atrodo kaip šukės.
 - Kaip atskirti:
   - netikros šukės blyškesnės, šaltesnės žalsvai sidabrinės spalvos, **nemirksi ir neskamba**;
   - tikros kas kelias akimirkas **sužiba** keturkampe žvaigždute, o arti jų girdisi tylus skambesys.
-- Paėmus netikrą šukę, Grinčas nusijuokia, šukė subyra, ji neįskaičiuojama, o laikrodis peršoka **5 minutes**.
-- Prie senelio Jono namo yra jo raštelis su užuomina.
+- Paėmus netikrą šukę, Grinčas nusijuokia, ji **virsta anglimi** (juoda, dar ruseni), neįskaičiuojama, o laikrodis peršoka **3 minutes**.
+- Šalia anglies ant sniego atsiranda **pageltęs raštelis**. Priėjus jo tekstas parodomas užrašų lange. Penki rašteliai – vis kita istorijos apie tai, **kas nutiko prieš 50 metų**, dalis: kodėl Grinčas nebeateina į Kalėdų Senelio dirbtuves ir kodėl vietoj dovanos gavo anglį. Taip žaidimas palaipsniui atskleidžia Grinčo paslaptį, kuri baigiasi Nr. 19 nuotrauka ir Nr. 21 laišku.
+- Kaimelyje, prie mėlynstogio namo, stovi lentelė su patarimu, kaip atskirti tikras šukes.
 - Mini žemėlapyje rodomos visos šukės, todėl ir ten tikrų nuo netikrų neatskirsi.
 
-## Nr. 8 (gruodžio 9 d.)
+## Nr. 8 – Pūga (gruodžio 9 d.)
+
+> **Sąlyga:** Grinčas sukėlė pūgą, kuri užpusto kelią. Užduotis: pūgos metu ant kelio atsiranda sniego kauburiai, kuriuos reikia peršokti.
 
 Dar neįgyvendinta.
 
 ## Nr. 9 – Žalias rūkas (gruodžio 10 d.)
+
+> **Sąlyga:** Grinčas leidžia žalią rūką. Užduotis: jei veikėjas patenka į rūką, jis teleportuojamas į žaidimo pradžią.
 
 **Failas:** [`js/trukdziai/09-zalias-rukas.js`](../js/trukdziai/09-zalias-rukas.js)
 
@@ -64,6 +91,74 @@ Dar neįgyvendinta.
 - Palietęs rūką elfas **pasiklysta**: ekranas sužaliuoja, ir elfas atsiduria **pradžioje** – kaimelyje.
 - Rūkas švyti tamsoje ir matomas mini žemėlapyje.
 
-## Nr. 10–21 (gruodžio 11–22 d.)
+## Nr. 10 – Šikšnosparniai (gruodžio 11 d.)
+
+> **Sąlyga:** Šviesos bijantys šikšnosparniai saugo kelią olose. Užduotis: juos galima nubaidyti tik paėmus žibintą, kuris dega ribotą laiką.
+
+Dar neįgyvendinta.
+
+## Nr. 11 – Ledo kerai (gruodžio 12 d.)
+
+> **Sąlyga:** Grinčas užkerėjo eglių mišką. Užduotis: veikėjui praeinant, eglės sustingsta į ledą ir paleidžia aštrias ledo adatas.
+
+Dar neįgyvendinta.
+
+## Nr. 12 – Sniego seniai sargai (gruodžio 13 d.)
+
+> **Sąlyga:** Sargas su mįsle. Sniego senis užtveria kelią ir užduoda klausimą apie Kalėdas. Užduotis: teisingai atsakius jis pasitraukia, o neteisingai atsakius veikėjas grąžinamas atgal į žaidimo pradžią.
+
+Dar neįgyvendinta.
+
+## Nr. 13 – Pikti pingvinai (gruodžio 14 d.)
+
+> **Sąlyga:** Kalėdų Senelis per Kalėdas pamiršo pingvinus. Užduotis: pingvinai puola veikėją, kol šis neatiduoda jiems dovanos – dalies surinktų taškų.
+
+Dar neįgyvendinta.
+
+## Nr. 14 – Grinčo juokas (gruodžio 15 d.)
+
+> **Sąlyga:** Grinčas garsiai juokiasi iš savo olos. Užduotis: iš dangaus krenta didelės raidės „CHA CHA CHA“, kurios yra kliūtys, ir nuo jų reikia išsisukti.
+
+Dar neįgyvendinta.
+
+## Nr. 15 – Užburtos eglės (gruodžio 16 d.)
+
+> **Sąlyga:** Grinčas užbūrė eglutes ir užrakino kelią per mišką. Užduotis: eglių lemputės sumirksi tam tikra tvarka, o veikėjas turi tą tvarką atsiminti ir paliesti egles ta pačia seka. Kiekvieną kartą seka pailgėja viena egle, o suklydus viskas prasideda iš naujo.
+
+Dar neįgyvendinta.
+
+## Nr. 16 – Sugadintos dovanos (gruodžio 17 d.)
+
+> **Sąlyga:** Veikėjas turi nunešti dovaną iki lygio pabaigos. Užduotis: kas kelias sekundes dovana sunkėja, todėl veikėjas juda vis sunkiau.
+
+Dar neįgyvendinta.
+
+## Nr. 17 – Lavina (gruodžio 18 d.)
+
+> **Sąlyga:** Žaisliukų lavina. Kartu su sniegu nuo kalno rieda dideli eglutės žaisliukai. Užduotis: žaisliukai atšoka nuo kliūčių į šalis, o pataikęs į veikėją žaisliukas sudūžta ir atima vieną gyvybę.
+
+Dar neįgyvendinta.
+
+## Nr. 18 – Grinčo šuo (gruodžio 19 d.)
+
+> **Sąlyga:** Šuo eina veikėjo pėdsakais. Užduotis: kuo ilgiau veikėjas stovi vietoje, tuo arčiau prieina šuo, todėl reikia nuolat judėti. Priėjęs šuo pagriebia veikėjo batą ir nubėga. Be bato veikėjas eina lėčiau, kol jo neatgauna.
+
+Dar neįgyvendinta.
+
+## Nr. 19 – Pagreitintas laikrodis (gruodžio 20 d.)
+
+> **Sąlyga:** Grinčas užbūrė laikrodį, ir šis ėmė skubėti, todėl žaidimo laikas bėga dvigubai greičiau. Užduotis: veikėjas turi surasti laikrodį ir atidaryti jo langelį, kad jį pataisytų, o viduje randa nuotrauką su Kalėdų Seneliu ir Grinču, darytą prieš 50 metų.
+
+Dar neįgyvendinta.
+
+## Nr. 20 – Pavogta šukė (gruodžio 21 d.)
+
+> **Sąlyga:** Veikėjui radus šukę, ją pagriebia paslaptingas šešėlis ir pabėga. Užduotis: veikėjas turi vytis šešėlį, o pasivijęs pamato, kad tai ne Grinčas, o elfas, kuris šnabžda: „Kalėdų Senelis liepė jos neatiduoti.“
+
+Dar neįgyvendinta.
+
+## Nr. 21 – Finalinė kova (gruodžio 22 d.)
+
+> **Sąlyga:** Grinčo oloje veikėjas susiduria su pačiu Grinču, kuris saugo paskutinę, dvyliktąją šukę. Užduotis: Grinčas puola naudodamas ankstesnius trukdžius (varveklius, anglis, žalią rūką, savo šunį), tačiau jo nugalėti neįmanoma. Kova baigiasi tik tada, kai veikėjas paduoda Grinčui rastą seną nuotrauką: Grinčas nuleidžia rankas, ir šalia šukės atsiveria dėžutė su jo laišku Kalėdų Seneliui.
 
 Dar neįgyvendinta.
