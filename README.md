@@ -27,44 +27,62 @@ Tada naršyklėje atidaryk `http://localhost:8000`.
 | Veiksmas | Kompiuteris | Telefonas |
 |---|---|---|
 | Eiti | rodyklės arba W A S D | vilk pirštu bet kurioje ekrano vietoje |
+| Šuolis | tarpas | mygtukas „Šuolis“ |
+| Veiksmas (paimti, atidaryti, paduoti…) | E | mygtukas dešinėje apačioje |
 | Pauzė | P arba Esc | mygtukas ❚❚ |
 | Garsas | M | mygtukas ♪ |
 | Pradėti | Enter arba „Žaisti“ | „Žaisti“ |
 
-- **Tikslas:** surinkti 12 tikrų žvaigždės šukių ir ateiti su jomis prie didžiosios eglės aikštėje.
-- **Laikas:** nuo 18:00 iki 24:00 (visa naktis trunka 4 minutes). Kai lieka mažiau nei 30 min., laikrodis parausta ir pradeda tiksėti.
+- **Tikslas:** surinkti 12 tikrų žvaigždės šukių ir ateiti su jomis prie didžiosios eglės aikštėje. Po egle turi būti ir Grinčo pavogta Kalėdų Senelio dovana.
+- **Laikas:** nuo 18:00 iki 24:00 – visa naktis trunka 10 minučių. Kol Grinčas laiko užkerėjęs kaimelio laikrodį, laikas bėga dvigubai greičiau. Kai lieka mažiau nei 30 min., laikrodis parausta.
 - **Baudos:** kai kurios Grinčo išdaigos prideda minučių – laikrodis peršoka į priekį.
-- **Pagalba:** mini žemėlapis dešinėje apačioje rodo, kur žiba šukės; prie lentelių pasirodo patarimai. Surinkus visas šukes, rodyklė ekrano krašte nurodo kelią į eglę.
+- **Gyvybės:** elfas turi tris širdeles. Jas atima lavinos žaisliukai, o karštas šokoladas grąžina. Netekus visų, žaidimas baigiasi.
+- **Taškai:** už šukes, įveiktus sargus, išspręstas užduotis ir po visą žemėlapį išbarstytas saldainių lazdeles. Dalies taškų pareikalaus pikti pingvinai.
+- **Pagalba:**
+  - mini žemėlapis dešinėje apačioje rodo, kur žiba šukės;
+  - prie lentelių pasirodo patarimai;
+  - viršuje rodomos aktyvių išdaigų būsenos;
+  - surinkus visas šukes, rodyklė ekrano krašte nurodo kelią į eglę.
 - **Rekordas:** greičiausias laikas išsaugomas naršyklėje.
-- **Grinčo kalendorius** (pradžios ekrane): visų išdaigų sąrašas; įgyvendintas galima išbandyti atskirai.
+- **Grinčo kalendorius** (pradžios ekrane): visos išdaigos (21). Kiekvieną galima išbandyti atskirai treniruotės režimu: jame veikia tik pasirinkta išdaiga, o kitų išdaigų kliūtys jau įveiktos (vartai atrakinti, sargai pasitraukę ir pan.).
 
 ### Pasaulis
 
-- **Kaimelis** – pradžia, didžioji eglė ir senelio Jono namas.
-- **Eglių miškas** – vakaruose, tankus ir klampus.
-- **Sniego laukai** – tarp visų zonų.
+- **Kaimelis** – pradžia ir didžioji eglė. Šalia ežero gyvena pingvinų kolonija.
+- **Eglių miškas** – vakaruose, tankus ir klampus. Jame stovi ir užburtos eglės, kurios saugo kelią į pietvakarių kampą.
+- **Sniego laukai** – tarp visų zonų. Pietryčiuose stovi kaimelio laikrodžio bokštas.
 - **Užšalęs ežeras** – rytuose, su dviem salelėmis.
-- **Ledo uolos** – šiaurės vakarų kanjonas.
-- **Grinčo kaminai** – šiaurės rytų slėnis.
+- **Ledo uolos** – šiaurės vakarų kanjonas. Įėjimą saugo sniego senis sargas.
+- **Grinčo kaminai** – šiaurės rytų slėnis už užrakintų vartų. Jame yra anga į Grinčo olą.
+- **Grinčo ola** – tamsūs urvai su šikšnosparniais ir kristalais. Gale yra Grinčo guolis, kuriame laukia finalinė kova.
 
 ## Grinčo išdaigos
 
-Kiekviena išdaiga – atskiras failas aplanke [`js/trukdziai/`](js/trukdziai) ir atskiras commit'as. Išsamus aprašas: [`docs/TRUKDZIAI.md`](docs/TRUKDZIAI.md).
+Kiekviena išdaiga – atskiras failas aplanke [`js/trukdziai/`](js/trukdziai) ir atskiras commit'as. Išsamus aprašas su oficialiomis sąlygomis: [`docs/TRUKDZIAI.md`](docs/TRUKDZIAI.md).
 
-| Nr. | Data | Išdaiga | Kaip veikia žaidime | Būsena |
-|---|---|---|---|---|
-| 1 | gruodžio 2 d. | Klampios pusnys | 15 pusnių ant takų ir miške; jose elfas juda dvigubai lėčiau | ✅ |
-| 2 | gruodžio 3 d. | Varvekliai | Ledo uolose varvekliai sudreba ir nukrenta; pataikęs apsvaigina ir prideda 5 min. | ✅ |
-| 3 | gruodžio 4 d. | – | | ⏳ |
-| 4 | gruodžio 5 d. | – | | ⏳ |
-| 5 | gruodžio 6 d. | – | | ⏳ |
-| 6 | gruodžio 7 d. | Pėdsakai ant ledo | Per ežerą saugu eiti tik Grinčo pėdsakais; kitur ledas įlūžta (+3 min., grįžti į krantą) | ✅ |
-| 7 | gruodžio 8 d. | Sumaišytos šukės | Tarp tikrų šukių – senelio Jono 1976 m. burbulo stiklas; netikra šukė +5 min. | ✅ |
-| 8 | gruodžio 9 d. | – | | ⏳ |
-| 9 | gruodžio 10 d. | Žalias rūkas | Kaminai pučia žalią rūką; palietęs grįžti į pradžią | ✅ |
-| 10 | gruodžio 11 d. | – | | ⏳ |
-| 11 | gruodžio 12 d. | – | | ⏳ |
-| 12–21 | gruodžio 13–22 d. | – | | ⏳ |
+| Nr. | Data | Išdaiga | Kaip veikia žaidime |
+|---|---|---|---|
+| 1 | gruodžio 2 d. | Klampios pusnys | Pusnyse ant takų ir miške elfas juda dvigubai lėčiau |
+| 2 | gruodžio 3 d. | Varvekliai | Ledo uolose varvekliai 1 s sudreba ir nukrenta; pataikęs apsvaigina ir prideda minučių |
+| 3 | gruodžio 4 d. | Anglių lietus | Grinčas meta anglis su taikymu; šešėlis rodo, kur kris, o sudužusi anglis aptemdo ekraną |
+| 4 | gruodžio 5 d. | Apversti ženklai | Kryžkelių rodyklės rodo ne ten; palietus apverstą ženklą valdymas 5 s apsiverčia |
+| 5 | gruodžio 6 d. | Užrakinti vartai | Vartus į Grinčo kaminus atrakina trys rakto dalys iš skirtingų žemėlapio kampų |
+| 6 | gruodžio 7 d. | Lūžtantis ledas | Per ežerą saugu eiti tik žaliais Grinčo pėdsakais; kitur ledas įlūžta |
+| 7 | gruodžio 8 d. | Netikros šukės | Kai kurios šukės virsta anglimi su raštelių nuotrupomis apie tai, kas nutiko prieš 50 metų |
+| 8 | gruodžio 9 d. | Pūga | Kas ~50 s užeina pūga: blogai matyti, o ant takų išauga pusnys, per kurias reikia peršokti |
+| 9 | gruodžio 10 d. | Žalias rūkas | Kaminai pučia žalią rūką; jame elfas pasiklysta ir atsiduria pradžioje |
+| 10 | gruodžio 11 d. | Šikšnosparniai | Oloje šikšnosparnių būriai puola tamsoje; nuo jų apsaugo tik žibintas |
+| 11 | gruodžio 12 d. | Ledo kerai | Užkerėtos eglės sustingsta į ledą ir paleidžia ledo adatas |
+| 12 | gruodžio 13 d. | Sniego seniai sargai | Sargai prie kanjono ir oloje praleidžia tik atsakius į kalėdinę mįslę |
+| 13 | gruodžio 14 d. | Pikti pingvinai | Pamiršti pingvinai kapoja ir vagia taškus, kol negauna dovanos |
+| 14 | gruodžio 15 d. | Grinčo juokas | Iš dangaus krenta didelės raidės „CHA CHA CHA“ ir kurį laiką užtveria kelią |
+| 15 | gruodžio 16 d. | Užburtos eglės | Keturios eglės sumirksi seka, kurią reikia pakartoti; seka kaskart ilgėja |
+| 16 | gruodžio 17 d. | Sugadintos dovanos | Dovaną reikia nunešti iki eglės, bet ji kas 3 s sunkėja ir elfas lėtėja |
+| 17 | gruodžio 18 d. | Lavina | Nuo skardžio rieda eglutės žaisliukai, atšoka nuo medžių ir atima gyvybes |
+| 18 | gruodžio 19 d. | Grinčo šuo | Šuo eina elfo pėdsakais; stovint prieina, pagriebia batą, ir elfas eina lėčiau |
+| 19 | gruodžio 20 d. | Pagreitintas laikrodis | Laikas bėga dvigubai greičiau, kol nesurandamas laikrodis; viduje – sena nuotrauka |
+| 20 | gruodžio 21 d. | Pavogta šukė | Šešėlis pagriebia šukę ir pabėga; pasivijus paaiškėja, kad tai elfas |
+| 21 | gruodžio 22 d. | Finalinė kova | Grinčas puola visomis išdaigomis, bet kova baigiasi tik padavus jam seną nuotrauką |
 
 ## Projekto sandara
 
@@ -77,6 +95,8 @@ js/world.js                žemėlapis, kliūtys, susidūrimai ir objektų pieš
 js/player.js               elfas Žiburėlis
 js/shards.js               žvaigždės šukės
 js/disruptions.js          Grinčo išdaigų registras ir kalendorius
+js/cave.js                 Grinčo ola (antra žemėlapio dalis)
+js/taskai.js               taškai ir saldainių lazdelės
 js/trukdziai/NN-*.js       po vieną failą kiekvienai išdaigai
 js/game.js                 žaidimo ciklas, kamera, naktinė šviesa, HUD
 tests/smoke.js             automatinė patikra naršyklėje
@@ -88,13 +108,13 @@ Visa grafika piešiama kodu (Canvas 2D), visi garsai generuojami naršyklėje �
 ### Kaip pridėti naują išdaigą
 
 1. Sukurk failą `js/trukdziai/NN-pavadinimas.js` ir jame iškviesk `G.registerDisruption({ nr, title, about, practice, setup, reset, update, ... })` (galimi metodai aprašyti `js/disruptions.js` pradžioje).
-2. Įtrauk failą į `index.html` prieš `js/game.js`.
+2. Įtrauk failą į `index.html` po ankstesnių išdaigų ir prieš `js/game.js`.
 3. `js/disruptions.js` kalendoriuje įrašyk pavadinimą, o `tests/smoke.js` pridėk patikrą.
 4. Atnaujink lentelę šiame faile ir `docs/TRUKDZIAI.md`.
 
 ## Testai
 
-Automatinė patikra paleidžia žaidimą tikroje naršyklėje (Chromium per Playwright) ir patikrina pradžią, judėjimą, pergalę, pralaimėjimą, telefono režimą ir kiekvieną įgyvendintą išdaigą.
+Automatinė patikra paleidžia žaidimą tikroje naršyklėje (Chromium per Playwright). Ji patikrina pradžią, judėjimą, šuolį, Grinčo olą, taškus, pergalę, pralaimėjimą, telefono režimą ir kiekvieną iš 21 išdaigos, o pabaigoje sužaidžia visą naktį nuo pradžios iki pergalės (daugiau nei 120 patikrų). Patikra trunka apie dvi minutes.
 
 ```bash
 npm install

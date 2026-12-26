@@ -2,7 +2,12 @@
 
 Nuo gruodžio 2 iki 22 dienos TECHIN Discord kanale #grinčo-trukdžiai kas rytą buvo paskelbiama nauja Grinčo išdaiga – naujas reikalavimas žaidimui. Čia surašytos oficialios sąlygos ir aprašyta, kaip kiekviena išdaiga įgyvendinta „Dvylikoje šukių“, kuriame faile ji yra ir kaip ją išbandyti.
 
-Kiekvieną išdaigą galima išbandyti atskirai: pradžios ekrane spausk **Grinčo kalendorius → Išbandyti**.
+Kiekvieną išdaigą galima išbandyti atskirai: pradžios ekrane spausk **Grinčo kalendorius → Išbandyti**. Treniruotėje veikia tik pasirinkta išdaiga. Kitos lieka savo vietose, bet nepuola, o jų kliūtys jau įveiktos. Tikrame žaidime visos išdaigos veikia kartu.
+
+Visos išdaigos naudoja bendrus žaidimo modulius:
+- **Grinčo ola** ([`js/cave.js`](../js/cave.js)) – antra žemėlapio dalis už Grinčo kaminų;
+- **taškai** ([`js/taskai.js`](../js/taskai.js));
+- **šuolis** (tarpas) ir **veiksmo mygtukas** (E).
 
 ---
 
