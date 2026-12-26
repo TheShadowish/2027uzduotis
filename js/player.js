@@ -60,7 +60,7 @@
       if (this.stun > 0) this.stun -= dt;
       if (this.blink > 0) this.blink -= dt;
 
-      const a = G.input.axis();
+      const a = G.D.reduce('axis', G.input.axis()); // išdaigos gali sukeisti kryptis
       const ctrl = this.stun > 0 ? 0 : 1;
       this.speedMul = G.D.speed(this.x, this.y);
       const spd = SPEED * this.speedMul * ctrl;

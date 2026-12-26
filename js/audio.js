@@ -118,6 +118,12 @@
       bell(midi(98), t + 0.06, 0.4, vol * 0.6);
     },
     tick() { tone(1800, ctx.currentTime, 0.05, 'square', 0.04, sfxBus); },
+    swap(back) {
+      const t = ctx.currentTime;
+      const a = back ? [72, 79] : [79, 72];
+      tone(midi(a[0]), t, 0.18, 'triangle', 0.15, sfxBus, 0.005, midi(a[1]));
+      tone(midi(a[1]), t + 0.12, 0.18, 'triangle', 0.15, sfxBus, 0.005, midi(a[0]));
+    },
     whoosh() { noise(ctx.currentTime, 0.9, 0.08, 'bandpass', 400, 2200, 2.5); },
     thud() {
       const t = ctx.currentTime;

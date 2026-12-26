@@ -117,6 +117,33 @@ function check(name, ok, info = '') {
     check('Nr.3 po kelių sekundžių vėl šviesu', await ev(() => G.D.get(3).dim <= 0));
   }
 
+  // --- Nr. 4 Apversti ženklai ---
+  if (await has(4)) {
+    await start(4);
+    const sg = await ev(() => { const s = G.D.get(4).signs[0]; return { x: s.x, y: s.y }; });
+    await place(sg.x, sg.y + 60);
+    await page.keyboard.down('ArrowRight');
+    await wait(400);
+    await page.keyboard.up('ArrowRight');
+    check('Nr.4 prieš ženklą rodyklė dešinėn veda į dešinę', (await ev(() => G.player.x)) > sg.x + 30);
+    await place(sg.x, sg.y + 22);
+    await wait(250);
+    check('Nr.4 palietus apverstą ženklą valdymas susikeičia', await ev(() => G.D.get(4).flip > 4));
+    await place(sg.x, sg.y + 60);
+    await page.keyboard.down('ArrowRight');
+    await wait(400);
+    await page.keyboard.up('ArrowRight');
+    check('Nr.4 rodyklė dešinėn dabar veda į kairę', (await ev(() => G.player.x)) < sg.x - 30);
+    await shot('04b-zenklai');
+    await ev(() => { G.D.get(4).flip = 0.05; });
+    await wait(200);
+    await place(sg.x, sg.y + 60);
+    await page.keyboard.down('ArrowRight');
+    await wait(400);
+    await page.keyboard.up('ArrowRight');
+    check('Nr.4 po kelių sekundžių valdymas vėl teisingas', (await ev(() => G.player.x)) > sg.x + 30);
+  }
+
   // --- Nr. 6 Lūžtantis ledas ---
   if (await has(6)) {
     await start(6);

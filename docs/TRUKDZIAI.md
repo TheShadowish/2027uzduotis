@@ -47,7 +47,13 @@ Kiekvieną išdaigą galima išbandyti atskirai: pradžios ekrane spausk **Grin�
 
 > **Sąlyga:** Grinčas apsuko kelio rodykles į priešingą pusę. Užduotis: veikėjui palietus apverstą ženklą, valdymas kelioms sekundėms susikeičia: kairė tampa dešine, o dešinė – kaire.
 
-Dar neįgyvendinta.
+**Failas:** [`js/trukdziai/04-apversti-zenklai.js`](../js/trukdziai/04-apversti-zenklai.js)
+
+- Penkiose takų sankryžose stovi kelio rodyklės („Kaimelis“, „Ežeras“, „Ledo uolos“, „Eglė“). Grinčas jas **apsuko** – kiekviena rodo priešingai, nei yra vieta, o ant stulpo matyti žalias Grinčo įbrėžimas.
+- Palietus rodyklę, ji apsisuka aplink stulpą, o elfo **valdymas 5 sekundėms susikeičia: kairė tampa dešine, dešinė – kaire**. Tai veikia ir klaviatūra, ir pirštu valdant telefone.
+- Kol valdymas sukeistas, viršuje rodomas ženkliukas „⇄ Kairė ↔ dešinė“ su likusiomis sekundėmis; pasibaigus pasigirsta garsas ir pranešimas.
+- Tas pats ženklas dar 4 s po to nesuveikia, kad elfas nebūtų įkalintas.
+- Rodyklės pažymėtos mini žemėlapyje rudais taškeliais.
 
 ## Nr. 5 – Užrakinti vartai (gruodžio 6 d.)
 
