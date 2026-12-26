@@ -240,7 +240,15 @@ Kiekvieną išdaigą galima išbandyti atskirai: pradžios ekrane spausk **Grin�
 
 > **Sąlyga:** Šuo eina veikėjo pėdsakais. Užduotis: kuo ilgiau veikėjas stovi vietoje, tuo arčiau prieina šuo, todėl reikia nuolat judėti. Priėjęs šuo pagriebia veikėjo batą ir nubėga. Be bato veikėjas eina lėčiau, kol jo neatgauna.
 
-Dar neįgyvendinta.
+**Failas:** [`js/trukdziai/18-grinco-suo.js`](../js/trukdziai/18-grinco-suo.js)
+
+- Praėjus kiek laiko nuo žaidimo pradžios, Grinčo šuo **Kudlius** (kudlotas, su žaliu antkakliu) užuodžia elfo pėdsakus ir pasirodo jais už ~560 px.
+- Šuo eina **tiksliai elfo pėdsakais**: visais vingiais ir ratais, o ne tiesiai. Žalsvi taškeliai ant sniego rodo, kuriuos pėdsakus jis uosto.
+  - Šuo eina 100 px/s greičiu, o elfas bėga 175 px/s. Todėl **kol elfas juda, šuo atsilieka, o kai stovi (ar klampoja pusnimis), vis artėja**.
+  - Viršuje rodomas atstumas iki šuns pėdsakais (metrais).
+- Priėjęs šuo **pagriebia batą** ir nubėga į šalį. Be bato (su raudona kojine) elfas **eina 35 % lėčiau**.
+- Batą atgauti galima **paliečiant šunį**. Pirmus du kartus jis pabėga – mano, kad žaidžiat. Atgavęs batą elfas gauna +25 taškų, o šuo nubėga pas Grinčą ir po 30–40 s vėl užuodžia pėdsakus.
+- Jei elfą kas nors perkelia (rūkas, ledas, sargas) arba jis įeina į olą, pėdsakai nutrūksta: šuo pasimeta ir turi juos užuosti iš naujo.
 
 ## Nr. 19 – Pagreitintas laikrodis (gruodžio 20 d.)
 

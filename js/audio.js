@@ -198,6 +198,13 @@
       const t = ctx.currentTime;
       bell(midi(84 + Math.floor(Math.random() * 6)), t, 0.18, 0.05);
     },
+    bark() {
+      const t = ctx.currentTime;
+      for (let i = 0; i < 2; i++) {
+        tone(midi(58), t + i * 0.16, 0.09, 'sawtooth', 0.08, sfxBus, 0.005, midi(51));
+        noise(t + i * 0.16, 0.08, 0.12, 'bandpass', 900, 500, 2);
+      }
+    },
     whoosh() { noise(ctx.currentTime, 0.9, 0.08, 'bandpass', 400, 2200, 2.5); },
     thud() {
       const t = ctx.currentTime;

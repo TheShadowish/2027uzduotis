@@ -477,6 +477,41 @@ function check(name, ok, info = '') {
     check('Nr.17 pabaigos lange – lavinos tekstas', await ev(() => /Lavina/.test(document.getElementById('endTitle').textContent)));
   }
 
+  // --- Nr. 18 Grinčo šuo ---
+  if (await has(18)) {
+    await start(18);
+    await ev(() => { G.D.get(18).timer = 99; });
+    // elfas paeina, kad liktų pėdsakai
+    await page.keyboard.down('ArrowUp');
+    await wait(1400);
+    await page.keyboard.up('ArrowUp');
+    await page.keyboard.down('ArrowRight');
+    await wait(1600);
+    await page.keyboard.up('ArrowRight');
+    check('Nr.18 šuo užuodžia pėdsakus', await ev(() => G.D.get(18).release() && G.D.get(18).state === 'follow'));
+    const gap0 = await ev(() => G.D.get(18).trailLeft());
+    // kol elfas juda, šuo neprisiveja
+    await page.keyboard.down('ArrowLeft');
+    await wait(1200);
+    await page.keyboard.up('ArrowLeft');
+    const gap1 = await ev(() => G.D.get(18).trailLeft());
+    check('Nr.18 šuo eina pėdsakais, o judantis elfas jį lenkia', gap1 >= gap0 - 30, `${Math.round(gap0)} → ${Math.round(gap1)}`);
+    // stovint šuo prieina ir pagriebia batą
+    const sp0 = await ev(() => G.D.speed(G.player.x, G.player.y));
+    for (let k = 0; k < 40 && (await ev(() => G.D.get(18).boot)); k++) await wait(250);
+    await shot('18b-suo');
+    check('Nr.18 stovint šuo prieina ir pagriebia batą', await ev(() => !G.D.get(18).boot && G.D.get(18).steals === 1));
+    check('Nr.18 be bato elfas eina lėčiau', (await ev(() => G.D.speed(G.player.x, G.player.y))) < sp0 * 0.8);
+    await wait(2700);
+    check('Nr.18 šuo su batu nubėga ir laukia', await ev(() => G.D.get(18).state === 'sit' && G.dist(G.D.get(18).dog.x, G.D.get(18).dog.y, G.player.x, G.player.y) > 200));
+    await ev(() => { G.D.get(18).dashes = 2; });
+    for (let k = 0; k < 3 && !(await ev(() => G.D.get(18).boot)); k++) {
+      await ev(() => { const dg = G.D.get(18).dog; G.player.reset(dg.x + 8, dg.y); });
+      await wait(200);
+    }
+    check('Nr.18 palietus šunį batas atgaunamas', await ev(() => G.D.get(18).boot && G.D.get(18).state === 'away'));
+  }
+
   // --- Nr. 6 Lūžtantis ledas ---
   if (await has(6)) {
     await start(6);
