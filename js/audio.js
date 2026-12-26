@@ -81,6 +81,10 @@
       const t = ctx.currentTime;
       [72, 76, 79, 84, 88, 91].forEach((n, i) => bell(midi(n), t + i * 0.09, 0.9, 0.2));
     },
+    step(deep) {
+      const t = ctx.currentTime;
+      noise(t, deep ? 0.07 : 0.045, deep ? 0.06 : 0.035, 'bandpass', 1300 + Math.random() * 600, 600, 1.3);
+    },
     crunch() { noise(ctx.currentTime, 0.13, 0.18, 'bandpass', 1100, 420, 1.4); },
     crack() {
       const t = ctx.currentTime;

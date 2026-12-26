@@ -72,6 +72,7 @@
 
     update(dt) {
       const P = G.player;
+      P.carry = this.carrying && !this.delivered; // elfas laiko dovaną iškėlęs abiem rankom
       if (this.delivered) return;
       if (this.carrying) {
         // perkeltas elfas dovanos nepasiima
@@ -163,7 +164,7 @@
       if (P.hidden > 0) return;
       const k = 1 + Math.min(0.6, (this.kg - 1) * 0.05);
       const sag = Math.min(8, this.kg - 1) * 0.8;
-      const bob = P.moving ? Math.abs(Math.sin(P.walk * 13)) * 2 : 0;
+      const bob = P.moving ? Math.abs(Math.sin(P.walk)) * 2.4 : 0;
       this.drawGift(g, P.x, P.y - 42 + sag - bob - (P.z || 0), k, t);
       if (this.kg >= 4) {
         g.fillStyle = 'rgba(140,200,255,0.9)';
@@ -176,6 +177,10 @@
 
     lights(add) {
       if (!this.delivered && !this.carrying && this.gift) add(this.gift.x, this.gift.y - 14, 60, 0.6);
+    },
+
+    goals(add) {
+      add(this.delivered ? 'Dovana po didžiąja egle' : 'Nunešk dovaną po didžiąja egle', this.delivered);
     },
 
     status(add) {

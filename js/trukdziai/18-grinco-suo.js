@@ -131,6 +131,7 @@
 
     update(dt) {
       const P = G.player, dg = this.dog;
+      P.bare = !this.boot; // vietoje bato – kojinė (piešia player.js)
       this.track();
       if (G.world.inCave(P.x) && this.state === 'follow') this.lose();
 
@@ -291,15 +292,8 @@
       }
     },
 
-    drawOver(g) {
-      if (this.boot) return;
-      const P = G.player;
-      if (P.hidden > 0) return;
-      // be bato – raudona kojinė
-      g.fillStyle = '#ffffff';
-      g.fillRect(P.x - 6, P.y - 5 - (P.z || 0), 5, 4);
-      g.fillStyle = '#d8352b';
-      g.fillRect(P.x - 6, P.y - 3 - (P.z || 0), 5, 2);
+    goals(add) {
+      if (!this.boot) add('Atgauk batą iš Grinčo šuns', false);
     },
 
     status(add) {
