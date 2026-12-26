@@ -180,6 +180,15 @@
       const t = ctx.currentTime;
       bell(midi([72, 76, 79, 84][i % 4]), t, 0.5, 0.18);
     },
+    lift() {
+      const t = ctx.currentTime;
+      tone(midi(55), t, 0.25, 'triangle', 0.14, sfxBus, 0.01, midi(62));
+    },
+    heavy() {
+      const t = ctx.currentTime;
+      tone(midi(43), t, 0.3, 'sine', 0.16, sfxBus, 0.01, midi(38));
+      noise(t, 0.12, 0.12, 'lowpass', 400, null, 1);
+    },
     whoosh() { noise(ctx.currentTime, 0.9, 0.08, 'bandpass', 400, 2200, 2.5); },
     thud() {
       const t = ctx.currentTime;

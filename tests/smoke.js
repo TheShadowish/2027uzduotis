@@ -410,6 +410,28 @@ function check(name, ok, info = '') {
     check('Nr.15 pro atvertą kelią galima praeiti', (await tryGate()) < 500);
   }
 
+  // --- Nr. 16 Sugadintos dovanos ---
+  if (await has(16)) {
+    await start(16);
+    await place(260, 345);
+    await wait(150);
+    check('Nr.16 prie dovanos siūloma ją pakelti', await ev(() => /Pakelti dovaną/.test(document.getElementById('btnAct').textContent) && !document.getElementById('btnAct').hidden));
+    await page.keyboard.press('KeyE');
+    await wait(100);
+    const v0 = await ev(() => ({ c: G.D.get(16).carrying, kg: G.D.get(16).kg, sp: G.D.speed(G.player.x, G.player.y) }));
+    await wait(6300);
+    const v1 = await ev(() => ({ kg: G.D.get(16).kg, sp: G.D.speed(G.player.x, G.player.y) }));
+    check('Nr.16 nešama dovana kas kelias sekundes sunkėja, elfas lėtėja', v0.c && v1.kg >= v0.kg + 2 && v1.sp < v0.sp, JSON.stringify([v0, v1]));
+    await shot('16b-dovana');
+    await ev(() => { G.player.blink = 0; G.player.hit({ stun: 0.4 }); });
+    await wait(100);
+    check('Nr.16 smūgis išmuša dovaną iš rankų', await ev(() => !G.D.get(16).carrying && G.D.get(16).kg >= 3));
+    await ev(() => { const d = G.D.get(16); d.carrying = true; });
+    await place(G_TREE.x + 60, G_TREE.y + 90);
+    await wait(200);
+    check('Nr.16 dovana nunešta iki eglės', await ev(() => G.D.get(16).delivered && !G.D.first('winBlock', G.game)));
+  }
+
   // --- Nr. 6 Lūžtantis ledas ---
   if (await has(6)) {
     await start(6);
@@ -466,6 +488,14 @@ function check(name, ok, info = '') {
   check('surinktos 12 šukių', (await ev(() => G.game.collected)) === 12);
   await place(G_TREE.x, G_TREE.y + 80);
   await wait(400);
+  if (await has(16)) {
+    check('Nr.16 be dovanos žvaigždės sudėti negalima', await ev(() => G.game.state === 'playing'));
+    await ev(() => G.D.get(16).deliver());
+    await place(G_TREE.x, G_TREE.y + 120);
+    await wait(200);
+    await place(G_TREE.x, G_TREE.y + 80);
+    await wait(400);
+  }
   check('prie eglės žaidimas laimimas', await ev(() => G.game.state === 'won'));
   await wait(2600);
   check('rodomas pabaigos langas', await ev(() => !document.getElementById('end').hidden));

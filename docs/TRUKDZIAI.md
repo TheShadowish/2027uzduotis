@@ -212,7 +212,16 @@ Kiekvieną išdaigą galima išbandyti atskirai: pradžios ekrane spausk **Grin�
 
 > **Sąlyga:** Veikėjas turi nunešti dovaną iki lygio pabaigos. Užduotis: kas kelias sekundes dovana sunkėja, todėl veikėjas juda vis sunkiau.
 
-Dar neįgyvendinta.
+**Failas:** [`js/trukdziai/16-sugadintos-dovanos.js`](../js/trukdziai/16-sugadintos-dovanos.js)
+
+- Grinčas pagrobė Kalėdų Senelio **dovaną didžiajai eglei**, apšlakstė ją žaliais kerais ir numetė **Ledo uolų kanjono gale**. Žemėlapyje ji mirksi raudonai ir geltonai.
+- **Be dovanos po egle žvaigždės sudėti negalima.** Dovana turi būti nunešta iki eglės aikštėje (lygio pabaigos), net jei visos 12 šukių jau surinktos.
+- „Pakelti dovaną“ (E) – elfas iškelia ją virš galvos. **Kas 3 sekundes dovana sunkėja 1 kg**, ir elfas juda vis lėčiau: kiekvienas kilogramas atima 6,5 % greičio, iki 40 %.
+  - Sunkėjant dovana didėja ir smenga žemyn, o elfas pradeda prakaituoti.
+  - Viršuje rodomas dovanos svoris ir elfo greitis.
+- Dovaną galima **padėti** (E) – padėta ji nebesunkėja, bet ir nelengvėja. Tai pravartu, kai reikia, pavyzdžiui, nubėgti iki šukės.
+- **Smūgis** (varveklis, anglis, pingvinas…) **išmuša dovaną iš rankų**. Jei elfą kur nors perkelia (rūkas, sargas, lūžęs ledas), dovana lieka gulėti ten, kur jis buvo.
+- Atnešus dovaną iki eglės, ji padedama po šakomis, o elfas gauna +50 taškų.
 
 ## Nr. 17 – Lavina (gruodžio 18 d.)
 
