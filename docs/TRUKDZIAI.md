@@ -166,7 +166,19 @@ Kiekvieną išdaigą galima išbandyti atskirai: pradžios ekrane spausk **Grin�
 
 > **Sąlyga:** Kalėdų Senelis per Kalėdas pamiršo pingvinus. Užduotis: pingvinai puola veikėją, kol šis neatiduoda jiems dovanos – dalies surinktų taškų.
 
-Dar neįgyvendinta.
+**Failai:** [`js/trukdziai/13-pikti-pingvinai.js`](../js/trukdziai/13-pikti-pingvinai.js), taškų sistema – [`js/taskai.js`](../js/taskai.js)
+
+- Šiai išdaigai žaidime atsirado **taškai**:
+  - šukė – +100;
+  - įveiktas sniego senis – +50;
+  - rakto dalis – +25;
+  - po visą žemėlapį ir olą išbarstytos **saldainių lazdelės** – po +10.
+
+  Taškai rodomi viršutinėje juostoje ir pabaigos lange.
+- Prie ežero vakarinio kranto, ten, kur prasideda kelias per ledą, gyvena **septynių pingvinų kolonija**. Jie supykę, kad Kalėdų Senelis juos pamiršo.
+- Elfui priartėjus, pikti pingvinai (su raudonais šauktukais) krypuoja jo link ir **kapoja snapais**: atstumia, apsvaigina ir nugvelbia po 5 taškus. Toli nuo kolonijos jie nesivaiko.
+- Jie nesiliauja, kol elfas **neatiduoda dovanos**. Mygtukas „Dovanoti pingvinams N tšk.“ (E) atiduoda **ketvirtadalį surinktų taškų**, bet ne mažiau kaip 20. Jei taškų trūksta, pingvinai pasiunčia rinkti saldainių lazdelių.
+- Gavę dovaną, pingvinai užsideda **raudonas Kalėdų kepurėles**, šokinėja iš džiaugsmo, šalia jų atsiranda dovanų dėžutė, ir jie daugiau nepuola.
 
 ## Nr. 14 – Grinčo juokas (gruodžio 15 d.)
 

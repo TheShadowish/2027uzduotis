@@ -321,6 +321,29 @@ function check(name, ok, info = '') {
     check('Nr.12 sargų klausimų yra bent 10', (await ev(() => G.D.get(12).questions.length)) >= 10);
   }
 
+  // --- Nr. 13 Pikti pingvinai ---
+  if (await has(13)) {
+    await start(13);
+    await ev(() => G.score.add(100));
+    await place(1440, 1250);
+    await wait(2500);
+    const r13 = await ev(() => ({ pecks: G.D.get(13).pecks, score: G.score.value }));
+    check('Nr.13 pikti pingvinai puola ir nugvelbia taškų', r13.pecks > 0 && r13.score < 100, JSON.stringify(r13));
+    await shot('13b-pingvinai');
+    const label = await ev(() => document.getElementById('btnAct').hidden ? '' : document.getElementById('btnAct').textContent);
+    check('Nr.13 siūloma dovanoti pingvinams dalį taškų', /Dovanoti pingvinams \d+ tšk/.test(label), label);
+    const before = await ev(() => ({ s: G.score.value, gift: G.D.get(13).giftSize() }));
+    await page.keyboard.press('KeyE');
+    await wait(150);
+    const after = await ev(() => ({ s: G.score.value, gifted: G.D.get(13).gifted, pecks: G.D.get(13).pecks }));
+    check('Nr.13 dovana – ketvirtadalis taškų (bent 20), pingvinai nurimsta', after.gifted && after.s === before.s - before.gift && before.gift >= 20, JSON.stringify([before, after]));
+    await ev(() => { G.player.blink = 0; });
+    await place(1500, 1200);
+    await wait(1500);
+    check('Nr.13 gavę dovaną pingvinai nebepuola', (await ev(() => G.D.get(13).pecks)) === after.pecks);
+    await shot('13c-pingvinai-laimingi');
+  }
+
   // --- Nr. 6 Lūžtantis ledas ---
   if (await has(6)) {
     await start(6);

@@ -170,6 +170,12 @@
       bell(midi(84), t, 0.25, 0.1);
       bell(midi(91), t + 0.05, 0.3, 0.08);
     },
+    peck() {
+      const t = ctx.currentTime;
+      noise(t, 0.05, 0.3, 'bandpass', 2500, null, 4);
+      noise(t + 0.08, 0.05, 0.25, 'bandpass', 2200, null, 4);
+      tone(midi(79), t, 0.12, 'square', 0.04, sfxBus, 0.003, midi(84));
+    },
     whoosh() { noise(ctx.currentTime, 0.9, 0.08, 'bandpass', 400, 2200, 2.5); },
     thud() {
       const t = ctx.currentTime;
