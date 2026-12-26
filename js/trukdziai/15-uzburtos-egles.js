@@ -281,6 +281,10 @@
       for (const tr of this.trees) add(tr.x, tr.y - 30, 50, 0.4);
     },
 
+    goals(add) {
+      add(this.open ? 'Užburtos eglės atvėrė kelią' : 'Pakartok užburtų eglių melodiją (pietvakariai)', this.open);
+    },
+
     status(add) {
       if (this.phase === 'show') add(`👀 Įsimink seką: ${ROUNDS[this.round]} eglės (raundas ${this.round + 1}/${ROUNDS.length})`, 'grinch');
       else if (this.phase === 'input') add(`🌲 Paliesk egles: ${this.step}/${ROUNDS[this.round]}`, 'ok');

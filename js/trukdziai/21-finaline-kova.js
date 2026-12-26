@@ -560,6 +560,11 @@
       return this.state !== 'idle' && this.inLair() ? Math.min(v, 0.78) : v;
     },
 
+    goals(add) {
+      if (G.game.hasLetter) add('Grinčas sutaikytas', true);
+      else add(G.game.hasPhoto ? 'Grinčo oloje paduok Grinčui seną nuotrauką' : 'Rask, kaip sutaikyti Grinčą (jis saugo dvyliktąją šukę)', false);
+    },
+
     status(add) {
       if (this.state !== 'fight' || !this.inLair()) return;
       add(G.game.hasPhoto ? '🧌 Grinčo nenugalėsi – paduok jam nuotrauką!' : '🧌 Grinčo nugalėti neįmanoma…', 'grinch');

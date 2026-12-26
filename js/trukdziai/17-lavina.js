@@ -15,7 +15,7 @@
   const TOP = 552, X0 = 80, X1 = 860; // skardžio papėdė
   const ACC = 130, MAX_V = 310, BOUNCE = 0.5;
   const COLORS = ['#d8352b', '#2f7fd8', '#e6b422', '#8e44c9', '#2fa86a', '#e0559a', '#c0c8d8'];
-  const COCOA = [[520, 960], [250, 1400], [740, 1180], [980, 1330]];
+  const COCOA = [[520, 960], [300, 1270], [740, 1180], [900, 1260]]; // visi pasiekiami einant (patikrinta paieška tinklelyje)
 
   const d = {
     nr: 17,

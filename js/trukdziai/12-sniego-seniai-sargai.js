@@ -268,6 +268,10 @@
       g.fillText('?', w / 2 + 92, 74);
     },
 
+    goals(add) {
+      for (const s of this.guards) add(s.passed ? `${s.name} praleido` : `Teisingai atsakyk ${s.name.replace('sargas', 'sargui').toLowerCase()}`, !!s.passed);
+    },
+
     minimap(m, k) {
       m.fillStyle = '#ffffff';
       m.strokeStyle = '#3e9a3a';

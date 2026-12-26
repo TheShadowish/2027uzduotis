@@ -42,7 +42,9 @@ Tada naršyklėje atidaryk `http://localhost:8000`.
   - mini žemėlapis dešinėje apačioje rodo, kur žiba šukės;
   - prie lentelių pasirodo patarimai;
   - viršuje rodomos aktyvių išdaigų būsenos;
-  - surinkus visas šukes, rodyklė ekrano krašte nurodo kelią į eglę.
+  - surinkus visas šukes, rodyklė ekrano krašte nurodo kelią į eglę;
+  - pauzės ekrane rodomas sąrašas „Ką dar reikia padaryti“: šukės, rakto dalys, sargai, laikrodis, dovana, Grinčas.
+- **Elfas Žiburėlis:** žingsniuoja, mojuoja rankomis ir siūbuoja žibintu. Jis atsisuka ta kryptimi, kuria eina (šonu, į mus ar nugara). Pusnyse ir su sunkia dovana žingsniai sulėtėja, o kiekvienas žingsnis sniege pakelia dulkių ir tyliai girgžteli. Ore elfas iškelia rankas, nusileidęs pritūpia, o apsvaigus aplink galvą sukasi žvaigždutės.
 - **Rekordas:** greičiausias laikas išsaugomas naršyklėje.
 - **Grinčo kalendorius** (pradžios ekrane): visos išdaigos (21). Kiekvieną galima išbandyti atskirai treniruotės režimu: jame veikia tik pasirinkta išdaiga, o kitų išdaigų kliūtys jau įveiktos (vartai atrakinti, sargai pasitraukę ir pan.).
 
@@ -114,7 +116,7 @@ Visa grafika piešiama kodu (Canvas 2D), visi garsai generuojami naršyklėje �
 
 ## Testai
 
-Automatinė patikra paleidžia žaidimą tikroje naršyklėje (Chromium per Playwright). Ji patikrina pradžią, judėjimą, šuolį, Grinčo olą, taškus, pergalę, pralaimėjimą, telefono režimą ir kiekvieną iš 21 išdaigos, o pabaigoje sužaidžia visą naktį nuo pradžios iki pergalės (daugiau nei 120 patikrų). Patikra trunka apie dvi minutes.
+Automatinė patikra paleidžia žaidimą tikroje naršyklėje (Chromium per Playwright). Ji patikrina pradžią, judėjimą, šuolį, Grinčo olą, taškus, pergalę, pralaimėjimą, telefono režimą ir kiekvieną iš 21 išdaigos, elfo ėjimo animaciją, pauzės tikslų sąrašą, o pabaigoje sužaidžia visą naktį nuo pradžios iki pergalės (daugiau nei 130 patikrų). Patikra trunka apie dvi minutes.
 
 ```bash
 npm install

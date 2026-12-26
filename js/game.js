@@ -177,7 +177,8 @@
     cvs.style.height = vh + 'px';
     dark.width = cvs.width;
     dark.height = cvs.height;
-    zoom = G.clamp(Math.min(vw, vh) / 620, 0.62, 1.35);
+    // stačiai laikomame telefone rodoma ~500 px pločio pasaulio juosta, kad elfas nebūtų per mažas
+    zoom = vh > vw ? G.clamp(vw / 500, 0.62, 1.35) : G.clamp(vh / 620, 0.62, 1.35);
     makeFlakes();
   }
   window.addEventListener('resize', resize);
@@ -186,7 +187,7 @@
     const hw = vw / 2 / zoom, hh = vh / 2 / zoom;
     const R = G.world.regionAt(tx); // lauke ar Grinčo oloje
     const W = R.x1 - R.x0, H = R.y1 - R.y0;
-    const M = R.cave ? 0 : 140; // lauke kamera gali truputį išeiti už krašto, kad elfas liktų arčiau centro
+    const M = R.cave ? 0 : 40; // lauke kamera gali vos išeiti už krašto (toliau – tuščia tamsa)
     const cx = hw * 2 >= W + 2 * M ? R.x0 + W / 2 : G.clamp(tx, R.x0 + hw - M, R.x1 - hw + M);
     const cy = hh * 2 >= H + 2 * M ? R.y0 + H / 2 : G.clamp(ty, R.y0 + hh - M, R.y1 - hh + M);
     const k = snap ? 1 : 1 - Math.exp(-dt * 6);
@@ -240,9 +241,33 @@
     if (game.state !== 'playing') return;
     game.state = 'paused';
     $('pauseInfo').textContent = `Laikas ${G.fmtClock(game.minutes)}, surinkta ${game.collected}/12 šukių.`;
+    renderGoals();
     showScreen('pause');
     $('hud').hidden = false;
     G.audio.stopMusic();
+  }
+
+  // Ką dar reikia padaryti: šukės ir kiekvienos išdaigos tikslai (hook'as goals)
+  function goalList() {
+    const list = [];
+    const add = (text, done) => list.push({ text, done: !!done });
+    if (!game.practice) add(`Surink visas šukes (${game.collected}/12)`, game.collected >= 12);
+    G.D.call('goals', add);
+    // pirmiausia – neįvykdyti
+    return list.filter((g) => !g.done).concat(list.filter((g) => g.done));
+  }
+  G.goalList = goalList;
+
+  function renderGoals() {
+    const ul = $('goals');
+    ul.textContent = '';
+    for (const g of goalList()) {
+      const li = document.createElement('li');
+      li.className = g.done ? 'done' : '';
+      li.textContent = g.text;
+      ul.appendChild(li);
+    }
+    $('goalsBox').hidden = !ul.children.length;
   }
 
   function resume() {

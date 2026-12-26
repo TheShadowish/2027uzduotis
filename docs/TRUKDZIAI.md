@@ -238,7 +238,7 @@ Visos išdaigos naudoja bendrus žaidimo modulius:
 - Kai elfas yra Eglių miške, nuo **Ledo uolų skardžio** (kalno) į pietus ima riedėti **dideli stikliniai eglutės žaisliukai** įvairiomis spalvomis, su auksinėmis kepurėlėmis ir juostelėmis. Kas 2–4 s nurieda vienas, o kas 32–40 s – visa **lavina**: dunda žemė, sudreba vaizdas ir iškart pajuda septyni žaisliukai.
 - Žaisliukai riedėdami greitėja ir **atšoka nuo medžių, uolų ir namų**, apsukdami juos iš šono, o atsitrenkę skambteli. Jų kontūrai matomi ir pro eglių šakas.
 - Pataikęs žaisliukas sudūžta, nustumia elfą ir **atima vieną gyvybę**; ekranas trumpam paraudonuoja. Per žaisliuką galima **peršokti** (tarpas).
-- **Karštas šokoladas** – keturi garuojantys puodeliai miške ir kaimelyje – grąžina vieną gyvybę. Išgertas puodelis vėl prisipildo po minutės.
+- **Karštas šokoladas** – keturi garuojantys puodeliai miške – grąžina vieną gyvybę. Visi keturi pasiekiami einant nuo pradžios (tai patikrinta paieška žemėlapio tinklelyje su tikrais susidūrimais). Išgertas puodelis vėl prisipildo po minutės.
 - **Netekus visų gyvybių žaidimas baigiasi** („Lavina nušlavė Žiburėlį!“).
 
 ## Nr. 18 – Grinčo šuo (gruodžio 19 d.)

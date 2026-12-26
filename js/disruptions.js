@@ -21,6 +21,9 @@
 //     darkness(a) -> skaičius       // nakties tamsumas (0–1)
 //     playerLight(r) -> skaičius    // elfo žibintėlio šviesos spindulys
 //     winBlock(game) -> tekstas     // jei grąžina tekstą, žvaigždės sudėti dar negalima
+//     goals(add)                    // pauzės ekrano sąrašui „Ką dar reikia padaryti“: add(tekstas, įvykdyta)
+//     endText(won, game) -> {title, text} // kitokia pabaigos istorija
+//     shake(v) -> skaičius          // ekrano drebėjimas (px)
 //   });
 // Veiksmui (E klavišas arba mygtukas) update metu kviečiama G.act.offer(tekstas, fn).
 (function (G) {
@@ -59,7 +62,7 @@
   // Treniruotėje veikia tik pasirinkta išdaiga (ir sistemos moduliai – ola, taškai).
   // Kitos išdaigos lieka nupieštos, o jų kliūtys jau „įveiktos“ (tai nustato jų reset),
   // bet jos nepuola, nelėtina ir nekeičia laiko ar valdymo.
-  const GAMEPLAY = new Set(['update', 'speedFactor', 'timeScale', 'axis', 'winBlock', 'darkness', 'playerLight', 'status', 'shake', 'endText']);
+  const GAMEPLAY = new Set(['update', 'speedFactor', 'timeScale', 'axis', 'winBlock', 'darkness', 'playerLight', 'status', 'shake', 'endText', 'goals']);
   const live = (d, name) => {
     const g = G.game;
     return d.system || !g || !g.practice || d.nr === g.practiceNr || !GAMEPLAY.has(name);

@@ -267,6 +267,10 @@
       else if (G.game.hasPhoto) add('📷 Sena nuotrauka', 'ok');
     },
 
+    goals(add) {
+      add(this.fixed ? 'Laikrodis pataisytas, laikas bėga įprastai' : 'Surask užkerėtą laikrodį (klausyk tiksėjimo)', this.fixed);
+    },
+
     minimap(m, k, t) {
       if (this.fixed || this.since < HINT) return;
       if (Math.sin(t * 5) < 0) return;

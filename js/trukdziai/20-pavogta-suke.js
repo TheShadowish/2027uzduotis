@@ -279,6 +279,10 @@
       if (this.state === 'flee') add(this.sh.x, this.sh.y - 22, 70, 0.7);
     },
 
+    goals(add) {
+      if (this.state === 'flee' || this.state === 'caught') add('Pasivyk šešėlį, nusinešusį šukę', false);
+    },
+
     status(add) {
       if (this.state === 'flee') {
         const pct = Math.round(this.stamina * 100);

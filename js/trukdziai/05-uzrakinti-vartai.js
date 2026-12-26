@@ -191,6 +191,10 @@
       for (const p of this.parts) if (!p.taken) add(p.x, p.y - 10, 34, 0.5);
     },
 
+    goals(add) {
+      add(this.open ? 'Šiaurės vartai atrakinti' : `Surink rakto dalis ir atrakink šiaurės vartus (${this.got}/3)`, this.open);
+    },
+
     status(add) {
       if (!this.open && this.got > 0) add(`🔑 Rakto dalys ${this.got}/3`, 'ok');
     },

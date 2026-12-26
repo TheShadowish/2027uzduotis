@@ -44,11 +44,20 @@ function check(name, ok, info = '') {
   await wait(600);
   await page.keyboard.up('ArrowLeft');
   check('elfas juda klaviatūra', (await ev(() => G.player.x)) < x0 - 40);
+  check('einant elfas žingsniuoja ir žiūri į šoną', await ev(() => G.player.walk > 3 && G.player.view === 'side' && G.player.face === -1));
+  await page.keyboard.down('ArrowUp');
+  await wait(400);
+  await page.keyboard.up('ArrowUp');
+  check('einant į viršų elfas atsisuka nugara', await ev(() => G.player.view === 'back'));
   check('laikrodis eina', (await ev(() => G.game.minutes)) > 0.5);
   await shot('01-pradzia');
   await page.keyboard.press('KeyP');
   await wait(150);
   check('P klavišas pristabdo žaidimą', await ev(() => G.game.state === 'paused'));
+  check('pauzėje rodomas tikslų sąrašas', await ev(() => {
+    const li = [...document.querySelectorAll('#goals li')];
+    return !document.getElementById('goalsBox').hidden && li.length >= 6 && /šukes \(\d+\/12\)/.test(li[0].textContent) && li.some((x) => /laikrodį/.test(x.textContent));
+  }));
   await page.keyboard.press('KeyP');
   await wait(150);
   check('P klavišas vėl paleidžia', await ev(() => G.game.state === 'playing'));
