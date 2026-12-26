@@ -33,7 +33,10 @@ Tada naršyklėje atidaryk `http://localhost:8000`.
 | Garsas | M | mygtukas ♪ |
 | Pradėti | Enter arba „Žaisti“ | „Žaisti“ |
 
+Galima žaisti ir **žaidimo pulteliu**: kairė lazdelė arba kryžmė – eiti, A – šuolis (meniu – pradėti), X arba B – veiksmas, Start – pauzė. Dialoguose mygtukai A, B, X, Y pasirenka 1–4 atsakymą.
+
 - **Tikslas:** surinkti 12 tikrų žvaigždės šukių ir ateiti su jomis prie didžiosios eglės aikštėje. Po egle turi būti ir Grinčo pavogta Kalėdų Senelio dovana.
+- **Ramus režimas** (jungiklis meniu): naktis trunka 15 min., elfas turi 5 gyvybes, o Grinčo baudos perpus mažesnės. Rekordas saugomas atskirai.
 - **Laikas:** nuo 18:00 iki 24:00 – visa naktis trunka 10 minučių. Kol Grinčas laiko užkerėjęs kaimelio laikrodį, laikas bėga dvigubai greičiau. Kai lieka mažiau nei 30 min., laikrodis parausta.
 - **Baudos:** kai kurios Grinčo išdaigos prideda minučių – laikrodis peršoka į priekį.
 - **Gyvybės:** elfas turi tris širdeles. Jas atima lavinos žaisliukai, o karštas šokoladas grąžina. Netekus visų, žaidimas baigiasi.
@@ -46,6 +49,7 @@ Tada naršyklėje atidaryk `http://localhost:8000`.
   - pauzės ekrane rodomas sąrašas „Ką dar reikia padaryti“: šukės, rakto dalys, sargai, laikrodis, dovana, Grinčas.
 - **Elfas Žiburėlis:** žingsniuoja, mojuoja rankomis ir siūbuoja žibintu. Jis atsisuka ta kryptimi, kuria eina (šonu, į mus ar nugara). Pusnyse ir su sunkia dovana žingsniai sulėtėja, o kiekvienas žingsnis sniege pakelia dulkių ir tyliai girgžteli. Ore elfas iškelia rankas, nusileidęs pritūpia, o apsvaigus aplink galvą sukasi žvaigždutės.
 - **Rekordas:** greičiausias laikas išsaugomas naršyklėje.
+- **Mažiau judesio:** jei operacinėje sistemoje įjungta „mažinti judesį“, ekranas per laviną nedreba.
 - **Grinčo kalendorius** (pradžios ekrane): visos išdaigos (21). Kiekvieną galima išbandyti atskirai treniruotės režimu: jame veikia tik pasirinkta išdaiga, o kitų išdaigų kliūtys jau įveiktos (vartai atrakinti, sargai pasitraukę ir pan.).
 
 ### Pasaulis
@@ -107,6 +111,8 @@ docs/TRUKDZIAI.md          išdaigų žurnalas
 
 Visa grafika piešiama kodu (Canvas 2D), visi garsai generuojami naršyklėje – paveikslėlių ir garso failų nėra.
 
+Kad žaidimas sklandžiai veiktų ir telefone, nakties sluoksnis (tamsa su šviesų perėjimais) piešiamas trečdalio raiška ir ištempiamas per visą ekraną. Akimi skirtumo nesimato, o šis sluoksnis užima maždaug 5 kartus mažiau procesoriaus laiko.
+
 ### Kaip pridėti naują išdaigą
 
 1. Sukurk failą `js/trukdziai/NN-pavadinimas.js` ir jame iškviesk `G.registerDisruption({ nr, title, about, practice, setup, reset, update, ... })` (galimi metodai aprašyti `js/disruptions.js` pradžioje).
@@ -116,7 +122,7 @@ Visa grafika piešiama kodu (Canvas 2D), visi garsai generuojami naršyklėje �
 
 ## Testai
 
-Automatinė patikra paleidžia žaidimą tikroje naršyklėje (Chromium per Playwright). Ji patikrina pradžią, judėjimą, šuolį, Grinčo olą, taškus, pergalę, pralaimėjimą, telefono režimą ir kiekvieną iš 21 išdaigos, elfo ėjimo animaciją, pauzės tikslų sąrašą, o pabaigoje sužaidžia visą naktį nuo pradžios iki pergalės (daugiau nei 130 patikrų). Patikra trunka apie dvi minutes.
+Automatinė patikra paleidžia žaidimą tikroje naršyklėje (Chromium per Playwright). Ji patikrina pradžią, judėjimą, šuolį, Grinčo olą, taškus, pergalę, pralaimėjimą, telefono režimą ir kiekvieną iš 21 išdaigos, elfo ėjimo animaciją, pauzės tikslų sąrašą, ramų režimą, žaidimo pultelį, o pabaigoje sužaidžia visą naktį nuo pradžios iki pergalės (daugiau nei 130 patikrų). Patikra trunka apie dvi minutes.
 
 ```bash
 npm install

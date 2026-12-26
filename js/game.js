@@ -7,12 +7,16 @@
   // laikrodis užkerėtas (Nr. 19), laikas bėga dvigubai greičiau.
   const MIN_PER_SEC = 0.6;
   G.MIN_PER_SEC = MIN_PER_SEC;
+  const EASY_TIME = 2 / 3; // ramiame režime laikas bėga lėčiau: naktis trunka 15 min.
+  const bestKey = () => (game.easy ? 'dvs-best-easy' : 'dvs-best');
 
   const $ = (id) => document.getElementById(id);
   const cvs = $('game');
   const ctx = cvs.getContext('2d');
   const dark = document.createElement('canvas');
   const dctx = dark.getContext('2d');
+  const DK = 1 / 3; // nakties sluoksnio raiška, palyginti su ekranu
+  const REDUCED = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   const mm = $('minimap');
   const mctx = mm.getContext('2d');
 
@@ -27,6 +31,7 @@
     fakes: 0,
     falls: 0,
     practice: false,
+    easy: false, // ramus režimas: naktis 15 min., 5 gyvybės, baudos perpus
     t: 0,
     endAt: 0
   };
@@ -44,6 +49,7 @@
 
   // Grinčo bauda – laikrodis peršoka į priekį.
   G.addMinutes = function (m, why) {
+    if (game.easy) m = Math.ceil(m / 2);
     game.minutes += m;
     game.penalty += m;
     G.toast(`${why} +${m} min.`, 'bad');
@@ -175,8 +181,9 @@
     cvs.height = Math.round(vh * dpr);
     cvs.style.width = vw + 'px';
     cvs.style.height = vh + 'px';
-    dark.width = cvs.width;
-    dark.height = cvs.height;
+    // nakties sluoksnis – tik švelnūs perėjimai, todėl piešiamas mažesne raiška ir ištempiamas (daug greičiau)
+    dark.width = Math.ceil(cvs.width * DK);
+    dark.height = Math.ceil(cvs.height * DK);
     // stačiai laikomame telefone rodoma ~500 px pločio pasaulio juosta, kad elfas nebūtų per mažas
     zoom = vh > vw ? G.clamp(vw / 500, 0.62, 1.35) : G.clamp(vh / 620, 0.62, 1.35);
     makeFlakes();
@@ -220,6 +227,7 @@
     game.falls = 0;
     game.practice = !!practiceNr;
     game.practiceNr = practiceNr || 0;
+    game.easy = !!G.store.get('dvs-easy', false);
     game.state = 'playing';
     G.world.restored = false;
     parts.length = 0;
@@ -301,9 +309,9 @@
     }
     let bestNote = '';
     if (won && !game.practice) {
-      const best = G.store.get('dvs-best', null);
+      const best = G.store.get(bestKey(), null);
       if (best === null || game.minutes < best) {
-        G.store.set('dvs-best', Math.floor(game.minutes));
+        G.store.set(bestKey(), Math.floor(game.minutes));
         bestNote = 'Naujas rekordas!';
       }
     }
@@ -318,6 +326,7 @@
         ['Laikas', won || game.minutes < TOTAL ? G.fmtClock(game.minutes) : '24:00'],
         ['Grinčo baudos', `${Math.round(game.penalty)} min.`]
       ];
+      if (game.easy) rows.push(['Režimas', 'ramus']);
       if (game.fakes) rows.push(['Netikrų šukių paimta', String(game.fakes)]);
       if (game.falls) rows.push(['Įlūžta ledo', String(game.falls)]);
       if (bestNote) rows.push(['', bestNote]);
@@ -338,15 +347,19 @@
   }
 
   function updateBest() {
-    const best = G.store.get('dvs-best', null);
-    $('best').textContent = best === null ? '' : `Geriausias rezultatas: žvaigždė sudėta ${G.fmtClock(best)}.`;
+    const best = G.store.get('dvs-best', null), easy = G.store.get('dvs-best-easy', null);
+    const bits = [];
+    if (best !== null) bits.push(`žvaigždė sudėta ${G.fmtClock(best)}`);
+    if (easy !== null) bits.push(`ramiame režime ${G.fmtClock(easy)}`);
+    $('best').textContent = bits.length ? `Geriausias rezultatas: ${bits.join(', ')}.` : '';
+    $('chkEasy').checked = !!G.store.get('dvs-easy', false);
   }
 
   // ---------- Atnaujinimas ----------
   let tickAcc = 0, winBlocked = false, lastCave = false;
   function update(dt) {
     game.t += dt;
-    game.minutes += dt * MIN_PER_SEC * G.D.reduce('timeScale', 1);
+    game.minutes += dt * MIN_PER_SEC * (game.easy ? EASY_TIME : 1) * G.D.reduce('timeScale', 1);
     act.list.length = 0;
     G.player.update(dt);
     G.shards.update(dt, game);
@@ -401,7 +414,8 @@
     const s = dpr * zoom;
     const R = G.world.regionAt(cam.x);
     const inCave = R.cave;
-    const quake = G.D.reduce('shake', 0); // žemės drebėjimas (pvz., lavina)
+    // žemės drebėjimas (pvz., lavina); jei sistemoje pasirinkta mažiau judesio – nedreba
+    const quake = REDUCED.matches ? 0 : G.D.reduce('shake', 0);
     const qx = quake ? Math.sin(t * 53) * quake : 0, qy = quake ? Math.cos(t * 47) * quake : 0;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.fillStyle = inCave ? '#05070c' : '#0b1630';
@@ -498,9 +512,9 @@
     dctx.globalCompositeOperation = 'destination-out';
     for (const l of lightsList(t)) {
       if (l.x + l.r < v.x0 || l.x - l.r > v.x1 || l.y + l.r < v.y0 || l.y - l.r > v.y1) continue;
-      const sx = ((l.x - cam.x) * zoom + vw / 2) * dpr;
-      const sy = ((l.y - cam.y) * zoom + vh / 2) * dpr;
-      const r = l.r * s;
+      const sx = ((l.x - cam.x) * zoom + vw / 2) * dpr * DK;
+      const sy = ((l.y - cam.y) * zoom + vh / 2) * dpr * DK;
+      const r = l.r * s * DK;
       const gr = dctx.createRadialGradient(sx, sy, 0, sx, sy, r);
       gr.addColorStop(0, `rgba(0,0,0,${l.a})`);
       gr.addColorStop(0.5, `rgba(0,0,0,${l.a * 0.6})`);
@@ -511,7 +525,8 @@
       dctx.fill();
     }
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.drawImage(dark, 0, 0);
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(dark, 0, 0, cvs.width, cvs.height);
   }
 
   function glow(x, y, r, col) {
@@ -711,6 +726,7 @@
 
   function keys() {
     const I = G.input;
+    if (game.state !== 'playing') I.poll(); // pultelis meniu, pauzėje ir dialoguose
     if (I.took('KeyP') || I.took('Escape')) {
       if (game.state === 'playing') pause();
       else if (game.state === 'paused') resume();
@@ -720,7 +736,7 @@
     if (game.state === 'dialog' && dlg) {
       const n = dlg.choices.length;
       for (let i = 0; i < Math.min(n, 4); i++) {
-        if (I.took('Digit' + (i + 1)) || I.took('Numpad' + (i + 1))) { G.dialog.choose(i); return; }
+        if (I.took('Digit' + (i + 1)) || I.took('Numpad' + (i + 1)) || I.took('Pad' + i)) { G.dialog.choose(i); return; }
       }
       if (n === 1 && (I.took('Enter') || I.took('Space') || I.took('KeyE'))) G.dialog.choose(0);
     }
@@ -735,6 +751,7 @@
 
   function bindUI() {
     $('btnPlay').addEventListener('click', () => startGame());
+    $('chkEasy').addEventListener('change', (e) => G.store.set('dvs-easy', e.target.checked));
     $('btnAgain').addEventListener('click', () => startGame(game.practiceNr));
     $('btnEndMenu').addEventListener('click', toMenu);
     $('btnCal').addEventListener('click', () => openCalendar('menu'));

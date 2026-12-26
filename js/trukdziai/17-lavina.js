@@ -11,7 +11,8 @@
 // Karštas šokoladas (puodeliai miške ir kaimelyje) grąžina vieną gyvybę.
 (function (G) {
   const TAU = G.TAU;
-  const LIVES = 3;
+  const LIVES = 3, EASY_LIVES = 5; // ramiame režime – 5 gyvybės
+  const maxLives = () => (G.game.easy ? EASY_LIVES : LIVES);
   const TOP = 552, X0 = 80, X1 = 860; // skardžio papėdė
   const ACC = 130, MAX_V = 310, BOUNCE = 0.5;
   const COLORS = ['#d8352b', '#2f7fd8', '#e6b422', '#8e44c9', '#2fa86a', '#e0559a', '#c0c8d8'];
@@ -37,7 +38,7 @@
 
     reset() {
       this.balls = [];
-      this.lives = LIVES;
+      this.lives = maxLives();
       this.cocoa = COCOA.map(([x, y]) => ({ x, y, back: 0 }));
       this.timer = 2;
       this.wave = 22;
@@ -187,7 +188,7 @@
           continue;
         }
         if (P.hidden <= 0 && G.dist(P.x, P.y, c.x, c.y) < 26) {
-          if (this.lives >= LIVES) {
+          if (this.lives >= maxLives()) {
             G.once('cocoa-full', () => G.toast('Karštas šokoladas grąžina gyvybę, kai jos pritrūksta.', 'ok'));
             continue;
           }
@@ -322,7 +323,7 @@
     },
 
     status(add) {
-      add('❤️'.repeat(Math.max(0, this.lives)) + '🤍'.repeat(Math.max(0, LIVES - this.lives)) + ' gyvybės', this.lives <= 1 ? 'bad' : 'ok');
+      add('❤️'.repeat(Math.max(0, this.lives)) + '🤍'.repeat(Math.max(0, maxLives() - this.lives)) + ' gyvybės', this.lives <= 1 ? 'bad' : 'ok');
     },
 
     minimap(m, k) {

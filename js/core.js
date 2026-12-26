@@ -77,8 +77,37 @@ window.G = window.G || {};
     window.addEventListener('keyup', (e) => keys.delete(e.code));
     window.addEventListener('blur', () => keys.clear());
 
+    // Žaidimo pultelis (Gamepad API): kairė lazdelė arba kryžmė – judėjimas,
+    // A – šuolis, X arba B – veiksmas, Start – pauzė.
+    // Dialoge mygtukai A, B, X, Y renkasi 1–4 atsakymą (PadN).
+    const PAD = [[0, 'Space'], [0, 'Enter'], [1, 'KeyE'], [2, 'KeyE'], [9, 'KeyP'], [0, 'Pad0'], [1, 'Pad1'], [2, 'Pad2'], [3, 'Pad3']];
+    const padWas = {};
+    function pad() {
+      const list = navigator.getGamepads ? navigator.getGamepads() : [];
+      for (const gp of list) {
+        if (!gp || !gp.connected) continue;
+        for (const [i, code] of PAD) {
+          const on = !!(gp.buttons[i] && gp.buttons[i].pressed);
+          const k = gp.index + ':' + i + code;
+          if (on && !padWas[k]) pressed.add(code);
+          padWas[k] = on;
+        }
+        let x = gp.axes[0] || 0, y = gp.axes[1] || 0;
+        if (Math.hypot(x, y) < 0.22) x = y = 0; // negyvoji zona
+        const b = gp.buttons;
+        if (b[14] && b[14].pressed) x = -1;
+        if (b[15] && b[15].pressed) x = 1;
+        if (b[12] && b[12].pressed) y = -1;
+        if (b[13] && b[13].pressed) y = 1;
+        if (x || y) return { x, y };
+      }
+      return null;
+    }
+
     function axis() {
       let x = 0, y = 0;
+      const p = pad();
+      if (p) { x += p.x; y += p.y; }
       if (keys.has('ArrowLeft') || keys.has('KeyA')) x -= 1;
       if (keys.has('ArrowRight') || keys.has('KeyD')) x += 1;
       if (keys.has('ArrowUp') || keys.has('KeyW')) y -= 1;
@@ -140,6 +169,6 @@ window.G = window.G || {};
       return release;
     }
 
-    return { axis, took, press, endFrame: () => pressed.clear(), bindJoystick, joy, keys };
+    return { axis, took, press, poll: pad, endFrame: () => pressed.clear(), bindJoystick, joy, keys };
   })();
 })(window.G);

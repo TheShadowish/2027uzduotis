@@ -763,6 +763,22 @@ function check(name, ok, info = '') {
   check('rodomas pabaigos langas', await ev(() => !document.getElementById('end').hidden));
   await shot('07-pergale');
 
+  // --- Ramus režimas ---
+  await ev(() => { const c = document.getElementById('chkEasy'); if (!c.checked) c.click(); });
+  await start(0);
+  check('ramus režimas: 5 gyvybės', await ev(() => G.game.easy && G.D.get(17).lives === 5));
+  const em0 = await ev(() => G.game.minutes);
+  await ev(() => G.addMinutes(6, 'Bandymas'));
+  check('ramus režimas: baudos perpus mažesnės', await ev(() => G.game.penalty === 3));
+  await ev(() => { G.D.get(19).fixed = true; G.game.minutes = 10; });
+  await wait(1000);
+  const erate = (await ev(() => G.game.minutes)) - 10;
+  check('ramus režimas: laikas bėga lėčiau (naktis 15 min.)', erate > 0.25 && erate < 0.5, String(erate));
+  void em0;
+  await ev(() => { const c = document.getElementById('chkEasy'); if (c.checked) c.click(); });
+  await start(0);
+  check('įprastas režimas: vėl 3 gyvybės', await ev(() => !G.game.easy && G.D.get(17).lives === 3));
+
   // --- Pralaimėjimas ---
   await start(0);
   await ev(() => { G.game.minutes = 359.8; });
@@ -778,6 +794,37 @@ function check(name, ok, info = '') {
   await phone.waitForTimeout(400);
   check('telefone žaidimas prasideda', await phone.evaluate(() => G.game.state === 'playing'));
   if (shots) await phone.screenshot({ path: path.join(shots, '08-telefonas.png') });
+  check('stačiai laikomame telefone vaizdas priartintas', await phone.evaluate(() => G.debug.view().zoom >= 0.75));
+
+  // --- Žaidimo pultelis (suklastotas Gamepad API) ---
+  const padPage = await browser.newPage({ viewport: { width: 1000, height: 680 }, deviceScaleFactor: 1 });
+  padPage.on('pageerror', (e) => errors.push('pultelis: ' + e.message));
+  await padPage.addInitScript(() => {
+    window.__pad = { index: 0, connected: true, axes: [0, 0, 0, 0], buttons: Array.from({ length: 17 }, () => ({ pressed: false, value: 0 })) };
+    navigator.getGamepads = () => [window.__pad];
+  });
+  await padPage.goto('file://' + path.join(root, 'index.html'));
+  await padPage.waitForTimeout(300);
+  const btn = async (i) => {
+    await padPage.evaluate((k) => (window.__pad.buttons[k].pressed = true), i);
+    await padPage.waitForTimeout(80);
+    await padPage.evaluate((k) => (window.__pad.buttons[k].pressed = false), i);
+    await padPage.waitForTimeout(80);
+  };
+  await btn(0);
+  check('pultelis: A mygtukas meniu pradeda žaidimą', await padPage.evaluate(() => G.game.state === 'playing'));
+  const px0 = await padPage.evaluate(() => G.player.x);
+  await padPage.evaluate(() => (window.__pad.axes[0] = 1));
+  await padPage.waitForTimeout(500);
+  await padPage.evaluate(() => (window.__pad.axes[0] = 0));
+  check('pultelis: lazdele elfas eina', (await padPage.evaluate(() => G.player.x)) > px0 + 20);
+  await btn(9);
+  check('pultelis: Start pristabdo', await padPage.evaluate(() => G.game.state === 'paused'));
+  await btn(9);
+  await padPage.evaluate(() => { window.__c = -1; G.dialog.open({ title: 't', text: 't', choices: [{ label: 'a', fn: () => (window.__c = 0) }, { label: 'b', fn: () => (window.__c = 1) }] }); });
+  await padPage.waitForTimeout(100);
+  await btn(1);
+  check('pultelis: dialoge B renkasi antrą atsakymą', (await padPage.evaluate(() => window.__c)) === 1);
 
   check('konsolėje nėra klaidų', errors.length === 0, errors.join(' | '));
   await browser.close();
