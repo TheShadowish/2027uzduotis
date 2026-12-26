@@ -55,6 +55,7 @@
     }
     return false;
   }
+  world.onPath = nearPath;
 
   function addTree(x, y, s) {
     const t = { kind: 'tree', x, y, s, r: 12 * s };

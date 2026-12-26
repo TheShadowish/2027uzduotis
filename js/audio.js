@@ -135,6 +135,12 @@
       noise(t, 0.06, 0.25, 'bandpass', 700, null, 3);
       noise(t + 0.1, 0.06, 0.25, 'bandpass', 600, null, 3);
     },
+    jump() { tone(midi(74), ctx.currentTime, 0.14, 'triangle', 0.1, sfxBus, 0.005, midi(86)); },
+    wind(dur = 6) {
+      const t = ctx.currentTime;
+      noise(t, dur, 0.16, 'bandpass', 380, 260, 0.7);
+      noise(t + 0.4, dur * 0.8, 0.07, 'bandpass', 1400, 700, 3);
+    },
     whoosh() { noise(ctx.currentTime, 0.9, 0.08, 'bandpass', 400, 2200, 2.5); },
     thud() {
       const t = ctx.currentTime;

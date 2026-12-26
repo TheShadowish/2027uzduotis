@@ -703,6 +703,10 @@
         G.input.press(code);
       });
     }
+    // jutikliniame ekrane šuolio mygtukas rodomas visada, o palietus ekraną – ir kitur
+    const showJump = () => { $('btnJump').hidden = false; };
+    if (window.matchMedia && matchMedia('(hover: none)').matches) showJump();
+    window.addEventListener('touchstart', showJump, { once: true, passive: true });
   }
 
   function boot() {

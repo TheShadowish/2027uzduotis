@@ -3,6 +3,7 @@
 (function (G) {
   const TAU = G.TAU;
   const SPEED = 175;
+  const JUMP = 300, GRAVITY = 1100; // šuolis ~0,55 s, iki ~40 px aukščio
 
   const P = G.player = {
     x: 0, y: 0, r: 12,
@@ -10,12 +11,14 @@
     face: 1, walk: 0, moving: false,
     stun: 0, blink: 0, hidden: 0, pending: null,
     speedMul: 1, inDrift: false,
+    z: 0, vz: 0, // šuolio aukštis ir greitis aukštyn
     prints: [], printAcc: 0,
 
     reset(x, y) {
       this.x = x; this.y = y;
       this.vx = this.vy = this.kx = this.ky = 0;
       this.stun = this.blink = this.hidden = 0;
+      this.z = this.vz = 0;
       this.pending = null;
       this.prints.length = 0;
       this.inDrift = false;
@@ -42,6 +45,7 @@
       this.hidden = opts.delay || 0.8;
       this.hideKind = opts.kind || 'poof';
       this.vx = this.vy = this.kx = this.ky = 0;
+      this.z = this.vz = 0;
     },
 
     update(dt) {
@@ -62,7 +66,23 @@
 
       const a = G.D.reduce('axis', G.input.axis()); // išdaigos gali sukeisti kryptis
       const ctrl = this.stun > 0 ? 0 : 1;
-      this.speedMul = G.D.speed(this.x, this.y);
+
+      // šuolis (tarpas arba mygtukas „Šokti“): per žemas kliūtis galima peršokti
+      const jump = G.input.took('Space');
+      if (jump && ctrl && this.z <= 0) {
+        this.vz = JUMP;
+        G.audio.play('jump');
+      }
+      if (this.z > 0 || this.vz > 0) {
+        this.vz -= GRAVITY * dt;
+        this.z += this.vz * dt;
+        if (this.z <= 0) {
+          this.z = this.vz = 0;
+          G.fx.puff(this.x, this.y, 'rgba(240,246,255,0.9)', 6);
+        }
+      }
+      // ore pusnys ir kitos lėtinančios zonos neveikia
+      this.speedMul = this.z > 0 ? Math.max(1, G.D.speed(this.x, this.y)) : G.D.speed(this.x, this.y);
       const spd = SPEED * this.speedMul * ctrl;
       const k = 1 - Math.exp(-dt * 14);
       this.vx += (a.x * spd - this.vx) * k;
@@ -80,7 +100,7 @@
 
       // pėdsakai sniege
       this.printAcc += moved;
-      if (this.printAcc > 20 && this.moving) {
+      if (this.printAcc > 20 && this.moving && this.z <= 0) {
         this.printAcc = 0;
         const ang = Math.atan2(this.y - oy, this.x - ox);
         this.side = -(this.side || 1);
@@ -90,7 +110,7 @@
     },
 
     lantern() {
-      return { x: this.x + this.face * 10, y: this.y - 16 };
+      return { x: this.x + this.face * 10, y: this.y - 16 - this.z };
     },
 
     drawPrints(g, time) {
@@ -119,11 +139,13 @@
       }
       if (alpha <= 0.01) return;
 
-      const step = this.moving ? Math.sin(this.walk * 13) : 0;
+      const step = this.moving && this.z <= 0 ? Math.sin(this.walk * 13) : this.z > 0 ? 0.8 : 0;
       g.save();
       g.globalAlpha = alpha;
       g.translate(this.x, this.y);
-      G.draw.shadow(g, 0, 2, 11, 4);
+      const zk = Math.max(0.45, 1 - this.z / 70);
+      G.draw.shadow(g, 0, 2, 11 * zk, 4 * zk);
+      if (this.z > 0) g.translate(0, -this.z);
       if (sink) {
         g.beginPath();
         g.rect(-30, -60, 60, 60 - sink * 0.2);
@@ -211,7 +233,7 @@
       g.restore();
 
       // įklimpusio elfo kojas dengia sniegas
-      if (this.inDrift && this.hidden <= 0) {
+      if (this.inDrift && this.hidden <= 0 && this.z <= 0) {
         g.fillStyle = '#f1f6ff';
         g.beginPath();
         g.ellipse(this.x, this.y - 2, 14, 6, 0, 0, TAU);

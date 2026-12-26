@@ -173,6 +173,35 @@ function check(name, ok, info = '') {
     check('Nr.5 pro atidarytus vartus galima įeiti', (await tryEnter()) < 500);
   }
 
+  // --- Nr. 8 Pūga ---
+  if (await has(8)) {
+    await start(8);
+    await ev(() => { G.D.get(8).start(true); });
+    await wait(300);
+    check('Nr.8 pūga prasidėjo', await ev(() => G.D.get(8).storm));
+    // kauburys skersai tako tarp (1200,1250) ir (1150,900)
+    await ev(() => { const d = G.D.get(8); for (const m of d.mounds) d.removeMound(m); d.mounds = []; d.spawnT = 99; d.addMound(1179, 1100, Math.atan2(-350, -50)); });
+    await place(1186, 1170);
+    await page.keyboard.down('ArrowUp');
+    await wait(900);
+    await page.keyboard.up('ArrowUp');
+    check('Nr.8 kauburys užtveria taką', (await ev(() => G.player.y)) > 1115);
+    await shot('08b-puga');
+    await place(1186, 1170);
+    await page.keyboard.down('ArrowUp');
+    await wait(160);
+    await page.keyboard.press('Space');
+    await wait(800);
+    await page.keyboard.up('ArrowUp');
+    check('Nr.8 per kauburį galima peršokti', (await ev(() => G.player.y)) < 1080, String(await ev(() => G.player.y)));
+    await ev(() => { G.D.get(8).spawnT = 0; });
+    await wait(1800);
+    check('Nr.8 pūgos metu kauburiai atsiranda patys', (await ev(() => G.D.get(8).mounds.length)) >= 2);
+    await ev(() => { G.D.get(8).t = 0.05; });
+    await wait(5800);
+    check('Nr.8 pūgai praėjus kauburiai išnyksta', await ev(() => !G.D.get(8).storm && G.D.get(8).mounds.length === 0 && !G.world.circles.some((c) => c.mound)));
+  }
+
   // --- Nr. 6 Lūžtantis ledas ---
   if (await has(6)) {
     await start(6);

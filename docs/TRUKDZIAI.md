@@ -101,7 +101,13 @@ Kiekvieną išdaigą galima išbandyti atskirai: pradžios ekrane spausk **Grin�
 
 > **Sąlyga:** Grinčas sukėlė pūgą, kuri užpusto kelią. Užduotis: pūgos metu ant kelio atsiranda sniego kauburiai, kuriuos reikia peršokti.
 
-Dar neįgyvendinta.
+**Failas:** [`js/trukdziai/08-puga.js`](../js/trukdziai/08-puga.js) (šuolis – [`js/player.js`](../js/player.js))
+
+- Šiai išdaigai elfas išmoko **šokti**: tarpo klavišas, o telefone – mygtukas **„Šokti“**. Šuolis trunka ~0,55 s, o ore elfas neklimpsta ir praskrenda pro žemas kliūtis.
+- Kas 42–58 s Grinčas sukelia **pūgą**. Prieš ją 3 s stiprėja vėjas (garsas, migla, ženkliukas „Artėja pūga“). Pati pūga trunka 18 s: ekraną dengia skersai lekiantis sniegas ir balta migla, o elfo žibintas šviečia silpniau.
+- Pūgos metu kas 1,6 s ant **tako priešais elfą** (ten, kur jis eina) iškyla **sniego kauburys** – penkių sniego kuprų volas skersai viso tako. Kauburio neperžengsi, jį reikia **peršokti**. Vienu metu jų būna iki 9.
+- Apeiti sunku: pūgos metu šalia takų sniegas gilus, ir elfas ten juda lėčiau (×0,6).
+- Kauburiai matomi ir mini žemėlapyje. Pūgai nurimus, jie per 5 s sulyginami.
 
 ## Nr. 9 – Žalias rūkas (gruodžio 10 d.)
 
