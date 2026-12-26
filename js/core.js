@@ -95,6 +95,11 @@ window.G = window.G || {};
       return had;
     }
 
+    // Ekrano mygtukai (telefone) „paspaudžia“ klavišą.
+    function press(code) {
+      pressed.add(code);
+    }
+
     // Virtuali vairalazdė: atsiranda ten, kur pirštas palietė ekraną.
     function bindJoystick(surface, base, knob, isActive) {
       const R = 52;
@@ -135,6 +140,6 @@ window.G = window.G || {};
       return release;
     }
 
-    return { axis, took, endFrame: () => pressed.clear(), bindJoystick, joy, keys };
+    return { axis, took, press, endFrame: () => pressed.clear(), bindJoystick, joy, keys };
   })();
 })(window.G);

@@ -45,6 +45,24 @@ function check(name, ok, info = '') {
   check('elfas juda klaviatūra', (await ev(() => G.player.x)) < x0 - 40);
   check('laikrodis eina', (await ev(() => G.game.minutes)) > 0.5);
   await shot('01-pradzia');
+  await page.keyboard.press('KeyP');
+  await wait(150);
+  check('P klavišas pristabdo žaidimą', await ev(() => G.game.state === 'paused'));
+  await page.keyboard.press('KeyP');
+  await wait(150);
+  check('P klavišas vėl paleidžia', await ev(() => G.game.state === 'playing'));
+
+  // --- Dialogo langas ir veiksmo mygtukas ---
+  await ev(() => {
+    window.__pick = -1;
+    G.dialog.open({ title: 'Testas', text: 'Kuris?', choices: [{ label: 'A', fn: () => (window.__pick = 0) }, { label: 'B', fn: () => (window.__pick = 1) }] });
+  });
+  const mins = await ev(() => G.game.minutes);
+  await wait(300);
+  check('dialogo metu laikrodis stovi', (await ev(() => G.game.minutes)) === mins && (await ev(() => G.game.state)) === 'dialog');
+  await page.keyboard.press('Digit2');
+  await wait(100);
+  check('dialoge pasirenkama skaičiumi', await ev(() => window.__pick === 1 && G.game.state === 'playing'));
 
   // --- Nr. 1 Klampios pusnys ---
   if (await has(1)) {

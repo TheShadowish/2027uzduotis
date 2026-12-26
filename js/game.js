@@ -13,7 +13,7 @@
   const mm = $('minimap');
   const mctx = mm.getContext('2d');
 
-  let vw = 1, vh = 1, dpr = 1, zoom = 1;
+  let vw = 1, vh = 1, dpr = 1, zoom = 1, releaseJoy = null;
   const cam = { x: 1200, y: 1300 };
 
   const game = G.game = {
@@ -44,6 +44,68 @@
     game.minutes += m;
     game.penalty += m;
     G.toast(`${why} +${m} min.`, 'bad');
+  };
+
+  // ---------- Veiksmas (E klavišas arba mygtukas ekrane) ----------
+  // Trukdžiai update metu pasiūlo veiksmą; įvykdomas svarbiausias.
+  const act = G.act = {
+    list: [],
+    shown: null,
+    offer(label, fn, prio = 0) { this.list.push({ label, fn, prio }); },
+    best() {
+      let b = null;
+      for (const o of this.list) if (!b || o.prio > b.prio) b = o;
+      return b;
+    }
+  };
+
+  // ---------- Dialogo langas ----------
+  // G.dialog.open({ title, text, art(g, w, h), choices: [{ label, fn }], onClose })
+  // Kol langas atidarytas, žaidimas (ir laikrodis) sustoja.
+  let dlg = null;
+  G.dialog = {
+    open(o) {
+      if (game.state !== 'playing') return false;
+      dlg = o;
+      game.state = 'dialog';
+      if (releaseJoy) releaseJoy();
+      $('dlgTitle').textContent = o.title || '';
+      $('dlgText').textContent = o.text || '';
+      const art = $('dlgArt');
+      art.hidden = !o.art;
+      if (o.art) {
+        const g = art.getContext('2d');
+        g.setTransform(1, 0, 0, 1, 0, 0);
+        g.clearRect(0, 0, art.width, art.height);
+        o.art(g, art.width, art.height);
+      }
+      const box = $('dlgBtns');
+      box.textContent = '';
+      const choices = o.choices && o.choices.length ? o.choices : [{ label: o.ok || 'Toliau' }];
+      dlg.choices = choices;
+      box.classList.toggle('col', choices.length > 1);
+      choices.forEach((c, i) => {
+        const b = document.createElement('button');
+        b.textContent = (choices.length > 1 ? `${i + 1}. ` : '') + c.label;
+        if (choices.length === 1) b.className = 'primary';
+        b.addEventListener('click', () => G.dialog.choose(i));
+        box.appendChild(b);
+      });
+      showScreen('dlg');
+      return true;
+    },
+    choose(i) {
+      if (!dlg || game.state !== 'dialog') return;
+      const c = dlg.choices[i];
+      if (!c) return;
+      const d = dlg;
+      dlg = null;
+      game.state = 'playing';
+      showScreen(null);
+      if (c.fn) c.fn();
+      if (d.onClose) d.onClose(i);
+    },
+    isOpen: () => game.state === 'dialog'
   };
 
   // ---------- Dalelės ----------
@@ -130,11 +192,16 @@
 
   // ---------- Būsenos ----------
   function showScreen(id) {
-    for (const s of ['menu', 'pause', 'end', 'cal']) $(s).hidden = s !== id;
+    for (const s of ['menu', 'pause', 'end', 'cal', 'dlg']) $(s).hidden = s !== id;
     const playing = id === null;
-    $('hud').hidden = !playing && game.state !== 'paused';
+    $('hud').hidden = !playing && game.state !== 'paused' && game.state !== 'dialog';
     $('minimap').hidden = !playing;
-    if (!playing) $('note').hidden = true;
+    if (!playing) {
+      $('note').hidden = true;
+      $('actions').hidden = true;
+      lastHud.sign = null;
+      lastHud.act = null;
+    }
   }
 
   function startGame(practiceNr) {
@@ -241,13 +308,18 @@
   }
 
   // ---------- Atnaujinimas ----------
-  let tickAcc = 0;
+  let tickAcc = 0, winBlocked = false;
   function update(dt) {
     game.t += dt;
-    game.minutes += dt * MIN_PER_SEC;
+    game.minutes += dt * MIN_PER_SEC * G.D.reduce('timeScale', 1);
+    act.list.length = 0;
     G.player.update(dt);
     G.shards.update(dt, game);
     G.D.call('update', dt, game);
+    if (game.state !== 'playing') return; // trukdis atidarė dialogą arba baigė žaidimą
+    act.shown = act.best();
+    if (act.shown && G.input.took('KeyE')) act.shown.fn();
+    if (game.state !== 'playing') return;
     updateParts(dt);
     updateCamera(dt, G.player.x, G.player.y - 10);
 
@@ -260,8 +332,15 @@
     if (left < 60) G.once('late', () => G.toast('Liko mažiau nei valanda iki vidurnakčio!', 'bad'));
 
     if (game.collected >= 12 && G.dist(G.player.x, G.player.y, G.world.tree.x, G.world.tree.y) < 90) {
-      finish(true);
-      return;
+      const why = G.D.first('winBlock', game);
+      if (!why) {
+        finish(true);
+        return;
+      }
+      if (!winBlocked) G.toast(why, 'bad');
+      winBlocked = true;
+    } else {
+      winBlocked = false;
     }
     if (game.minutes >= TOTAL) {
       game.minutes = TOTAL;
@@ -334,6 +413,7 @@
       ctx.fill();
     }
 
+    if (game.state !== 'menu') G.D.call('drawScreen', ctx, vw, vh, t);
     if (game.state === 'playing' && game.collected >= 12) drawArrowToTree();
     drawMinimap(t);
   }
@@ -343,7 +423,7 @@
     const add = (x, y, r, a = 1) => L.push({ x, y, r, a });
     if (game.state !== 'menu' && G.player.hidden <= 0) {
       const l = G.player.lantern();
-      add(l.x, l.y, 250 + Math.sin(t * 7) * 6, 1);
+      add(l.x, l.y, G.D.reduce('playerLight', 250) + Math.sin(t * 7) * 6, 1);
     }
     for (const l of G.world.lamps) add(l.x, l.y - 60, 170, 0.9);
     for (const h of G.world.rects) if (h.roof) add(h.x + h.w / 2, h.y + h.h - 25, 110, 0.6);
@@ -356,7 +436,7 @@
 
   function drawDarkness(v, t, s) {
     const late = G.clamp(game.minutes / TOTAL, 0, 1);
-    const a = game.state === 'menu' ? 0.5 : 0.52 + late * 0.16;
+    const a = game.state === 'menu' ? 0.5 : G.D.reduce('darkness', 0.52 + late * 0.16);
     dctx.setTransform(1, 0, 0, 1, 0, 0);
     dctx.globalCompositeOperation = 'source-over';
     dctx.clearRect(0, 0, dark.width, dark.height);
@@ -468,6 +548,32 @@
     const zone = (game.practice ? 'Treniruotė · ' : '') + G.world.zoneAt(G.player.x, G.player.y);
     if (lastHud.zone !== zone) { $('zone').textContent = zone; lastHud.zone = zone; }
 
+    // būsenos ženkliukai (pvz., sukeistas valdymas, sunki dovana)
+    const st = [];
+    G.D.call('status', (text, kind = '') => st.push([text, kind]));
+    const stKey = st.map((x) => x.join('|')).join('#');
+    if (lastHud.st !== stKey) {
+      lastHud.st = stKey;
+      const box = $('status');
+      box.textContent = '';
+      for (const [text, kind] of st) {
+        const el = document.createElement('div');
+        el.className = 'pill small ' + kind;
+        el.textContent = text;
+        box.appendChild(el);
+      }
+    }
+
+    // veiksmo mygtukas
+    const a = game.state === 'playing' ? act.shown : null;
+    const aKey = a ? a.label : null;
+    if (lastHud.act !== aKey) {
+      lastHud.act = aKey;
+      $('btnAct').hidden = !a;
+      if (a) $('btnAct').textContent = a.label;
+    }
+    $('actions').hidden = game.state !== 'playing' || ($('btnAct').hidden && $('btnJump').hidden);
+
     const sign = game.state === 'playing' ? G.world.signNear(G.player.x, G.player.y) : null;
     if (sign !== lastHud.sign) {
       lastHud.sign = sign;
@@ -522,7 +628,7 @@
     try {
       if (game.state === 'playing') {
         update(dt);
-        hud();
+        if (game.state === 'playing' || game.state === 'dialog') hud();
       } else if (game.state === 'menu') {
         game.t += dt;
         const a = game.t * 0.06;
@@ -541,8 +647,8 @@
       // klaida neturi sustabdyti viso žaidimo – parašome į konsolę ir tęsiame
       console.error(err);
     }
+    keys(); // spartieji klavišai tikrinami prieš išvalant šio kadro paspaudimus
     G.input.endFrame();
-    keys();
     requestAnimationFrame(frame);
   }
 
@@ -554,6 +660,13 @@
     }
     if (I.took('KeyM')) toggleSound();
     if (I.took('Enter') && game.state === 'menu' && !$('menu').hidden) startGame();
+    if (game.state === 'dialog' && dlg) {
+      const n = dlg.choices.length;
+      for (let i = 0; i < Math.min(n, 4); i++) {
+        if (I.took('Digit' + (i + 1)) || I.took('Numpad' + (i + 1))) { G.dialog.choose(i); return; }
+      }
+      if (n === 1 && (I.took('Enter') || I.took('Space') || I.took('KeyE'))) G.dialog.choose(0);
+    }
   }
 
   function toggleSound() {
@@ -578,10 +691,18 @@
     $('btnQuit').addEventListener('click', toMenu);
     $('btnSound').addEventListener('click', toggleSound);
     $('btnSound').textContent = G.audio.isMuted() ? '✕' : '♪';
-    const release = G.input.bindJoystick(cvs, $('joy'), $('knob'), () => game.state === 'playing');
+    releaseJoy = G.input.bindJoystick(cvs, $('joy'), $('knob'), () => game.state === 'playing');
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden) { release(); pause(); }
+      if (document.hidden) { releaseJoy(); pause(); }
     });
+    // telefono mygtukai „paspaudžia“ klavišus
+    for (const [id, code] of [['btnAct', 'KeyE'], ['btnJump', 'Space']]) {
+      $(id).addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        G.input.press(code);
+      });
+    }
   }
 
   function boot() {
@@ -599,7 +720,7 @@
   }
 
   // Testams ir derinimui
-  G.debug = { startGame: (nr) => startGame(nr), finish, cam, view };
+  G.debug = { startGame: (nr) => startGame(nr), finish, cam, view, pause, resume };
 
   boot();
 })(window.G);

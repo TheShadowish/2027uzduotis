@@ -14,7 +14,15 @@
 //     drawOver(g, view, time)       // virš visų objektų
 //     drawAfterDark(g, view, time)  // virš nakties šešėlio (švytintys dalykai)
 //     lights(add, time)             // šviesos šaltiniai
+//     drawScreen(g, w, h, time)     // ekrano koordinatėmis, virš visko (pvz., aptemimas)
+//     status(add)                   // būsenos ženkliukai viršutinėje juostoje: add(tekstas, rūšis)
+//     axis(a) -> {x, y}             // gali pakeisti valdymo kryptį
+//     timeScale(v) -> skaičius      // gali pagreitinti ar sulėtinti laikrodį
+//     darkness(a) -> skaičius       // nakties tamsumas (0–1)
+//     playerLight(r) -> skaičius    // elfo žibintėlio šviesos spindulys
+//     winBlock(game) -> tekstas     // jei grąžina tekstą, žvaigždės sudėti dar negalima
 //   });
+// Veiksmui (E klavišas arba mygtukas) update metu kviečiama G.act.offer(tekstas, fn).
 (function (G) {
   // Kalendorius: gruodžio 2–22 d. kasdien po naują išdaigą.
   const known = {
@@ -45,6 +53,20 @@
       let m = 1;
       for (const d of G.disruptions) if (d.speedFactor) m *= d.speedFactor(x, y);
       return m;
+    },
+    // Reikšmė perduodama per visus trukdžius iš eilės (pvz., laikrodžio greitis).
+    reduce(name, v, a, b) {
+      for (const d of G.disruptions) if (typeof d[name] === 'function') v = d[name](v, a, b);
+      return v;
+    },
+    // Pirmas ne tuščias atsakymas (pvz., kodėl dar negalima laimėti).
+    first(name, a, b) {
+      for (const d of G.disruptions) {
+        if (typeof d[name] !== 'function') continue;
+        const r = d[name](a, b);
+        if (r !== null && r !== undefined && r !== false) return r;
+      }
+      return null;
     },
     get(nr) {
       return G.disruptions.find((d) => d.nr === nr);

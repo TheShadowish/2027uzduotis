@@ -196,8 +196,11 @@
   };
 
   // ---------- Susidūrimai ----------
+  // Kliūtis su off: true laikinai išjungta, su low: true – žema (ją galima peršokti).
   world.resolve = function (o) {
+    const air = (o.z || 0) > 10;
     for (const c of world.circles) {
+      if (c.off || (c.low && air)) continue;
       const dx = o.x - c.x, dy = o.y - c.y;
       const min = o.r + c.r;
       if (Math.abs(dx) > min || Math.abs(dy) > min) continue;
@@ -209,6 +212,7 @@
       }
     }
     for (const r of world.rects) {
+      if (r.off || (r.low && air)) continue;
       const cx = G.clamp(o.x, r.x, r.x + r.w);
       const cy = G.clamp(o.y, r.y, r.y + r.h);
       const dx = o.x - cx, dy = o.y - cy;

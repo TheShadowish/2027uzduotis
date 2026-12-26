@@ -22,11 +22,16 @@
     <button class="icon" id="btnSound" aria-label="Garsas">♪</button>
     <button class="icon" id="btnPause" aria-label="Pauzė">❚❚</button>
   </div>
+  <div class="bar" id="status"></div>
   <div id="toasts" aria-live="polite"></div>
 </div>
 <canvas id="minimap" width="150" height="113" hidden></canvas>
 <div id="note" hidden><b id="noteTitle"></b><p id="noteText"></p></div>
 <div id="joy" hidden><div id="knob"></div></div>
+<div id="actions" hidden>
+  <button id="btnJump" hidden aria-label="Šokti (tarpas)">Šokti</button>
+  <button class="primary" id="btnAct" hidden></button>
+</div>
 
 <section class="screen" id="menu">
   <div class="card">
@@ -63,6 +68,15 @@
       <button class="primary" id="btnAgain">Žaisti dar kartą</button>
       <button id="btnEndMenu">Į meniu</button>
     </div>
+  </div>
+</section>
+
+<section class="screen" id="dlg" hidden>
+  <div class="card small dlg" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+    <canvas id="dlgArt" width="320" height="200" hidden></canvas>
+    <h2 id="dlgTitle"></h2>
+    <p id="dlgText"></p>
+    <div class="btns" id="dlgBtns"></div>
   </div>
 </section>
 
