@@ -184,7 +184,14 @@ Kiekvieną išdaigą galima išbandyti atskirai: pradžios ekrane spausk **Grin�
 
 > **Sąlyga:** Grinčas garsiai juokiasi iš savo olos. Užduotis: iš dangaus krenta didelės raidės „CHA CHA CHA“, kurios yra kliūtys, ir nuo jų reikia išsisukti.
 
-Dar neįgyvendinta.
+**Failas:** [`js/trukdziai/14-grinco-juokas.js`](../js/trukdziai/14-grinco-juokas.js)
+
+- Kas 22–30 s iš Grinčo olos pasigirsta garsus **juokas**, o ekrano viršuje sudreba užrašas „CHA CHA CHA!“.
+- Iš dangaus krenta **devynios didelės žalios raidės** C-H-A C-H-A C-H-A. Jos išsirikiuoja eile skersai elfo kelio, šiek tiek priešais jį, ir skaitosi iš kairės į dešinę.
+- Kiekviena raidė krenta 1,15 s, o didėjantis **šešėlis** ant sniego rodo, kur ji nukris. Raidės krenta viena po kitos, todėl reikia greitai išsisukti.
+- Pataikiusi raidė **apsvaigina** elfą ir jį atstumia.
+- Nukritusios raidės 8 s guli ant žemės kaip **kliūtys** ir užtveria kelią, paskui subyra į žalias skeveldras. Raidės nekrenta ant medžių, namų, uolų ir ežero.
+- Oloje Grinčo juoko negirdėti.
 
 ## Nr. 15 – Užburtos eglės (gruodžio 16 d.)
 

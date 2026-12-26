@@ -344,6 +344,26 @@ function check(name, ok, info = '') {
     await shot('13c-pingvinai-laimingi');
   }
 
+  // --- Nr. 14 Grinčo juokas ---
+  if (await has(14)) {
+    await start(14);
+    const made = await ev(() => G.D.get(14).laugh());
+    check('Nr.14 Grinčas juokiasi – krenta raidės C-H-A', made >= 6 && (await ev(() => G.D.get(14).letters.map((l) => l.ch).join('').includes('CHA'))), String(made));
+    await wait(600);
+    await shot('14a-krenta');
+    await wait(1400);
+    const r14 = await ev(() => ({ down: G.D.get(14).letters.filter((l) => l.state === 'down').length, cols: G.world.circles.filter((c) => c.letter).length }));
+    check('Nr.14 nukritusios raidės tampa kliūtimis', r14.down >= 6 && r14.cols === r14.down, JSON.stringify(r14));
+    await shot('14b-raides');
+    // raidė, krentanti tiesiai ant elfo, apsvaigina
+    await ev(() => { G.player.blink = 0; const p = G.player; G.D.get(14).letters.push({ ch: 'A', x: p.x, y: p.y, t: 0.9, state: 'fall', life: 8, rot: 0, c: null }); });
+    await wait(400);
+    check('Nr.14 krentanti raidė apsvaigina elfą', (await ev(() => G.D.get(14).hits)) >= 1);
+    await ev(() => { for (const l of G.D.get(14).letters) if (l.state === 'down') l.life = 0.01; });
+    await wait(1200);
+    check('Nr.14 po kurio laiko raidės subyra', await ev(() => !G.world.circles.some((c) => c.letter)));
+  }
+
   // --- Nr. 6 Lūžtantis ledas ---
   if (await has(6)) {
     await start(6);
