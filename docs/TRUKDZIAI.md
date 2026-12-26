@@ -34,7 +34,14 @@ Kiekvieną išdaigą galima išbandyti atskirai: pradžios ekrane spausk **Grin�
 
 > **Sąlyga:** Grinčas mėto anglis, kurios kelia juodus dūmus. Užduotis: anglis sudūžta ir kelias sekundes ekranas aptemsta.
 
-Dar neįgyvendinta.
+**Failas:** [`js/trukdziai/03-angliu-lietus.js`](../js/trukdziai/03-angliu-lietus.js)
+
+- Kas 7–11 s Grinčas nuo savo kaminų (iš šiaurės rytų) sviedžia anglį elfo link. Jis taiko **truputį į priekį** – ten, kur elfas eina, todėl verta pakeisti kryptį.
+- Skrendanti anglis matoma ore, o ant sniego didėja **šešėlis su raudonu žiedu** – ten ji nukris (po 1,2 s). Po 22:00 Grinčas meta po dvi anglis.
+- Nukritusi anglis **sudūžta** (garsas, juodos skeveldros) ir pakelia **juodų dūmų** debesį, kuris matomas ir tamsoje. Ant sniego lieka anglies likučiai.
+- Jei elfas buvo arčiau nei 130 px, **ekranas ~3 s aptemsta**: matosi tik maža aplinka aplink elfą, aplink sukasi dūmai, o viršuje rodomas ženkliukas „Juodi dūmai“.
+- Tiesiai pataikiusi anglis dar ir apsvaigina elfą bei jį atstumia.
+- Oloje Grinčas anglių nemėto.
 
 ## Nr. 4 – Apversti ženklai (gruodžio 5 d.)
 

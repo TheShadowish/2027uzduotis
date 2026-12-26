@@ -102,6 +102,21 @@ function check(name, ok, info = '') {
     await shot('03-varvekliai');
   }
 
+  // --- Nr. 3 Anglių lietus ---
+  if (await has(3)) {
+    await start(3);
+    const p3 = await ev(() => ({ x: G.player.x, y: G.player.y }));
+    await ev(([x, y]) => G.D.get(3).throwAt(x + 60, y, 0.4), [p3.x, p3.y]);
+    await wait(200);
+    check('Nr.3 skrendanti anglis meta šešėlį', await ev(() => G.D.get(3).lumps.length === 1 && G.D.get(3).dim <= 0));
+    await wait(500);
+    const r3 = await ev(() => ({ dim: G.D.get(3).dim, smoke: G.D.get(3).smokes.length }));
+    check('Nr.3 anglis sudūžta, kyla dūmai ir ekranas aptemsta', r3.dim > 2 && r3.smoke > 0, JSON.stringify(r3));
+    await shot('03b-anglys');
+    await wait(3300);
+    check('Nr.3 po kelių sekundžių vėl šviesu', await ev(() => G.D.get(3).dim <= 0));
+  }
+
   // --- Nr. 6 Lūžtantis ledas ---
   if (await has(6)) {
     await start(6);

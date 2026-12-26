@@ -57,9 +57,9 @@
   };
 
   G.D = {
-    call(name, a, b, c) {
+    call(name, ...args) {
       for (const d of G.disruptions) {
-        if (typeof d[name] === 'function') d[name](a, b, c);
+        if (typeof d[name] === 'function') d[name](...args);
       }
     },
     speed(x, y) {

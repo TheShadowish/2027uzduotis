@@ -118,6 +118,12 @@
       bell(midi(98), t + 0.06, 0.4, vol * 0.6);
     },
     tick() { tone(1800, ctx.currentTime, 0.05, 'square', 0.04, sfxBus); },
+    whoosh() { noise(ctx.currentTime, 0.9, 0.08, 'bandpass', 400, 2200, 2.5); },
+    thud() {
+      const t = ctx.currentTime;
+      tone(120, t, 0.3, 'sine', 0.3, sfxBus, 0.004, 45);
+      noise(t, 0.2, 0.25, 'lowpass', 700, 150);
+    },
     win() {
       const t = ctx.currentTime;
       const seq = [67, 71, 74, 79, 78, 79, 83, 86];
