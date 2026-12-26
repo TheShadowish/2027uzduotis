@@ -59,7 +59,17 @@ Kiekvieną išdaigą galima išbandyti atskirai: pradžios ekrane spausk **Grin�
 
 > **Sąlyga:** Grinčas paslėpė tris rakto dalis. Užduotis: vartai atsidaro tik surinkus visas tris dalis.
 
-Dar neįgyvendinta.
+**Failas:** [`js/trukdziai/05-uzrakinti-vartai.js`](../js/trukdziai/05-uzrakinti-vartai.js)
+
+- Į **Grinčo kaminų slėnį** (ten dvi šukės, o vėliau ir įėjimas į Grinčo olą) veda vieninteliai vartai su žalia Grinčo spyna. Slėnio rytinis pakraštys uždarytas, todėl vartų apeiti neįmanoma.
+- Grinčas paslėpė tris aukso rakto dalis:
+  - **galvutę** – miške;
+  - **kotą** – Ledo uolose, po varvekliais;
+  - **barzdelę** – už ežero, rytiniame krante.
+- Dalys mini žemėlapyje nerodomos; jas išduoda tik silpnas švytėjimas tamsoje ir retas žybtelėjimas.
+- Prie užrakintų vartų elfas sužino, kiek dalių jau turi ir kur ieškoti likusių. Ant spynos šviečia tiek aukso lizdelių, kiek dalių surinkta.
+- Priėjus su **visomis trimis dalimis**, raktas susideda, pasigirsta skambesys, ir vartų grotos pakyla.
+- Mini žemėlapyje vartai rodomi raudonai, kol užrakinti, ir žaliai, kai atidaryti. Treniruojant kitas išdaigas vartai jau atidaryti.
 
 ## Nr. 6 – Lūžtantis ledas (gruodžio 7 d.)
 

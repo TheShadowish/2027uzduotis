@@ -124,6 +124,17 @@
       tone(midi(a[0]), t, 0.18, 'triangle', 0.15, sfxBus, 0.005, midi(a[1]));
       tone(midi(a[1]), t + 0.12, 0.18, 'triangle', 0.15, sfxBus, 0.005, midi(a[0]));
     },
+    unlock() {
+      const t = ctx.currentTime;
+      noise(t, 0.08, 0.3, 'highpass', 2000, null, 1);
+      noise(t + 0.15, 0.1, 0.3, 'bandpass', 900, null, 2);
+      [67, 72, 76, 79].forEach((n, i) => bell(midi(n), t + 0.3 + i * 0.08, 0.7, 0.18));
+    },
+    locked() {
+      const t = ctx.currentTime;
+      noise(t, 0.06, 0.25, 'bandpass', 700, null, 3);
+      noise(t + 0.1, 0.06, 0.25, 'bandpass', 600, null, 3);
+    },
     whoosh() { noise(ctx.currentTime, 0.9, 0.08, 'bandpass', 400, 2200, 2.5); },
     thud() {
       const t = ctx.currentTime;

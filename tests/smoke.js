@@ -144,6 +144,35 @@ function check(name, ok, info = '') {
     check('Nr.4 po kelių sekundžių valdymas vėl teisingas', (await ev(() => G.player.x)) > sg.x + 30);
   }
 
+  // --- Nr. 5 Užrakinti vartai ---
+  if (await has(5)) {
+    await start(5);
+    const tryEnter = async () => {
+      await place(1600, 620);
+      await page.keyboard.down('ArrowUp');
+      await wait(900);
+      await page.keyboard.up('ArrowUp');
+      return ev(() => G.player.y);
+    };
+    check('Nr.5 be rakto vartai neįleidžia', (await tryEnter()) > 560);
+    const edge = await ev(() => { G.player.reset(2376, 640); return null; });
+    await page.keyboard.down('ArrowUp');
+    await wait(700);
+    await page.keyboard.up('ArrowUp');
+    check('Nr.5 vartų neapeisi slėnio pakraščiu', (await ev(() => G.player.y)) > 560);
+    const parts = await ev(() => G.D.get(5).parts.map((p) => ({ x: p.x, y: p.y })));
+    for (const p of parts.slice(0, 2)) { await place(p.x, p.y + 6); await wait(120); }
+    check('Nr.5 su dviem dalimis vartai vis dar užrakinti', (await tryEnter()) > 560 && (await ev(() => G.D.get(5).got)) === 2);
+    await place(parts[2].x, parts[2].y + 6);
+    await wait(120);
+    check('Nr.5 surinktos visos trys rakto dalys', (await ev(() => G.D.get(5).got)) === 3);
+    await place(1600, 620);
+    await wait(300);
+    check('Nr.5 su visomis dalimis vartai atsidaro', await ev(() => G.D.get(5).open));
+    await shot('05b-vartai');
+    check('Nr.5 pro atidarytus vartus galima įeiti', (await tryEnter()) < 500);
+  }
+
   // --- Nr. 6 Lūžtantis ledas ---
   if (await has(6)) {
     await start(6);
