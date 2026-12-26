@@ -3,7 +3,10 @@
 (function (G) {
   const TAU = G.TAU;
   const TOTAL = 360; // minutės nuo 18:00 iki 24:00
-  const MIN_PER_SEC = 1.5; // per 1 realią sekundę praeina 1,5 žaidimo minutės (visa naktis – 4 min.)
+  // Per 1 realią sekundę praeina 0,6 žaidimo minutės: visa naktis trunka 10 min., o kol
+  // laikrodis užkerėtas (Nr. 19), laikas bėga dvigubai greičiau.
+  const MIN_PER_SEC = 0.6;
+  G.MIN_PER_SEC = MIN_PER_SEC;
 
   const $ = (id) => document.getElementById(id);
   const cvs = $('game');

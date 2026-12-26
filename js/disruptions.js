@@ -56,26 +56,35 @@
     G.disruptions.sort((a, b) => a.nr - b.nr);
   };
 
+  // Treniruotėje veikia tik pasirinkta išdaiga (ir sistemos moduliai – ola, taškai).
+  // Kitos išdaigos lieka nupieštos, o jų kliūtys jau „įveiktos“ (tai nustato jų reset),
+  // bet jos nepuola, nelėtina ir nekeičia laiko ar valdymo.
+  const GAMEPLAY = new Set(['update', 'speedFactor', 'timeScale', 'axis', 'winBlock', 'darkness', 'playerLight', 'status', 'shake', 'endText']);
+  const live = (d, name) => {
+    const g = G.game;
+    return d.system || !g || !g.practice || d.nr === g.practiceNr || !GAMEPLAY.has(name);
+  };
+
   G.D = {
     call(name, ...args) {
       for (const d of G.disruptions) {
-        if (typeof d[name] === 'function') d[name](...args);
+        if (typeof d[name] === 'function' && live(d, name)) d[name](...args);
       }
     },
     speed(x, y) {
       let m = 1;
-      for (const d of G.disruptions) if (d.speedFactor) m *= d.speedFactor(x, y);
+      for (const d of G.disruptions) if (d.speedFactor && live(d, 'speedFactor')) m *= d.speedFactor(x, y);
       return m;
     },
     // Reikšmė perduodama per visus trukdžius iš eilės (pvz., laikrodžio greitis).
     reduce(name, v, a, b) {
-      for (const d of G.disruptions) if (typeof d[name] === 'function') v = d[name](v, a, b);
+      for (const d of G.disruptions) if (typeof d[name] === 'function' && live(d, name)) v = d[name](v, a, b);
       return v;
     },
     // Pirmas ne tuščias atsakymas (pvz., kodėl dar negalima laimėti).
     first(name, a, b) {
       for (const d of G.disruptions) {
-        if (typeof d[name] !== 'function') continue;
+        if (typeof d[name] !== 'function' || !live(d, name)) continue;
         const r = d[name](a, b);
         if (r !== null && r !== undefined && r !== false) return r;
       }

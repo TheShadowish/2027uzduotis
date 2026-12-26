@@ -410,6 +410,15 @@ function check(name, ok, info = '') {
     check('Nr.15 pro atvertą kelią galima praeiti', (await tryGate()) < 500);
   }
 
+  // --- Treniruotėje veikia tik pasirinkta išdaiga ---
+  if ((await has(15)) && (await has(17))) {
+    await start(15);
+    await place(400, 1000);
+    await ev(() => { G.D.get(17).timer = 0; G.D.get(17).wave = 0; });
+    await wait(400);
+    check('treniruotėje kitos išdaigos nepuola (Nr.15 treniruotėje nėra lavinos)', await ev(() => G.D.get(17).balls.length === 0 && !/gyvybės/.test(document.getElementById('status').textContent)));
+  }
+
   // --- Nr. 16 Sugadintos dovanos ---
   if (await has(16)) {
     await start(16);
@@ -516,7 +525,7 @@ function check(name, ok, info = '') {
     const m0 = await ev(() => G.game.minutes);
     await wait(2000);
     const m1 = await ev(() => G.game.minutes);
-    check('Nr.19 laikas bėga dvigubai greičiau', await ev(() => G.D.reduce('timeScale', 1) === 2) && m1 - m0 > 4.5, (m1 - m0).toFixed(2));
+    check('Nr.19 laikas bėga dvigubai greičiau', await ev(() => G.D.reduce('timeScale', 1) === 2) && m1 - m0 > 2 * 2 * (await ev(() => G.MIN_PER_SEC)) * 0.75, (m1 - m0).toFixed(2));
     await place(2230, 1690);
     await wait(150);
     check('Nr.19 prie laikrodžio siūloma atidaryti langelį', await ev(() => /langelį/.test(document.getElementById('btnAct').textContent)));
@@ -669,6 +678,61 @@ function check(name, ok, info = '') {
     const p = await ev(() => ({ x: G.player.x, y: G.player.y, s: G.world.start }));
     check('Nr.9 palietus rūką elfas grįžta į pradžią', Math.hypot(p.x - p.s.x, p.y - p.s.y) < 5, JSON.stringify(p));
     await shot('06-rukas');
+  }
+
+  // --- Visa naktis be treniruotės: visi tikslai iš eilės, visos išdaigos veikia kartu ---
+  {
+    await start(0);
+    const go = async (x, y, ms = 350) => { await place(x, y); await wait(ms); };
+    // atsako į dialogus (sniego seniams – teisingai)
+    const solve = async () => {
+      for (let k = 0; k < 6 && (await ev(() => G.dialog.isOpen())); k++) {
+        const c = await ev(() => { const g = G.D.get(12); return g && g.current ? g.current.correct : 0; });
+        await page.click(`#dlgBtns button >> nth=${c}`);
+        await wait(200);
+      }
+    };
+    await go(2230, 1690);
+    await page.keyboard.press('KeyE');
+    await wait(300);
+    await solve();
+    for (const [x, y] of [[690, 880], [820, 236], [2318, 1236]]) { await go(x, y, 300); await solve(); }
+    await go(1600, 600, 300); // prie vartų su visomis trimis rakto dalimis
+    check('naktis: laikrodis pataisytas, rasta nuotrauka, vartai atrakinti', await ev(() => G.game.hasPhoto && G.D.reduce('timeScale', 1) === 1 && G.D.get(5).open));
+    await ev(() => { const s = G.D.get(15); s.open = true; s.gate.off = true; s.phase = 'open'; }); // užburtos eglės įveiktos (atskirai tikrinta aukščiau)
+    const outdoor = await ev(() => G.shards.list.filter((s) => s.real && !G.world.inCave(s.x)).map((s) => [s.x, s.y]));
+    for (const [x, y] of outdoor) {
+      await go(x, y + 6);
+      await solve();
+      if (x === 1080 && y === 640) {
+        for (let k = 0; k < 40 && (await ev(() => G.D.get(20).state === 'flee')); k++) {
+          await ev(() => { const d = G.D.get(20); d.stamina = 0; G.player.reset(d.sh.x + 10, d.sh.y); });
+          await wait(120);
+        }
+        await solve();
+      }
+    }
+    check('naktis: surinktos 11 lauko šukių', (await ev(() => G.game.collected)) === 11);
+    await place(1825, 120);
+    await wait(1500);
+    await solve();
+    check('naktis: pro angą – į Grinčo olą', await ev(() => G.world.inCave(G.player.x)));
+    await go(3300, 300, 800);
+    await solve();
+    await go(3305, 232, 300);
+    await page.keyboard.press('KeyE');
+    await wait(300);
+    await solve();
+    check('naktis: Grinčas sutaikytas, paimta dvyliktoji šukė ir laiškas', await ev(() => G.game.collected === 12 && G.game.hasLetter));
+    await go(250, 345, 300);
+    await page.keyboard.press('KeyE');
+    await wait(200);
+    await go(1260, 1480, 400);
+    await go(1200, 1480, 600);
+    await wait(2800);
+    check('naktis: dovana po egle, žvaigždė sudėta – pergalė', await ev(() => G.game.state === 'won' && G.D.get(16).delivered));
+    check('naktis: pabaigoje – Grinčo laiško istorija', await ev(() => /žalia/.test(document.getElementById('endText').textContent)));
+    await shot('09-visa-naktis');
   }
 
   // --- Pergalė ---
