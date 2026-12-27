@@ -24,6 +24,9 @@
 //     goals(add)                    // pauzės ekrano sąrašui „Ką dar reikia padaryti“: add(tekstas, įvykdyta)
 //     endText(won, game) -> {title, text} // kitokia pabaigos istorija
 //     shake(v) -> skaičius          // ekrano drebėjimas (px)
+//     wake: minutės, wakeText       // išdaiga prasideda tik nuo šio žaidimo laiko (su užrašu ekrane)
+//     sleeps: [...]                 // kurie kabliukai „miega“ iki pabudimo (pagal nutylėjimą – visi žaidimo)
+//     onWake() -> false             // pabudimo metu; grąžinus false užrašas nerodomas
 //   });
 // Veiksmui (E klavišas arba mygtukas) update metu kviečiama G.act.offer(tekstas, fn).
 (function (G) {
@@ -63,10 +66,22 @@
   // Kitos išdaigos lieka nupieštos, o jų kliūtys jau „įveiktos“ (tai nustato jų reset),
   // bet jos nepuola, nelėtina ir nekeičia laiko ar valdymo.
   const GAMEPLAY = new Set(['update', 'speedFactor', 'timeScale', 'axis', 'winBlock', 'darkness', 'playerLight', 'status', 'shake', 'endText', 'goals']);
+  // Grinčas pradeda pamažu: išdaiga su „wake“ (žaidimo minutėmis) iki to laiko „miega“ –
+  // jos žaidimo kabliukai (pagal nutylėjimą visi GAMEPLAY, arba tik d.sleeps) nekviečiami.
+  // Ramiame režime išdaigos pabunda pusantro karto vėliau. Treniruotėje išdaiga veikia iškart.
+  const wakeAt = (d) => d.wake * (G.game && G.game.easy ? 1.5 : 1);
+  const asleep = (d, name) => {
+    const g = G.game;
+    if (!d.wake || !g || g.practice || g.minutes >= wakeAt(d)) return false;
+    return d.sleeps ? d.sleeps.includes(name) : GAMEPLAY.has(name);
+  };
   const live = (d, name) => {
     const g = G.game;
-    return d.system || !g || !g.practice || d.nr === g.practiceNr || !GAMEPLAY.has(name);
+    if (d.system) return true;
+    if (asleep(d, name)) return false;
+    return !g || !g.practice || d.nr === g.practiceNr || !GAMEPLAY.has(name);
   };
+  G.wakeAt = wakeAt;
 
   G.D = {
     call(name, ...args) {

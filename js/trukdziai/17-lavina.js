@@ -21,6 +21,8 @@
   const d = {
     nr: 17,
     title: 'Lavina',
+    wake: 90, // Grinčas pradeda pamažu (žr. js/disruptions.js)
+    wakeText: 'Miške nuo kalno rieda eglutės žaisliukai! Peršok juos (tarpas) arba išsisuk. Karštas šokoladas grąžina gyvybę.',
     about: 'Nuo Ledo uolų skardžio per mišką rieda dideli eglutės žaisliukai. Jie atšoka nuo medžių, o pataikę atima gyvybę (yra trys). Per juos galima peršokti; karštas šokoladas grąžina gyvybę.',
     practice: { x: 380, y: 1040 },
     balls: [],

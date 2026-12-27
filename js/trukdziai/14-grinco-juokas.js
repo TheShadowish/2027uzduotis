@@ -15,6 +15,8 @@
   const d = {
     nr: 14,
     title: 'Grinčo juokas',
+    wake: 40, // Grinčas pradeda pamažu (žr. js/disruptions.js)
+    wakeText: 'Iš dangaus krenta didžiulės raidės CHA CHA CHA! Pamatęs jų šešėlį – trauk į šalį.',
     about: 'Grinčas garsiai juokiasi iš savo olos, o iš dangaus krenta didelės raidės „CHA CHA CHA“. Šešėliai rodo, kur kris; nukritusios raidės kurį laiką užtveria kelią.',
     practice: { x: 1200, y: 1180 },
     letters: [],

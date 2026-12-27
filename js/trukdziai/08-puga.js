@@ -16,6 +16,8 @@
   const d = {
     nr: 8,
     title: 'Pūga',
+    wake: 140, // Grinčas pradeda pamažu (žr. js/disruptions.js)
+    wakeText: 'Kyla Grinčo pūga! Sniegas užpusto takus kauburiais – per juos peršok.',
     about: 'Grinčas sukelia pūgą: ant takų priešais elfą iškyla sniego kauburiai, kuriuos reikia peršokti (tarpas arba „Šokti“). Šalia takų pūgos metu klimpsta.',
     practice: { x: 1200, y: 1200 },
     phase: 'calm',

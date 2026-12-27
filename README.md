@@ -36,6 +36,19 @@ Tada naršyklėje atidaryk `http://localhost:8000`.
 Galima žaisti ir **žaidimo pulteliu**: kairė lazdelė arba kryžmė – eiti, A – šuolis (meniu – pradėti), X arba B – veiksmas, Start – pauzė. Dialoguose mygtukai A, B, X, Y pasirenka 1–4 atsakymą.
 
 - **Tikslas:** surinkti 12 tikrų žvaigždės šukių ir ateiti su jomis prie didžiosios eglės aikštėje. Po egle turi būti ir Grinčo pavogta Kalėdų Senelio dovana.
+- **Įžanga:** paspaudus „Žaisti“, rodoma trumpa scena. Grinčas numeta Kelrodę žvaigždę nuo eglės, ji sudūžta, o dvylika šukių išlekia po visą šiaurę. Sceną galima praleisti bet kuriuo klavišu ar palietimu.
+- **Grinčas pradeda pamažu:** pirmos 20 žaidimo minučių ramios, o išdaigos, kurios kartojasi visame žemėlapyje, prasideda po vieną. Kiekvieną kartą ekrane pasirodo užrašas, kas prasidėjo ir ką daryti:
+
+  | Laikas | Išdaiga |
+  |---|---|
+  | 18:20 | Nr. 19 Pagreitintas laikrodis (laikas ×2) |
+  | 18:40 | Nr. 14 Grinčo juokas (krentančios raidės) |
+  | 19:05 | Nr. 3 Anglių lietus |
+  | 19:30 | Nr. 17 Lavina (miške) |
+  | 19:55 | Nr. 18 Grinčo šuo |
+  | 20:20 | Nr. 8 Pūga |
+
+  Ramiame režime šie laikai pusantro karto vėlesni. Vietinės išdaigos (vartai, ledas, sargai, pingvinai ir kt.) veikia nuo pradžios, nes su jomis susiduriama tik nuėjus į jų vietą.
 - **Ramus režimas** (jungiklis meniu): naktis trunka 15 min., elfas turi 5 gyvybes, o Grinčo baudos perpus mažesnės. Rekordas saugomas atskirai.
 - **Laikas:** nuo 18:00 iki 24:00 – visa naktis trunka 10 minučių. Kol Grinčas laiko užkerėjęs kaimelio laikrodį, laikas bėga dvigubai greičiau. Kai lieka mažiau nei 30 min., laikrodis parausta.
 - **Baudos:** kai kurios Grinčo išdaigos prideda minučių – laikrodis peršoka į priekį.
@@ -45,7 +58,9 @@ Galima žaisti ir **žaidimo pulteliu**: kairė lazdelė arba kryžmė – eiti,
   - mini žemėlapis dešinėje apačioje rodo, kur žiba šukės;
   - prie lentelių pasirodo patarimai;
   - viršuje rodomos aktyvių išdaigų būsenos;
-  - surinkus visas šukes, rodyklė ekrano krašte nurodo kelią į eglę;
+  - rodyklė ekrano krašte rodo artimiausią šukę ir atstumą iki jos, o surinkus visas – kelią į eglę;
+  - pirmą minutę pateikiami keli patarimai, kaip žaisti;
+  - pranešimai rodomi tiek, kad spėtum perskaityti (ilgesni – ilgiau);
   - pauzės ekrane rodomas sąrašas „Ką dar reikia padaryti“: šukės, rakto dalys, sargai, laikrodis, dovana, Grinčas.
 - **Elfas Žiburėlis:** žingsniuoja, mojuoja rankomis ir siūbuoja žibintu. Jis atsisuka ta kryptimi, kuria eina (šonu, į mus ar nugara). Pusnyse ir su sunkia dovana žingsniai sulėtėja, o kiekvienas žingsnis sniege pakelia dulkių ir tyliai girgžteli. Ore elfas iškelia rankas, nusileidęs pritūpia, o apsvaigus aplink galvą sukasi žvaigždutės.
 - **Rekordas:** greičiausias laikas išsaugomas naršyklėje.
@@ -106,6 +121,7 @@ js/disruptions.js          Grinčo išdaigų registras ir kalendorius
 js/cave.js                 Grinčo ola (antra žemėlapio dalis)
 js/taskai.js               taškai ir saldainių lazdelės
 js/pasiekimai.js           pasiekimai (tikrinami pabaigoje, saugomi naršyklėje)
+js/ivadas.js               įžanginė scena (žvaigždė sudūžta į 12 šukių)
 js/trukdziai/NN-*.js       po vieną failą kiekvienai išdaigai
 js/game.js                 žaidimo ciklas, kamera, naktinė šviesa, HUD
 tests/smoke.js             automatinė patikra naršyklėje
@@ -125,7 +141,7 @@ Kad žaidimas sklandžiai veiktų ir telefone, nakties sluoksnis (tamsa su švie
 
 ## Testai
 
-Automatinė patikra paleidžia žaidimą tikroje naršyklėje (Chromium per Playwright). Ji patikrina pradžią, judėjimą, šuolį, Grinčo olą, taškus, pergalę, pralaimėjimą, telefono režimą ir kiekvieną iš 21 išdaigos, elfo ėjimo animaciją, pauzės tikslų sąrašą, ramų režimą, žaidimo pultelį, pasiekimus, o pabaigoje sužaidžia visą naktį nuo pradžios iki pergalės (daugiau nei 130 patikrų). Patikra trunka apie dvi minutes.
+Automatinė patikra paleidžia žaidimą tikroje naršyklėje (Chromium per Playwright). Ji patikrina pradžią, judėjimą, šuolį, Grinčo olą, taškus, pergalę, pralaimėjimą, telefono režimą ir kiekvieną iš 21 išdaigos, elfo ėjimo animaciją, pauzės tikslų sąrašą, įžangą, laipsnišką Grinčo pradžią, ramų režimą, žaidimo pultelį, pasiekimus, o pabaigoje sužaidžia visą naktį nuo pradžios iki pergalės (daugiau nei 130 patikrų). Patikra trunka apie dvi minutes.
 
 ```bash
 npm install

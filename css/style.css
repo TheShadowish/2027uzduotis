@@ -261,3 +261,24 @@ h2 { font-size: clamp(32px, 6vw, 44px); }
   #endAch .badge { padding: 4px 10px; font-size: 0.82rem; margin: 2px; }
   .stats li { padding-top: 7px; padding-bottom: 7px; }
 }
+
+/* Įžanginė scena: užrašas apačioje ir mygtukas „Praleisti“ */
+#intro { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding: 0 16px max(28px, env(safe-area-inset-bottom)); cursor: pointer;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.55) 0, rgba(0,0,0,0) 14%, rgba(0,0,0,0) 72%, rgba(0,0,0,0.6) 100%); }
+#intro[hidden] { display: none; }
+#introText { max-width: 680px; margin: 0 0 16px; text-align: center; font-size: clamp(1.05rem, 2.6vw, 1.45rem); font-weight: 800; line-height: 1.35; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.8); opacity: 0; }
+#introText.show { animation: introIn 0.6s ease-out forwards; }
+@keyframes introIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { #introText.show { animation: none; opacity: 1; } }
+#btnSkip { position: absolute; top: max(16px, env(safe-area-inset-top)); right: 16px; padding: 8px 16px; font-size: 0.95rem; opacity: 0.85; }
+
+/* Išdaigos pabudimo užrašas */
+#banner { position: fixed; left: 50%; top: calc(max(10px, env(safe-area-inset-top)) + 92px); transform: translateX(-50%); z-index: 6; width: min(92vw, 560px);
+  background: rgba(20, 44, 18, 0.94); border: 2px solid var(--grinch); border-radius: 16px; padding: 12px 18px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.45); pointer-events: none; }
+#banner[hidden] { display: none; }
+#banner b { display: block; font-size: 1.1rem; color: #b8f08a; margin-bottom: 4px; }
+#banner span { display: block; font-size: 0.95rem; line-height: 1.35; font-weight: 700; }
+#banner.show { animation: bannerIn 7s forwards; }
+@keyframes bannerIn { 0% { opacity: 0; transform: translate(-50%, -12px) scale(0.96); } 5%, 88% { opacity: 1; transform: translate(-50%, 0) scale(1); } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { #banner.show { animation: none; } }
+/* kol rodomas užrašas, pranešimai nusileidžia žemiau */

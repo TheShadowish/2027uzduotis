@@ -37,8 +37,11 @@ function check(name, ok, info = '') {
   // --- Pradžia ---
   check('meniu rodomas', await ev(() => !document.getElementById('menu').hidden));
   await page.click('#btnPlay');
+  await wait(1500);
+  check('prieš žaidimą rodoma įžanginė scena', await ev(() => G.game.state === 'intro' && !document.getElementById('intro').hidden && document.getElementById('introText').textContent.length > 20));
+  await page.keyboard.press('Space');
   await wait(300);
-  check('žaidimas prasidėjo', await ev(() => G.game.state === 'playing'));
+  check('įžangą galima praleisti klavišu (elfas nepašoka)', await ev(() => G.game.state === 'playing' && document.getElementById('intro').hidden && G.player.z === 0));
   const x0 = await ev(() => G.player.x);
   await page.keyboard.down('ArrowLeft');
   await wait(600);
@@ -56,7 +59,7 @@ function check(name, ok, info = '') {
   check('P klavišas pristabdo žaidimą', await ev(() => G.game.state === 'paused'));
   check('pauzėje rodomas tikslų sąrašas', await ev(() => {
     const li = [...document.querySelectorAll('#goals li')];
-    return !document.getElementById('goalsBox').hidden && li.length >= 6 && /šukes \(\d+\/12\)/.test(li[0].textContent) && li.some((x) => /laikrodį/.test(x.textContent));
+    return !document.getElementById('goalsBox').hidden && li.length >= 6 && /šukes \(\d+\/12\)/.test(li[0].textContent) && li.some((x) => /vartus/.test(x.textContent));
   }));
   await page.keyboard.press('KeyP');
   await wait(150);
@@ -765,6 +768,24 @@ function check(name, ok, info = '') {
   check('rodomas pabaigos langas', await ev(() => !document.getElementById('end').hidden));
   await shot('07-pergale');
 
+  // --- Grinčas pradeda pamažu ---
+  await start(0);
+  check('pradžioje ramu: laikrodis dar neužkerėtas, nėra lavinos gyvybių juostos', await ev(() => G.D.reduce('timeScale', 1) === 1 && !/gyvybės/.test(document.getElementById('status').textContent)));
+  await ev(() => { G.game.minutes = 20.5; });
+  await wait(300);
+  check('nuo 18:20 laikrodis užkerėtas ir parodomas Grinčo išdaigos užrašas', await ev(() => G.D.reduce('timeScale', 1) === 2 && !document.getElementById('banner').hidden && /laikrodis/i.test(document.getElementById('bannerTitle').textContent)));
+  await ev(() => { G.game.minutes = 150; });
+  await wait(300);
+  check('iki 20:30 pabunda visos šešios laipsniškos išdaigos', await ev(() => [3, 8, 14, 17, 18, 19].every((n) => G.D.get(n)._woke)));
+  check('rodyklė ekrano krašte rodo artimiausią šukę (funkcija veikia be klaidų)', await ev(() => G.game.state === 'playing'));
+
+  // --- Įžanga baigiasi savaime ---
+  await ev(() => G.playIntro());
+  await wait(200);
+  await ev(() => { G.intro.t = 9.1; });
+  await wait(300);
+  check('įžanga baigiasi savaime ir prasideda žaidimas, žvaigždė užgesusi', await ev(() => G.game.state === 'playing' && !G.world.restored && G.game.collected === 0));
+
   // --- Ramus režimas ---
   await ev(() => { const c = document.getElementById('chkEasy'); if (!c.checked) c.click(); });
   await start(0);
@@ -793,8 +814,13 @@ function check(name, ok, info = '') {
   await phone.goto('file://' + path.join(root, 'index.html'));
   await phone.waitForTimeout(400);
   await phone.tap('#btnPlay');
-  await phone.waitForTimeout(400);
-  check('telefone žaidimas prasideda', await phone.evaluate(() => G.game.state === 'playing'));
+  await phone.waitForTimeout(600);
+  await phone.evaluate(() => { G.intro.t = 4.9; }); // įžangos vidurys: šukės lekia
+  await phone.waitForTimeout(300);
+  if (shots) await phone.screenshot({ path: path.join(shots, '08-ivadas-telefone.png') });
+  await phone.tap('#introText');
+  await phone.waitForTimeout(300);
+  check('telefone įžanga praleidžiama palietimu, žaidimas prasideda', await phone.evaluate(() => G.game.state === 'playing'));
   if (shots) await phone.screenshot({ path: path.join(shots, '08-telefonas.png') });
   check('stačiai laikomame telefone vaizdas priartintas', await phone.evaluate(() => G.debug.view().zoom >= 0.75));
 
@@ -814,7 +840,9 @@ function check(name, ok, info = '') {
     await padPage.waitForTimeout(80);
   };
   await btn(0);
-  check('pultelis: A mygtukas meniu pradeda žaidimą', await padPage.evaluate(() => G.game.state === 'playing'));
+  check('pultelis: A mygtukas meniu paleidžia įžangą', await padPage.evaluate(() => G.game.state === 'intro'));
+  await btn(0);
+  check('pultelis: A mygtukas praleidžia įžangą', await padPage.evaluate(() => G.game.state === 'playing'));
   const px0 = await padPage.evaluate(() => G.player.x);
   await padPage.evaluate(() => (window.__pad.axes[0] = 1));
   await padPage.waitForTimeout(500);

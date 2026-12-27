@@ -17,6 +17,10 @@
   const d = {
     nr: 19,
     title: 'Pagreitintas laikrodis',
+    wake: 20, // Grinčas pradeda pamažu (žr. js/disruptions.js)
+    wakeText: 'Grinčas užbūrė kaimelio laikrodį – laikas bėga dvigubai greičiau! Surask laikrodį: klausyk tiksėjimo.',
+    sleeps: ['timeScale', 'status', 'goals'], // laikrodį atidaryti galima ir anksčiau
+    onWake() { return !this.fixed; },
     about: 'Grinčas užbūrė laikrodį – laikas iki vidurnakčio bėga dvigubai greičiau. Surask laikrodžio bokštą (klausyk tiksėjimo) ir atidaryk jo langelį. Viduje laukia sena nuotrauka.',
     practice: { x: 2060, y: 1560 },
     fixed: false,
@@ -43,7 +47,7 @@
       this.since = 0;
       this.spin = 0;
       this.tickAcc = 0;
-      if (!this.fixed) setTimeout(() => G.game.state === 'playing' && !this.fixed && G.once('clock', () => G.toast('Grinčas užbūrė laikrodį – laikas bėga dvigubai greičiau! Klausyk tiksėjimo.', 'grinch')), 1600);
+      // apie užkerėtą laikrodį pranešama, kai išdaiga pabunda (wake)
     },
 
     timeScale(v) {
@@ -263,7 +267,7 @@
     },
 
     status(add, game) {
-      if (!this.fixed) add('⏩ Laikas bėga dvigubai greičiau! Surask laikrodį.', 'grinch');
+      if (!this.fixed) add('⏩ Laikas ×2 – surask laikrodį', 'grinch');
       else if (G.game.hasPhoto) add('📷 Sena nuotrauka', 'ok');
     },
 

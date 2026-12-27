@@ -4,6 +4,8 @@ Nuo gruodžio 2 iki 22 dienos TECHIN Discord kanale #grinčo-trukdžiai kas ryt�
 
 Kiekvieną išdaigą galima išbandyti atskirai: pradžios ekrane spausk **Grinčo kalendorius → Išbandyti**. Treniruotėje veikia tik pasirinkta išdaiga. Kitos lieka savo vietose, bet nepuola, o jų kliūtys jau įveiktos. Tikrame žaidime visos išdaigos veikia kartu.
 
+**Grinčas pradeda pamažu.** Šešios išdaigos kartojasi visame žemėlapyje: Nr. 19 (18:20), Nr. 14 (18:40), Nr. 3 (19:05), Nr. 17 (19:30), Nr. 18 (19:55) ir Nr. 8 (20:20). Iki nurodyto laiko jos „miega“, o pabudusi kiekviena parodo ekrane užrašą, kas prasidėjo ir ką daryti. Tai aprašyta registre: išdaiga turi laukus `wake` (minutės nuo 18:00), `wakeText`, o kai kurios ir `sleeps` bei `onWake`. Pavyzdžiui, Nr. 19 laikrodį galima atidaryti ir anksčiau, tada jis visai neužkerimas. Ramiame režime šie laikai pusantro karto vėlesni.
+
 Visos išdaigos naudoja bendrus žaidimo modulius:
 - **Grinčo ola** ([`js/cave.js`](../js/cave.js)) – antra žemėlapio dalis už Grinčo kaminų;
 - **taškai** ([`js/taskai.js`](../js/taskai.js));

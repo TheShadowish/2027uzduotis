@@ -42,9 +42,12 @@
     const el = document.createElement('div');
     el.className = 'toast ' + kind;
     el.textContent = text;
+    // kad spėtum perskaityti: ~4 s trumpam, iki 8 s ilgam pranešimui
+    const sec = Math.min(8, 3.8 + text.length * 0.035);
+    el.style.animationDuration = sec + 's';
     box.appendChild(el);
     while (box.children.length > 3) box.firstChild.remove();
-    setTimeout(() => el.remove(), 2900);
+    setTimeout(() => el.remove(), sec * 1000 + 100);
   };
 
   // Grinčo bauda – laikrodis peršoka į priekį.
@@ -54,6 +57,52 @@
     game.penalty += m;
     G.toast(`${why} +${m} min.`, 'bad');
   };
+
+  // ---------- Pirmų minučių patarimai (realiomis sekundėmis nuo pradžios) ----------
+  const TUTORIAL = [
+    [2, 'Šukės žiba geltonai. Rodyklė ekrano krašte rodo artimiausią.'],
+    [10, 'Mini žemėlapyje (apačioje dešinėje) matosi visos šukės ir tu.'],
+    [18, 'Prie lentelių pasirodo patarimai. Nežinai, ką daryti? Spausk P – pauzėje yra tikslų sąrašas.'],
+    [27, 'Kol kas ramu, bet Grinčas netrukus pradės savo išdaigas…']
+  ];
+  let tutorial = [];
+  function updateTutorial() {
+    while (tutorial.length && game.t >= tutorial[0][0]) G.toast(tutorial.shift()[1], 'ok');
+  }
+
+  // ---------- Grinčo išdaigos pabunda pamažu ----------
+  // Didelis užrašas ekrano viršuje: kas ką tik prasidėjo ir ką daryti.
+  let bannerTimer = 0;
+  function banner(title, text) {
+    $('bannerTitle').textContent = title;
+    $('bannerText').textContent = text;
+    const b = $('banner');
+    b.hidden = false;
+    b.classList.remove('show');
+    void b.offsetWidth;
+    b.classList.add('show');
+    // pranešimai nusileidžia po užrašu (jo aukštis priklauso nuo ekrano pločio)
+    $('toasts').style.top = (b.offsetTop + b.offsetHeight + 10) + 'px';
+    clearTimeout(bannerTimer);
+    bannerTimer = setTimeout(hideBanner, 7000);
+  }
+  function hideBanner() {
+    clearTimeout(bannerTimer);
+    $('banner').hidden = true;
+    $('toasts').style.top = '';
+  }
+  G.banner = banner;
+  function checkWakes() {
+    if (game.practice) return;
+    for (const d of G.disruptions) {
+      if (!d.wake || d._woke || game.minutes < G.wakeAt(d)) continue;
+      d._woke = true;
+      const show = d.onWake ? d.onWake() !== false : true;
+      if (!show) continue;
+      banner(`🧌 Grinčo išdaiga: ${d.title}`, d.wakeText || d.about);
+      G.audio.play('laugh');
+    }
+  }
 
   // ---------- Veiksmas (E klavišas arba mygtukas ekrane) ----------
   // Trukdžiai update metu pasiūlo veiksmą; įvykdomas svarbiausias.
@@ -276,6 +325,19 @@
     }
   }
 
+  // Įžanginė scena prieš tikrą žaidimą (iš meniu); praleidžiama bet kuriuo klavišu
+  function playIntro() {
+    if (!G.intro) return startGame();
+    G.audio.init();
+    showScreen(null);
+    $('hud').hidden = true;
+    $('minimap').hidden = true;
+    game.state = 'intro';
+    G.player.reset(G.world.start.x, G.world.start.y);
+    G.intro.start(() => startGame());
+  }
+  G.playIntro = playIntro;
+
   function startGame(practiceNr) {
     G.audio.init();
     G.audio.startMusic();
@@ -291,6 +353,9 @@
     G.world.restored = false;
     parts.length = 0;
     rockets.length = sparks.length = 0;
+    for (const d of G.disruptions) d._woke = false;
+    hideBanner();
+    tutorial = game.practice ? [] : TUTORIAL.slice();
     G.emit('game:reset', game);
     G.player.reset(G.world.start.x, G.world.start.y);
     G.shards.reset();
@@ -472,6 +537,8 @@
     act.list.length = 0;
     G.player.update(dt);
     G.shards.update(dt, game);
+    checkWakes();
+    updateTutorial();
     G.D.call('update', dt, game);
     if (game.state !== 'playing') return; // trukdis atidarė dialogą arba baigė žaidimą
     act.shown = act.best();
@@ -524,7 +591,7 @@
     const R = G.world.regionAt(cam.x);
     const inCave = R.cave;
     // žemės drebėjimas (pvz., lavina); jei sistemoje pasirinkta mažiau judesio – nedreba
-    const quake = REDUCED.matches ? 0 : G.D.reduce('shake', 0);
+    const quake = REDUCED.matches ? 0 : game.state === 'intro' ? G.intro.shake() : G.D.reduce('shake', 0);
     const qx = quake ? Math.sin(t * 53) * quake : 0, qy = quake ? Math.cos(t * 47) * quake : 0;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.fillStyle = inCave ? '#05070c' : '#0b1630';
@@ -554,7 +621,7 @@
     for (const sh of G.shards.list) {
       if (!sh.taken && inView(v, sh.x, sh.y, 40, 40)) list.push({ y: sh.y, kind: 'shard', ref: sh });
     }
-    if (game.state !== 'menu') list.push({ y: G.player.y, kind: 'player' });
+    if (game.state !== 'menu' && (game.state !== 'intro' || G.intro.showPlayer())) list.push({ y: G.player.y, kind: 'player' });
     G.D.call('sprites', list, v, t);
     list.sort((a, b) => a.y - b.y);
     for (const it of list) {
@@ -579,6 +646,7 @@
     G.D.call('drawAfterDark', ctx, v, t);
     drawGlows(v, t);
     drawFireworks();
+    if (game.state === 'intro') G.intro.draw(ctx, t);
     ctx.restore();
 
     // snaigės (oloje nesninga)
@@ -590,15 +658,16 @@
       ctx.fill();
     }
 
-    if (game.state !== 'menu') G.D.call('drawScreen', ctx, vw, vh, t);
+    if (game.state !== 'menu' && game.state !== 'intro') G.D.call('drawScreen', ctx, vw, vh, t);
     if (game.state === 'playing' && game.collected >= 12 && !inCave) drawArrowToTree();
+    else if (game.state === 'playing') drawArrowToShard();
     drawMinimap(t);
   }
 
   function lightsList(t) {
     const L = [];
     const add = (x, y, r, a = 1) => L.push({ x, y, r, a });
-    if (game.state !== 'menu' && G.player.hidden <= 0) {
+    if (game.state !== 'menu' && (game.state !== 'intro' || G.intro.showPlayer()) && G.player.hidden <= 0) {
       const l = G.player.lantern();
       add(l.x, l.y, G.D.reduce('playerLight', 250) + Math.sin(t * 7) * 6, 1);
     }
@@ -657,7 +726,7 @@
       glow(sh.x, sh.y - 12, 34 + Math.sin(t * 3 + sh.phase) * 4, fake ? 'rgba(170,190,150,0.28)' : 'rgba(255,190,60,0.38)');
     }
     for (const l of G.world.lamps) glow(l.x, l.y - 60, 40, 'rgba(255,200,90,0.3)');
-    if (game.state !== 'menu' && G.player.hidden <= 0) {
+    if (game.state !== 'menu' && (game.state !== 'intro' || G.intro.showPlayer()) && G.player.hidden <= 0) {
       const l = G.player.lantern();
       glow(l.x, l.y, 26, 'rgba(255,210,110,0.4)');
     }
@@ -665,10 +734,27 @@
     ctx.globalCompositeOperation = 'source-over';
   }
 
+  // Artimiausia nepaimta šukė (tikra ar netikra – rodyklė Grinčo apgaulės neišduoda) toje pačioje žemėlapio dalyje
+  function drawArrowToShard() {
+    const P = G.player, cave = G.world.inCave(P.x);
+    let best = null, bd = Infinity;
+    for (const s of G.shards.list) {
+      if (s.taken || G.world.inCave(s.x) !== cave) continue;
+      const d = G.dist(P.x, P.y, s.x, s.y);
+      if (d < bd) { bd = d; best = s; }
+    }
+    if (best) drawEdgeArrow(best.x, best.y - 10, 'rgba(255,226,122,0.8)', Math.round(bd / 10) + ' m');
+  }
+
   function drawArrowToTree() {
     const tr = G.world.tree;
-    const sx = (tr.x - cam.x) * zoom + vw / 2;
-    const sy = (tr.y - 90 - cam.y) * zoom + vh / 2;
+    drawEdgeArrow(tr.x, tr.y - 90, 'rgba(255,201,74,0.95)', 'Į eglę');
+  }
+
+  // Rodyklė ekrano krašte, kai tikslas už ekrano ribų
+  function drawEdgeArrow(wx, wy, color, label) {
+    const sx = (wx - cam.x) * zoom + vw / 2;
+    const sy = (wy - cam.y) * zoom + vh / 2;
     const m = 50;
     if (sx > m && sx < vw - m && sy > m && sy < vh - m) return;
     const cx = vw / 2, cy = vh / 2;
@@ -677,8 +763,18 @@
     const x = cx + Math.cos(a) * k, y = cy + Math.sin(a) * k;
     ctx.save();
     ctx.translate(x, y);
+    if (label) {
+      ctx.font = '800 12px Nunito, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = 'rgba(11,22,48,0.85)';
+      const lx = -Math.cos(a) * 30, ly = -Math.sin(a) * 30 + 4;
+      ctx.strokeText(label, lx, ly);
+      ctx.fillStyle = '#fff';
+      ctx.fillText(label, lx, ly);
+    }
     ctx.rotate(a);
-    ctx.fillStyle = 'rgba(255,201,74,0.95)';
+    ctx.fillStyle = color;
     ctx.strokeStyle = 'rgba(11,22,48,0.9)';
     ctx.lineWidth = 3;
     ctx.beginPath();
@@ -816,6 +912,14 @@
         game.t += dt;
         const a = game.t * 0.06;
         updateCamera(dt, 1200 + Math.cos(a) * 700, 950 + Math.sin(a * 1.3) * 500);
+      } else if (game.state === 'intro') {
+        game.t += dt;
+        G.intro.update(dt);
+        updateParts(dt);
+        if (game.state === 'intro') {
+          const f = G.intro.focus();
+          updateCamera(dt, f.x, f.y);
+        }
       } else if (game.state === 'won' || game.state === 'lost') {
         game.t += dt;
         updateParts(dt);
@@ -844,7 +948,8 @@
       else if (game.state === 'paused') resume();
     }
     if (I.took('KeyM')) toggleSound();
-    if (I.took('Enter') && game.state === 'menu' && !$('menu').hidden) startGame();
+    if (I.took('Enter') && game.state === 'menu' && !$('menu').hidden) { playIntro(); I.endFrame(); return; } // tas pats paspaudimas nepraleidžia įžangos
+    if (game.state === 'intro' && (I.took('Enter') || I.took('Space') || I.took('KeyE') || I.took('Pad0'))) G.intro.skip();
     if (game.state === 'dialog' && dlg) {
       const n = dlg.choices.length;
       for (let i = 0; i < Math.min(n, 4); i++) {
@@ -862,7 +967,7 @@
   }
 
   function bindUI() {
-    $('btnPlay').addEventListener('click', () => startGame());
+    $('btnPlay').addEventListener('click', () => playIntro());
     $('chkEasy').addEventListener('change', (e) => G.store.set('dvs-easy', e.target.checked));
     $('btnAch').addEventListener('click', openAchievements);
     $('btnAchBack').addEventListener('click', () => { showScreen('menu'); updateBest(); });
