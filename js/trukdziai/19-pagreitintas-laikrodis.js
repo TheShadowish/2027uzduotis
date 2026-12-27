@@ -17,7 +17,7 @@
   const d = {
     nr: 19,
     title: 'Pagreitintas laikrodis',
-    wake: 20, // Grinčas pradeda pamažu (žr. js/disruptions.js)
+    wake: 60, // po 60 s žaidimo – Grinčas pradeda pamažu (žr. js/disruptions.js)
     wakeText: 'Grinčas užbūrė kaimelio laikrodį – laikas bėga dvigubai greičiau! Surask laikrodį: klausyk tiksėjimo.',
     sleeps: ['timeScale', 'status', 'goals'], // laikrodį atidaryti galima ir anksčiau
     onWake() { return !this.fixed; },

@@ -31,6 +31,7 @@
     fakes: 0,
     falls: 0,
     practice: false,
+    playT: 0, // tikros žaidimo sekundės nuo šio žaidimo pradžios (be pauzių ir dialogų)
     easy: false, // ramus režimas: naktis 15 min., 5 gyvybės, baudos perpus
     t: 0,
     endAt: 0
@@ -67,7 +68,7 @@
   ];
   let tutorial = [];
   function updateTutorial() {
-    while (tutorial.length && game.t >= tutorial[0][0]) G.toast(tutorial.shift()[1], 'ok');
+    while (tutorial.length && game.playT >= tutorial[0][0]) G.toast(tutorial.shift()[1], 'ok');
   }
 
   // ---------- Grinčo išdaigos pabunda pamažu ----------
@@ -95,7 +96,7 @@
   function checkWakes() {
     if (game.practice) return;
     for (const d of G.disruptions) {
-      if (!d.wake || d._woke || game.minutes < G.wakeAt(d)) continue;
+      if (!d.wake || d._woke || game.playT < G.wakeAt(d)) continue;
       d._woke = true;
       const show = d.onWake ? d.onWake() !== false : true;
       if (!show) continue;
@@ -342,6 +343,7 @@
     G.audio.init();
     G.audio.startMusic();
     game.minutes = 0;
+    game.playT = 0;
     game.penalty = 0;
     game.collected = 0;
     game.fakes = 0;
@@ -533,6 +535,7 @@
   let tickAcc = 0, winBlocked = false, lastCave = false;
   function update(dt) {
     game.t += dt;
+    game.playT += dt;
     game.minutes += dt * MIN_PER_SEC * (game.easy ? EASY_TIME : 1) * G.D.reduce('timeScale', 1);
     act.list.length = 0;
     G.player.update(dt);

@@ -37,16 +37,16 @@ Galima žaisti ir **žaidimo pulteliu**: kairė lazdelė arba kryžmė – eiti,
 
 - **Tikslas:** surinkti 12 tikrų žvaigždės šukių ir ateiti su jomis prie didžiosios eglės aikštėje. Po egle turi būti ir Grinčo pavogta Kalėdų Senelio dovana.
 - **Įžanga:** paspaudus „Žaisti“, rodoma trumpa scena. Grinčas numeta Kelrodę žvaigždę nuo eglės, ji sudūžta, o dvylika šukių išlekia po visą šiaurę. Sceną galima praleisti bet kuriuo klavišu ar palietimu.
-- **Grinčas pradeda pamažu:** pirmos 20 žaidimo minučių ramios, o išdaigos, kurios kartojasi visame žemėlapyje, prasideda po vieną. Kiekvieną kartą ekrane pasirodo užrašas, kas prasidėjo ir ką daryti:
+- **Grinčas pradeda pamažu:** pirmoji žaidimo minutė rami, o išdaigos, kurios kartojasi visame žemėlapyje, prasideda po vieną. Laikas skaičiuojamas tikromis sekundėmis nuo žaidimo pradžios, be pauzių. Kiekvieną kartą ekrane pasirodo užrašas, kas prasidėjo ir ką daryti:
 
-  | Laikas | Išdaiga |
+  | Po kiek laiko | Išdaiga |
   |---|---|
-  | 18:20 | Nr. 19 Pagreitintas laikrodis (laikas ×2) |
-  | 18:40 | Nr. 14 Grinčo juokas (krentančios raidės) |
-  | 19:05 | Nr. 3 Anglių lietus |
-  | 19:30 | Nr. 17 Lavina (miške) |
-  | 19:55 | Nr. 18 Grinčo šuo |
-  | 20:20 | Nr. 8 Pūga |
+  | 1 min. | Nr. 19 Pagreitintas laikrodis (laikas ×2) |
+  | 1 min. 40 s | Nr. 14 Grinčo juokas (krentančios raidės) |
+  | 2 min. 30 s | Nr. 3 Anglių lietus |
+  | 3 min. 20 s | Nr. 17 Lavina (miške) |
+  | 4 min. 10 s | Nr. 18 Grinčo šuo |
+  | 5 min. | Nr. 8 Pūga |
 
   Ramiame režime šie laikai pusantro karto vėlesni. Vietinės išdaigos (vartai, ledas, sargai, pingvinai ir kt.) veikia nuo pradžios, nes su jomis susiduriama tik nuėjus į jų vietą.
 - **Ramus režimas** (jungiklis meniu): naktis trunka 15 min., elfas turi 5 gyvybes, o Grinčo baudos perpus mažesnės. Rekordas saugomas atskirai.

@@ -17,7 +17,7 @@
   const d = {
     nr: 18,
     title: 'Grinčo šuo',
-    wake: 115, // Grinčas pradeda pamažu (žr. js/disruptions.js)
+    wake: 250, // po 250 s žaidimo – Grinčas pradeda pamažu (žr. js/disruptions.js)
     wakeText: 'Grinčo šuo užuodė tavo pėdsakus! Nestovėk vietoje, kitaip jis pagriebs batą.',
     onWake() { this.timer = 6; },
     about: 'Grinčo šuo eina tavo pėdsakais. Kol judi – atsilieka, kai stovi – artėja. Priėjęs pagriebia batą ir nubėga; be bato eini lėčiau, kol jo neatgausi.',

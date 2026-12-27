@@ -770,13 +770,14 @@ function check(name, ok, info = '') {
 
   // --- Grinčas pradeda pamažu ---
   await start(0);
+  check('pradžios patarimai rodomi po vieną, ne visi iš karto', await ev(() => ![...document.querySelectorAll('#toasts .toast')].some((x) => /Mini žemėlapyje|netrukus pradės/.test(x.textContent))));
   check('pradžioje ramu: laikrodis dar neužkerėtas, nėra lavinos gyvybių juostos', await ev(() => G.D.reduce('timeScale', 1) === 1 && !/gyvybės/.test(document.getElementById('status').textContent)));
-  await ev(() => { G.game.minutes = 20.5; });
+  await ev(() => { G.game.playT = 61; });
   await wait(300);
-  check('nuo 18:20 laikrodis užkerėtas ir parodomas Grinčo išdaigos užrašas', await ev(() => G.D.reduce('timeScale', 1) === 2 && !document.getElementById('banner').hidden && /laikrodis/i.test(document.getElementById('bannerTitle').textContent)));
-  await ev(() => { G.game.minutes = 150; });
+  check('po minutės laikrodis užkerėtas ir parodomas Grinčo išdaigos užrašas', await ev(() => G.D.reduce('timeScale', 1) === 2 && !document.getElementById('banner').hidden && /laikrodis/i.test(document.getElementById('bannerTitle').textContent)));
+  await ev(() => { G.game.playT = 301; });
   await wait(300);
-  check('iki 20:30 pabunda visos šešios laipsniškos išdaigos', await ev(() => [3, 8, 14, 17, 18, 19].every((n) => G.D.get(n)._woke)));
+  check('per 5 min. pabunda visos šešios laipsniškos išdaigos', await ev(() => [3, 8, 14, 17, 18, 19].every((n) => G.D.get(n)._woke)));
   check('rodyklė ekrano krašte rodo artimiausią šukę (funkcija veikia be klaidų)', await ev(() => G.game.state === 'playing'));
 
   // --- Įžanga baigiasi savaime ---

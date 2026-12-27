@@ -16,7 +16,7 @@
   const d = {
     nr: 3,
     title: 'Anglių lietus',
-    wake: 65, // Grinčas pradeda pamažu (žr. js/disruptions.js)
+    wake: 150, // po 150 s žaidimo – Grinčas pradeda pamažu (žr. js/disruptions.js)
     wakeText: 'Grinčas mėto anglis! Ant sniego pamatęs juodą šešėlį – bėk, kitaip dūmai uždengs ekraną.',
     about: 'Grinčas mėto anglis – šešėlis ant sniego rodo, kur kris. Sudužusi anglis pakelia juodus dūmus, ir ekranas kelioms sekundėms aptemsta.',
     practice: { x: 1250, y: 1010 },
