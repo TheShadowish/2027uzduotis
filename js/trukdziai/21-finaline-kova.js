@@ -15,7 +15,7 @@
 (function (G) {
   const TAU = G.TAU;
   const L = { x: 3235, y: 225, r: 185 };
-  const GR = { x: 3235, y: 150 };
+  const GR = { x: 3235, y: 150 }; // Grinčo vieta guolyje (įžangoje jis piešiamas pastūmus)
   const FIELD = { x: 3235, y: 182, r: 64 };
   const ENTRY = { x: 3448, y: 300 };
   const EVERY = 3.1;
@@ -38,6 +38,7 @@
     dog: null,
     fogIn: 0,
     pose: 0,
+    home: GR, // įžangos scenai (js/ivadas.js)
     hinted: false,
     fightT: 0,
 
